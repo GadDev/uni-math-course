@@ -1,27 +1,53 @@
 ---
 lessonId: L11
 locale: fr
-version: 4
+version: 5
 status: extended
 title: "Prédicats et quantificateurs"
 summary: "Lire un prédicat P(x) sur un ensemble, évaluer ∀ et ∃ sur un domaine, et voir pourquoi le domaine change la valeur de vérité."
-minutes: 28
+minutes: 18
 objectives: [L11-O01, L11-O02, L11-O03, L11-O04, L11-O05, L11-O06]
 prerequisites: [L01, L10]
 sourcePages: [44, 45, 46, 47, 48]
 ---
-
+import FiniteSetLab from '../../../src/components/FiniteSetLab';
 import QuantifierLab from '../../../src/components/QuantifierLab';
 
 # Prédicats et quantificateurs
 
-## 1. Comprendre — Une phrase qui dépend de x
+
+## 1. Comprendre — Poser la bonne question
 
 ### Votre objectif
 
 À la fin de cette leçon, vous savez lire un prédicat $P(x)$ sur un ensemble $X$, évaluer $\forall x\ P(x)$ et $\exists x\ P(x)$, et expliquer comment le domaine change la valeur de vérité.
 
 **Prérequis :** L01 (assertions) et L10 (ensembles et appartenance).
+
+
+### Diagnostic — phrase ouverte ou assertion ?
+
+Sur $X=\{0,1,2\}$, « x est pair » a-t-il déjà une valeur de vérité unique ? Et « 2 est pair » ?
+
+<details className="sets-diagnostic">
+<summary>Vérifier les prérequis</summary>
+
+Sans valeur de x, la première phrase est un prédicat ; $P(2)$ est une assertion vraie. L’assertion $\forall x\in X\ P(x)$ est déjà complète, mais elle est fausse à cause de 1. Revoir [L01](/fr/lessons/L01/) et [L10](/fr/lessons/L10/).
+
+</details>
+
+Pensez à un contrôle de billets : **∀** demande que chaque billet passe ; **∃** demande qu’au moins un passe. « Au moins un » permet plusieurs réussites ; cela ne veut pas dire « exactement un ».
+
+
+<aside className="sets-depths">
+
+**L’essentiel :** lire et comprendre. **Maîtriser :** calculer et justifier. **Aller plus loin :** ouvrir les prolongements signalés.
+
+</aside>
+
+## 2. Visualiser — Suivre les objets
+
+![Un même test, trois entrées et deux questions : toutes réussissent ou au moins une réussit.](/diagrams/sets-learning/l11-fr.svg)
 
 ### Commencer par un domaine fini
 
@@ -33,17 +59,13 @@ Soit $X = \{1,2,4\}$ et $P(x)$ : « x est pair ».
 
 Le « pour tout » est faux à cause de un ; le « il existe » est vrai, par exemple grâce à deux. Un **témoin** est un élément qui réussit le test ; un **contre-exemple** est un élément qui fait échouer la règle générale.
 
+## 3. Calculer — Détailler et justifier
+
 ### Prédicats
 
 Un **prédicat** $P(x)$ sur un ensemble $X$ est un énoncé qui devient une assertion dès que la variable $x$ est interprétée par un élément de $X$. Sa valeur de vérité dépend de cette interprétation. La définition s’étend aux prédicats à plusieurs variables, comme $P(x, y)$.
 
 Par exemple, sur $\mathbb{R}$, soit $P(x)$ : $x > 2$. Il est vrai lorsque $x$ est interprété par $3$ et faux lorsque $x$ est interprété par $1$.
-
-Un prédicat avec une variable libre ne possède pas encore une valeur de vérité fixée. Le domaine indique les valeurs autorisées, la variable désigne l'objet testé et le prédicat décrit le test. Pour un prédicat binaire, par exemple $Q(x,y):x+y=4$ sur les couples d'entiers, $Q(1,3)$ est vraie, mais $Q(1,1)$ est fausse. Toutes les variables libres doivent être interprétées ou quantifiées pour obtenir une assertion.
-
-Complément à l'exemple géographique de la page 46 : sur $X=\{\text{Wiltz},\text{Luxembourg},\text{Arlon}\}$, fixons les faits utiles : Wiltz et Luxembourg sont au Luxembourg, Arlon est en Belgique. Le prédicat « x est une ville luxembourgeoise » donne donc deux valeurs vraies et une fausse.
-
-## 2. Visualiser — Pour tout ou il existe ?
 
 ### Quantificateurs
 
@@ -53,17 +75,6 @@ Si $P(x)$ est un prédicat sur $X$ :
 - $\exists x\ P(x)$ est vraie exactement lorsqu’il existe un choix de $a$ dans $X$ tel que $P(a)$ est vrai.
 
 Le symbole $\forall$ se lit « pour tout » et $\exists$ se lit « il existe ».
-
-<figure className="teaching-figure"><img src="/diagrams/logic/L11-quantifiers-fr.svg" alt="Domaine X contient 1, 2 et 4. P(x) signifie x est pair. 1 est un contre-exemple à pour tout, 2 et 4 sont des témoins de il existe." width="560" height="260" /><figcaption>Un témoin prouve une existentielle ; un contre-exemple réfute une universelle. Ils doivent appartenir à X.</figcaption></figure>
-
-Dans la notation du professeur, le domaine X est fixé et sous-entendu. On peut aussi l'écrire explicitement : $\forall x\in X\ P(x)$ et $\exists x\in X\ P(x)$. Le symbole $\exists$ signifie « au moins un », pas « exactement un ».
-
-| Assertion | Pour prouver qu'elle est vraie | Pour prouver qu'elle est fausse |
-| --- | --- | --- |
-| $\forall x\in X\ P(x)$ | Justifier P pour tout élément de X. | Trouver un contre-exemple dans X. |
-| $\exists x\in X\ P(x)$ | Donner un témoin dans X et vérifier P. | Justifier qu'aucun élément de X ne satisfait P. |
-
-## 3. Calculer et raisonner — Justifier la valeur de vérité
 
 ### Exemple guidé : un prédicat, deux domaines
 
@@ -76,32 +87,52 @@ Dans le second cas ci-dessous, $[10,+\infty[$ signifie les réels supérieurs ou
 
 Le même prédicat donne une valeur différente pour $\forall$ lorsque le domaine change.
 
-Ce travail guidé, dont la solution est visible, n’est pas une réponse indépendante pour mesurer la maîtrise.
-
-### Les quatre cas sur un domaine fini
-
-Avec $P(x)$ : « x est pair », comparez :
-
-| Domaine X | $\forall x\ P(x)$ | $\exists x\ P(x)$ |
-| --- | --- | --- |
-| $\{2,4\}$ | Vrai | Vrai |
-| $\{1,2\}$ | Faux | Vrai |
-| $\{1,3\}$ | Faux | Faux |
-| $\varnothing$ | Vrai | Faux |
-
-Sur le domaine vide, aucun élément ne peut violer la règle universelle : elle est vraie **par vacuité**. Aucun témoin ne peut exister : l'existentielle est fausse. Ce cas est un complément pédagogique aux pages du cours et prépare L16 et L19.
-
-Sur un domaine fini, un tableau exhaustif peut justifier les deux valeurs. Sur un domaine infini, quelques essais ne suffisent pas à prouver une universelle ni à réfuter une existentielle : il faut un argument général. Par exemple, sur $[10,+\infty[$, tout x vérifie $x\geq10>2$, et 10 est un témoin de $x>2$.
-
 ### Piège : oublier le domaine
 
 Une assertion avec un quantificateur n’a de sens qu’une fois l’ensemble $X$ nommé. Précisez toujours le domaine avant de décider de $\forall x\ P(x)$ ou de $\exists x\ P(x)$.
 
 ### Une précaution sur la source
 
-La page 48 indique que $\exists x\forall y\ P(x,y)$ serait vraie sur l'ensemble des humains, avec P(x,y) : « x est strictement plus vieux que y ». Or, pour tout candidat x, on peut choisir $y=x$ : la comparaison stricte de x avec lui-même est fausse. L'assertion est donc fausse telle qu'elle est écrite. Exclure y = x changerait l'énoncé et ne suffirait pas à garantir l'existence d'une personne strictement plus âgée que toutes les autres. Nous conservons cette distinction sans supposer l'intention de l'auteur.
+L’exemple de l’âge à la page 48 de la source mêle des quantificateurs imbriqués et une comparaison « plus vieux que ». Lu littéralement, personne n’est plus vieux que soi-même : l’énoncé imbriqué évalué n’est donc pas vrai tel qu’il est écrit. Cette leçon n’utilise pas cet exemple ; voir les notes de relecture.
 
-## 4. Expérimenter — Construire le domaine et tester le prédicat
+
+### Quatre objectifs, quatre preuves
+
+| Assertion à établir | Ce qui suffit | Ce qui ne suffit pas |
+| --- | --- | --- |
+| ∀ vrai | argument pour chaque élément | un seul exemple favorable |
+| ∀ faux | un contre-exemple du domaine | un objet hors du domaine |
+| ∃ vrai | un témoin du domaine | un candidat sans vérification |
+| ∃ faux | montrer qu’aucun élément ne convient | un seul essai qui échoue |
+
+Sur un domaine fini, inspectez toutes les lignes si nécessaire. Sur les réels, tester quelques nombres ne prouve jamais un « pour tout » : il faut un argument général.
+
+**Exemple à compléter :** sur $X=\{-2,0,3\}$, soit $Q(x)$ : $x^2>1$. Remplissez les trois valeurs, puis décidez de ∀ et ∃ en nommant votre preuve.
+
+<details className="sets-correction">
+<summary>Compléter et justifier</summary>
+
+$Q(-2)$ est vraie car $4>1$ ; $Q(0)$ est fausse car $0\not>1$ ; $Q(3)$ est vraie car $9>1$. Le « pour tout » est faux avec contre-exemple 0 ; « il existe » est vrai avec témoin −2 ou 3.
+
+</details>
+
+<details className="sets-extension">
+<summary>Aller plus loin — L’ordre des quantificateurs (aperçu de L16)</summary>
+
+Sur $X=\{0,1,2\}$, considérez $R(x,y)$ : $x=y$. Dans $\forall x\in X\ \exists y\in X\ R(x,y)$, y peut dépendre de x : choisir $y=x$ marche à chaque ligne. En revanche, $\exists y\in X\ \forall x\in X\ R(x,y)$ exige **un même y** pour toutes les lignes : impossible, puisqu’il ne peut égaler à la fois 0 et 1.
+
+Le premier énoncé est vrai, le second faux. Garder deux noms distincts évite de confondre les rôles. La notation bornée et les traductions imbriquées seront développées en [L16](/fr/lessons/L16/).
+
+</details>
+
+
+Sur $X=\varnothing$, ∀ est vrai car aucun contre-exemple n’existe ; ∃ est faux car aucun témoin n’existe. Ce cas ne demande pas de déclarer une valeur P(x) hors du domaine.
+
+## 4. Expérimenter — Prédire, vérifier, expliquer
+
+<FiniteSetLab lesson="L11" locale="fr" client:visible />
+
+### Défi : construire son domaine
 
 Choisissez les éléments de X, puis le prédicat. Avant de révéler chaque valeur, calculez-la mentalement. Prédisez ensuite les valeurs des deux assertions et proposez un témoin et un contre-exemple, ou indiquez qu'aucun ne convient.
 
@@ -111,7 +142,24 @@ Choisissez les éléments de X, puis le prédicat. Avant de révéler chaque val
 
 Cet atelier est public et non noté. Il ne remplace pas une justification écrite.
 
-## 5. Pratiquer — Construire une preuve
+## 5. Pratiquer — Répondre sans le modèle
+
+### Deux questions sur papier
+
+Écrivez une justification avant d’ouvrir les corrections. Ces nouveaux exemples ne sont pas notés ni enregistrés.
+
+1. Sur $X=\{-3,0,2\}$, $P(x)$ signifie $x\ge0$. Décider ∀ et ∃, en donnant une preuve adaptée.
+2. Sur $\mathbb R$, décider $\forall x\ \exists y\ (y>x)$ et $\exists y\ \forall x\ (y>x)$. Dire si y peut dépendre de x.
+
+<details className="sets-correction">
+<summary>Corrections expliquées</summary>
+
+1. ∀ est faux avec contre-exemple −3 ; ∃ est vrai avec témoin 0 ou 2.
+2. Le premier est vrai : pour x donné, $y=x+1$ convient. Le second est faux : pour tout y proposé, choisir $x=y$ réfute $y>x$. Cet exercice est un prolongement lié aux quantificateurs imbriqués.
+
+</details>
+
+### Exercices supplémentaires
 
 Essayez les six exercices suivants sur papier avant d'ouvrir les indices et les solutions. Ce travail est non noté.
 
@@ -217,14 +265,22 @@ Les exercices sélectionnés portent sur les prédicats, l’évaluation d’une
 
 La pratique interactive est disponible avec un compte lorsque la connexion est configurée. Le bouton « S’exercer » ouvre les exercices avec correction et tentatives enregistrées dans votre progression privée.
 
+<section className="sets-revision">
+
 ## 6. Retenir — Fiche de révision
 
 ### À retenir
 
 Un prédicat devient une assertion une fois sa variable fixée. $\forall x\ P(x)$ demande tous les éléments du domaine ; $\exists x\ P(x)$ en demande un. Nommez d’abord le domaine.
 
-**Méthode express :** écrire le domaine, lire le prédicat, identifier le quantificateur, puis produire la preuve adaptée. Un exemple vrai ne suffit pas pour $\forall$ ; un exemple faux ne suffit pas pour réfuter $\exists$. Un témoin ou contre-exemple doit appartenir au domaine. Vérifiez le cas vide.
+Texte et exemples originaux du projet. La couverture suit les pages 44 à 48 du PDF selon la carte du cours du dépôt ; aucun texte d’enseignant n’est reproduit.
+
+**Méthode et pièges :** Domaine → prédicat → quantificateur → preuve. Un témoin prouve ∃ ; un contre-exemple réfute ∀. Pour prouver ∀ sur les réels, donner un argument général. Sur le vide : ∀ vrai, ∃ faux.
+
+**Exemple repère :** sur $X=\{0,1,2\}$, avec P(x) « x est pair », ∀ est faux (contre-exemple 1) et ∃ est vrai (témoin 0 ou 2).
 
 [Fiche L11 imprimable (A4)](/revision/l11-fr.html) — méthode, tableau et entraînement. Vous pouvez aussi imprimer la leçon.
 
-Source vérifiée : Logique_01.pdf, pages physiques 44–48. Les schémas, l'atelier, le cas vide et les exercices écrits sont des compléments originaux du projet. L12 abordera la négation des quantificateurs.
+Référence commune : [logique et ensembles](https://uni-math-course.vercel.app/fr/cheat-sheet/). Pour vous tester, cachez cette fiche et refaites une question sur papier.
+
+</section>

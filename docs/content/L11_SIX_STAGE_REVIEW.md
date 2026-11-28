@@ -11,3 +11,5 @@ Workshop finite universe 0–6; selectable domains and three predicates; per-ele
 Reviewed 21 French prompts, choices and explanations; no wrong key identified. Existing place questions assume geographical facts; no changes to immutable bank. Bank SHA-256 verified against registry. Preserve both unreviewed exceptions; renew reading fingerprints and translation source fingerprint with this scoped evidence. No grading, auth, database or dependency changes.
 
 Local pnpm check, formatting, browser, mobile and printed layout checks remain unverified through connector. Review CI before merging.
+
+After #216 landed, L11 v5 retained its bilingual six-stage reading, worked examples, and preset workshop. The configurable workshop is an additional challenge. The six written questions and printable sheets supplement the existing practice. The two workshop paths and both existing review exceptions are retained, and the exercise bank bytes are unchanged.
