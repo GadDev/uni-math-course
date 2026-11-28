@@ -29,7 +29,7 @@ for (const locale of ['fr', 'en']) {
       for (const [lesson, count] of [
         ['L03', 2],
         ['L04', 3],
-        ['L10', 1],
+        ['L10', 2],
         ['L13', 2],
         ['L15', 4],
       ] as const) {
