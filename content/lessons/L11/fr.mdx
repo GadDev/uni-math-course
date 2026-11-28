@@ -1,7 +1,7 @@
 ---
 lessonId: L11
 locale: fr
-version: 4
+version: 5
 status: extended
 title: "Prédicats et quantificateurs"
 summary: "Lire un prédicat P(x) sur un ensemble, évaluer ∀ et ∃ sur un domaine, et voir pourquoi le domaine change la valeur de vérité."
@@ -11,6 +11,7 @@ prerequisites: [L01, L10]
 sourcePages: [44, 45, 46, 47, 48]
 ---
 import FiniteSetLab from '../../../src/components/FiniteSetLab';
+import QuantifierLab from '../../../src/components/QuantifierLab';
 
 # Prédicats et quantificateurs
 
@@ -131,6 +132,16 @@ Sur $X=\varnothing$, ∀ est vrai car aucun contre-exemple n’existe ; ∃ est 
 
 <FiniteSetLab lesson="L11" locale="fr" client:visible />
 
+### Défi : construire son domaine
+
+Choisissez les éléments de X, puis le prédicat. Avant de révéler chaque valeur, calculez-la mentalement. Prédisez ensuite les valeurs des deux assertions et proposez un témoin et un contre-exemple, ou indiquez qu'aucun ne convient.
+
+<QuantifierLab locale="fr" client:visible />
+
+**Défis :** gardez le prédicat « x est pair » et construisez successivement un domaine où les deux assertions sont vraies, un domaine où seule l'existentielle est vraie, un domaine où les deux sont fausses et un domaine où seule l'universelle est vraie. Essayez aussi un nombre hors de X comme témoin : même s'il satisfait le prédicat, il n'est pas admissible.
+
+Cet atelier est public et non noté. Il ne remplace pas une justification écrite.
+
 ## 5. Pratiquer — Répondre sans le modèle
 
 ### Deux questions sur papier
@@ -145,6 +156,106 @@ Sur $X=\varnothing$, ∀ est vrai car aucun contre-exemple n’existe ; ∃ est 
 
 1. ∀ est faux avec contre-exemple −3 ; ∃ est vrai avec témoin 0 ou 2.
 2. Le premier est vrai : pour x donné, $y=x+1$ convient. Le second est faux : pour tout y proposé, choisir $x=y$ réfute $y>x$. Cet exercice est un prolongement lié aux quantificateurs imbriqués.
+
+</details>
+
+### Exercices supplémentaires
+
+Essayez les six exercices suivants sur papier avant d'ouvrir les indices et les solutions. Ce travail est non noté.
+
+### 1. Sur $X=\{-2,0,3\}$, soit $P(x):x<0$. Calculez $P(-2)$, $P(0)$ et $P(3)$, puis les deux assertions quantifiées.
+
+<details>
+<summary>Indice</summary>
+
+Testez chaque valeur séparément.
+
+</details>
+
+<details>
+<summary>Solution expliquée</summary>
+
+$P(-2)=1$, $P(0)=0$, $P(3)=0$. L'universelle est fausse (0 est un contre-exemple) ; l'existentielle est vraie (−2 est un témoin).
+
+</details>
+
+### 2. Sur $X=\{0,2,4\}$, soit $P(x):x>3$. Un étudiant propose 5 comme témoin de $\exists x\in X\ P(x)$. Son argument est-il valide ? Trouvez un témoin valide.
+
+<details>
+<summary>Indice</summary>
+
+Un témoin doit satisfaire deux conditions.
+
+</details>
+
+<details>
+<summary>Solution expliquée</summary>
+
+Non : $5\notin X$. En revanche $4\in X$ et $4>3$, donc 4 est un témoin valide.
+
+</details>
+
+### 3. Soit $P(x):x^2<9$. Construisez un domaine fini non vide sur lequel $\forall x\ P(x)$ est vraie, puis ajoutez un seul élément pour la rendre fausse sans rendre $\exists x\ P(x)$ fausse.
+
+<details>
+<summary>Indice</summary>
+
+Gardez un témoin et ajoutez un contre-exemple.
+
+</details>
+
+<details>
+<summary>Solution expliquée</summary>
+
+Par exemple $X=\{0,1,2\}$ ; puis $Y=\{0,1,2,3\}$. Les trois premiers carrés sont inférieurs à 9 ; $3^2=9$ réfute l'universelle sur Y. 0 reste un témoin.
+
+</details>
+
+### 4. Sur $X=\varnothing$, que valent $\forall x\in X\ P(x)$ et $\exists x\in X\ P(x)$ ? Justifiez sans choisir de valeur de x.
+
+<details>
+<summary>Indice</summary>
+
+Cherchez si un témoin ou un contre-exemple peut exister.
+
+</details>
+
+<details>
+<summary>Solution expliquée</summary>
+
+Vrai et faux respectivement : aucun contre-exemple, aucun témoin. Il ne s'agit pas d'une valeur de P(x) pour un objet inexistant.
+
+</details>
+
+### 5. Sur $\mathbb R$, décidez et justifiez $\forall x\ (x^2\geq0)$, $\exists x\ (x^2=-1)$ et $\exists x\ (x^2=16)$.
+
+<details>
+<summary>Indice</summary>
+
+Utilisez la propriété du carré d'un réel ; un témoin suffit pour la dernière assertion.
+
+</details>
+
+<details>
+<summary>Solution expliquée</summary>
+
+Vrai, faux, vrai. Le carré de tout réel est non négatif, donc aucun réel n'a pour carré −1. Le réel 4 est un témoin de la dernière assertion.
+
+</details>
+
+### 6. Sur $\mathbb Z$, soit $Q(x,y):x+y=0$. Calculez $Q(2,-2)$ et $Q(2,2)$. L'assertion « chaque entier possède un entier qui lui est opposé » est-elle vraie ? Justifiez avec un choix de y en fonction de x.
+
+<details>
+<summary>Indice</summary>
+
+Choisissez y après avoir fixé x.
+
+</details>
+
+<details>
+<summary>Solution expliquée</summary>
+
+$Q(2,-2)=1$, $Q(2,2)=0$. Pour tout entier x, choisissez $y=-x\in\mathbb Z$ : $x+y=0$. C'est une anticipation de L17.
 
 </details>
 
@@ -167,6 +278,8 @@ Texte et exemples originaux du projet. La couverture suit les pages 44 à 48 du 
 **Méthode et pièges :** Domaine → prédicat → quantificateur → preuve. Un témoin prouve ∃ ; un contre-exemple réfute ∀. Pour prouver ∀ sur les réels, donner un argument général. Sur le vide : ∀ vrai, ∃ faux.
 
 **Exemple repère :** sur $X=\{0,1,2\}$, avec P(x) « x est pair », ∀ est faux (contre-exemple 1) et ∃ est vrai (témoin 0 ou 2).
+
+[Fiche L11 imprimable (A4)](/revision/l11-fr.html) — méthode, tableau et entraînement. Vous pouvez aussi imprimer la leçon.
 
 Référence commune : [logique et ensembles](https://uni-math-course.vercel.app/fr/cheat-sheet/). Pour vous tester, cachez cette fiche et refaites une question sur papier.
 

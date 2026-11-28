@@ -122,7 +122,9 @@ test('L11–L15 six-stage readings preserve mathematical and heading parity in b
       (fr.match(/^### /gm) || []).length,
       (en.match(/^### /gm) || []).length,
     );
-    assert.match(fr, /version: 4/);
-    assert.match(en, /version: 4/);
+    const version = n === 11 ? 5 : 4;
+    const versionHeader = new RegExp(`^version: ${version}$`, 'm');
+    assert.match(fr, versionHeader);
+    assert.match(en, versionHeader);
   }
 });
