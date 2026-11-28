@@ -2,6 +2,21 @@
 
 Application release notes are maintained by Release Please. The [pre-automation history](docs/releases/PRE_AUTOMATION.md) preserves the original manual notes; those notes were not versioned application releases.
 
+## [0.23.0](https://github.com/GadDev/uni-math-course/compare/v0.22.0...v0.23.0) (2026-11-28)
+
+
+### Features
+
+* **learning:** guide L11-L15 predicates, quantifiers and sets ([#216](https://github.com/GadDev/uni-math-course/issues/216)) ([0132740](https://github.com/GadDev/uni-math-course/commit/013274053848e73dd690e721d72b7eae0bc94210))
+* **learning:** redesign L04 Boolean proof construction ([#208](https://github.com/GadDev/uni-math-course/issues/208)) ([2682ac2](https://github.com/GadDev/uni-math-course/commit/2682ac21ddb946d9f57e912f19bed456bbc64500))
+* **learning:** redesign L05 implication and counterexamples ([#209](https://github.com/GadDev/uni-math-course/issues/209)) ([e6a71e8](https://github.com/GadDev/uni-math-course/commit/e6a71e87e1544ec421973e6685bdbb8a46a70be4))
+* **learning:** redesign L07 biconditional and equivalence ([#211](https://github.com/GadDev/uni-math-course/issues/211)) ([bc82653](https://github.com/GadDev/uni-math-course/commit/bc8265361f4cb0df5509f9eea06ed54ad7ec765e))
+* **learning:** redesign L08 normal form construction ([#212](https://github.com/GadDev/uni-math-course/issues/212)) ([0951075](https://github.com/GadDev/uni-math-course/commit/095107542a981484e838a735d753f3231f974a83))
+* redesign L09 around experimental Russell reasoning ([#213](https://github.com/GadDev/uni-math-course/issues/213)) ([6c4feae](https://github.com/GadDev/uni-math-course/commit/6c4feaee50531cd65a101ceb827f212d876c7b06))
+* redesign L10 around membership and inclusion discovery ([#214](https://github.com/GadDev/uni-math-course/issues/214)) ([723b184](https://github.com/GadDev/uni-math-course/commit/723b18499c6d564c1a56ef635b044e35a17b547e))
+* redesign L11 with an interactive quantifier laboratory ([#215](https://github.com/GadDev/uni-math-course/issues/215)) ([ba0df57](https://github.com/GadDev/uni-math-course/commit/ba0df57719cadac4f421ecb2d0db41d122cf91d5))
+* redesign L17–L20 with applied logic workshops ([#218](https://github.com/GadDev/uni-math-course/issues/218)) ([07cf3ef](https://github.com/GadDev/uni-math-course/commit/07cf3ef42b004e95edb5b2bb6184de9e6f20b42b))
+
 ## [0.22.0](https://github.com/GadDev/uni-math-course/compare/v0.21.0...v0.22.0) (2026-11-27)
 
 
