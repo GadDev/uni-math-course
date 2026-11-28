@@ -191,29 +191,42 @@ for (const locale of ['fr', 'en']) {
   }
 }
 
-test('section navigation preserves the guided example when switching language', async ({
+test('section navigation preserves the selected stage when switching language', async ({
   page,
 }) => {
   await page.goto('/fr/lessons/L05/');
-  const example = page
-    .locator('.section-nav')
-    .getByRole('link', { name: /Exemple guidé/ });
-  await example.click();
+  const stage = /Calculer et raisonner/;
+  await page.locator('.section-nav').getByRole('link', { name: stage }).click();
   const frenchFragment = new URL(page.url()).hash;
   expect(frenchFragment).not.toBe('');
   await page.getByRole('link', { name: 'EN', exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/lessons\/L05\/#guided-example/);
+  await expect(page).toHaveURL(/\/en\/lessons\/L05\/#3-calculate-and-reason/);
   await expect(
-    page.getByRole('heading', { name: /Guided example:/ }),
+    page.getByRole('heading', { level: 2, name: /Calculate and reason/ }),
   ).toBeInViewport();
   await page.getByRole('link', { name: 'FR', exact: true }).click();
   expect(new URL(page.url()).hash).toBe(frenchFragment);
   await page.setViewportSize({ width: 375, height: 900 });
   const contents = page.locator('.mobile-contents');
   await contents.locator('summary').click();
+  await expect(contents.getByRole('link', { name: stage })).toBeVisible();
+});
+
+test('the L05 guided example keeps its deep link when switching language', async ({
+  page,
+}) => {
+  const frenchFragment = '#exemple-guidé--la-carte-bleue-sans-tampon';
+  await page.goto(`/fr/lessons/L05/${frenchFragment}`);
   await expect(
-    contents.getByRole('link', { name: /Exemple guidé/ }),
-  ).toBeVisible();
+    page.getByRole('heading', { level: 3, name: /Exemple guidé/ }),
+  ).toBeInViewport();
+  await page.getByRole('link', { name: 'EN', exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/lessons\/L05\/#guided-example/);
+  await expect(
+    page.getByRole('heading', { level: 3, name: /Guided example:/ }),
+  ).toBeInViewport();
+  await page.getByRole('link', { name: 'FR', exact: true }).click();
+  expect(decodeURIComponent(new URL(page.url()).hash)).toBe(frenchFragment);
 });
 
 test('Signal keeps the skip link, focus visibility and mathematical readings', async ({

@@ -1,7 +1,7 @@
 ---
 lessonId: L11
 locale: en
-version: 4
+version: 5
 status: extended
 title: "Predicates and quantifiers"
 summary: "Read a predicate P(x) on a set, evaluate ∀ and ∃ over a domain, and see why the domain changes the truth value."
@@ -11,6 +11,7 @@ prerequisites: [L01, L10]
 sourcePages: [44, 45, 46, 47, 48]
 ---
 import FiniteSetLab from '../../../src/components/FiniteSetLab';
+import QuantifierLab from '../../../src/components/QuantifierLab';
 
 # Predicates and quantifiers
 
@@ -131,6 +132,16 @@ On $X=\varnothing$, ∀ is true because there is no counterexample; ∃ is false
 
 <FiniteSetLab lesson="L11" locale="en" client:visible />
 
+### Challenge: build your own domain
+
+Choose the members of X, then the predicate. Before revealing each value, calculate it mentally. Next predict the truth values of both assertions and propose a witness and a counterexample, or state that none qualifies.
+
+<QuantifierLab locale="en" client:visible />
+
+**Challenges:** keep “x is even” and successively construct a domain where both assertions are true, a domain where only the existential is true, a domain where both are false, and a domain where only the universal is true. Also try a number outside X as a witness: even if it satisfies the predicate, it is inadmissible.
+
+This workshop is public and ungraded. It does not replace a written justification.
+
 ## 5. Practise — Answer without the model
 
 ### Two paper questions
@@ -145,6 +156,106 @@ Write a justification before opening the solutions. These new examples are not g
 
 1. ∀ is false with counterexample −3; ∃ is true with witness 0 or 2.
 2. The first is true: for a given x, $y=x+1$ works. The second is false: for any proposed y, choose $x=y$ to refute $y>x$. This is an extension on nested quantifiers.
+
+</details>
+
+### Additional exercises
+
+Try the following six exercises on paper before opening hints and solutions. This work is ungraded.
+
+### 1. On $X=\{-2,0,3\}$, let $P(x):x<0$. Evaluate $P(-2)$, $P(0)$ and $P(3)$, then both quantified assertions.
+
+<details>
+<summary>Hint</summary>
+
+Test each value separately.
+
+</details>
+
+<details>
+<summary>Worked solution</summary>
+
+$P(-2)=1$, $P(0)=0$, $P(3)=0$. The universal is false (0 is a counterexample); the existential is true (−2 is a witness).
+
+</details>
+
+### 2. On $X=\{0,2,4\}$, let $P(x):x>3$. A student proposes 5 as a witness for $\exists x\in X\ P(x)$. Is the argument valid? Find a valid witness.
+
+<details>
+<summary>Hint</summary>
+
+A witness must satisfy two conditions.
+
+</details>
+
+<details>
+<summary>Worked solution</summary>
+
+No: $5\notin X$. However, $4\in X$ and $4>3$, so 4 is a valid witness.
+
+</details>
+
+### 3. Let $P(x):x^2<9$. Construct a nonempty finite domain on which $\forall x\ P(x)$ is true, then add one element to make it false without making $\exists x\ P(x)$ false.
+
+<details>
+<summary>Hint</summary>
+
+Keep a witness and add a counterexample.
+
+</details>
+
+<details>
+<summary>Worked solution</summary>
+
+For example $X=\{0,1,2\}$; then $Y=\{0,1,2,3\}$. The first three squares are less than 9; $3^2=9$ refutes the universal on Y. 0 remains a witness.
+
+</details>
+
+### 4. On $X=\varnothing$, what are the truth values of $\forall x\in X\ P(x)$ and $\exists x\in X\ P(x)$? Justify without choosing a value of x.
+
+<details>
+<summary>Hint</summary>
+
+Ask whether a witness or counterexample can exist.
+
+</details>
+
+<details>
+<summary>Worked solution</summary>
+
+True and false respectively: no counterexample, no witness. This is not a value of P(x) for a nonexistent object.
+
+</details>
+
+### 5. On $\mathbb R$, decide and justify $\forall x\ (x^2\geq0)$, $\exists x\ (x^2=-1)$ and $\exists x\ (x^2=16)$.
+
+<details>
+<summary>Hint</summary>
+
+Use the property of real squares; one witness suffices for the last statement.
+
+</details>
+
+<details>
+<summary>Worked solution</summary>
+
+True, false, true. Every real square is nonnegative, so no real has square −1. The real 4 is a witness for the last statement.
+
+</details>
+
+### 6. On $\mathbb Z$, let $Q(x,y):x+y=0$. Evaluate $Q(2,-2)$ and $Q(2,2)$. Is the statement “every integer has an opposite integer” true? Justify with a choice of y depending on x.
+
+<details>
+<summary>Hint</summary>
+
+Choose y after fixing x.
+
+</details>
+
+<details>
+<summary>Worked solution</summary>
+
+$Q(2,-2)=1$, $Q(2,2)=0$. For every integer x, choose $y=-x\in\mathbb Z$: $x+y=0$. This previews L17.
 
 </details>
 
@@ -167,6 +278,8 @@ Original project text and examples. Coverage follows PDF pages 44–48 in the re
 **Method and traps :** Domain → predicate → quantifier → evidence. A witness proves ∃; a counterexample refutes ∀. Prove ∀ over the reals with a general argument. On the empty domain: ∀ true, ∃ false.
 
 **Anchor example:** on $X=\{0,1,2\}$, with P(x) “x is even”, ∀ is false (counterexample 1) and ∃ true (witness 0 or 2).
+
+[Printable L11 sheet (A4)](/revision/l11-en.html) — method, table and practice. You can also print the lesson.
 
 Shared reference: [logic and sets](https://uni-math-course.vercel.app/en/cheat-sheet/). To test yourself, hide this sheet and redo a paper question.
 
