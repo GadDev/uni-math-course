@@ -69,12 +69,16 @@ In the PDF’s table, the output is one exactly for $010$ and $110$, in x, y, z 
 
 Here is the simplification justified by factoring (L04):
 
-$$ (\neg x\land y\land\neg z)\lor(x\land y\land\neg z)
-\equiv(\neg x\lor x)\land y\land\neg z $$
+$$
+(\neg x\land y\land\neg z)\lor(x\land y\land\neg z)
+\equiv(\neg x\lor x)\land y\land\neg z
+$$
 
 Distributivity in the factoring direction.
 
-$$\equiv\top\land y\land\neg z\equiv y\land\neg z.$$
+$$
+\equiv\top\land y\land\neg z\equiv y\land\neg z.
+$$
 
 Excluded middle, then AND identity. The x term disappears because the two rows differ only in x. Do not delete a literal without such justification.
 
@@ -141,21 +145,31 @@ In Revision.pdf exercise 4 (physical pages 10–12), the lecturer asks for an as
 
 1.
 
-$$ (\neg x\land\neg y\land\neg z)\lor(\neg x\land y\land\neg z)\lor(\neg x\land y\land z) $$
+$$
+(\neg x\land\neg y\land\neg z)\lor(\neg x\land y\land\neg z)\lor(\neg x\land y\land z)
+$$
 
-$$\equiv\neg x\land[(\neg y\land\neg z)\lor(y\land(\neg z\lor z))]$$
+$$
+\equiv\neg x\land[(\neg y\land\neg z)\lor(y\land(\neg z\lor z))]
+$$
 
 Factoring.
 
-$$\equiv\neg x\land[(\neg y\land\neg z)\lor y]$$
+$$
+\equiv\neg x\land[(\neg y\land\neg z)\lor y]
+$$
 
 Excluded middle, then AND identity.
 
-$$\equiv\neg x\land[(y\lor\neg y)\land(y\lor\neg z)]\equiv\neg x\land(y\lor\neg z)$$
+$$
+\equiv\neg x\land[(y\lor\neg y)\land(y\lor\neg z)]\equiv\neg x\land(y\lor\neg z)
+$$
 
 Distributivity and commutativity, then excluded middle and identity.
 
-$$\equiv\neg(x\lor\neg(y\lor\neg z)).$$
+$$
+\equiv\neg(x\lor\neg(y\lor\neg z)).
+$$
 
 De Morgan and double negation. The expected column is 10110000.
 
@@ -165,11 +179,17 @@ De Morgan and double negation. The expected column is 10110000.
 
 4.
 
-$$ (\neg x\land\neg y\land\neg z)\lor(\neg x\land\neg y\land z)\lor(x\land\neg y\land\neg z)\lor(x\land\neg y\land z) $$
+$$
+(\neg x\land\neg y\land\neg z)\lor(\neg x\land\neg y\land z)\lor(x\land\neg y\land\neg z)\lor(x\land\neg y\land z)
+$$
 
-$$\equiv\neg y\land[(\neg x\land(\neg z\lor z))\lor(x\land(\neg z\lor z))]$$
+$$
+\equiv\neg y\land[(\neg x\land(\neg z\lor z))\lor(x\land(\neg z\lor z))]
+$$
 
-$$\equiv\neg y\land(\neg x\lor x)\equiv\neg y.$$
+$$
+\equiv\neg y\land(\neg x\lor x)\equiv\neg y.
+$$
 
 Factoring, excluded middle and identity. The output depends only on y; x and z are free. A constant formula would not work.
 
@@ -198,9 +218,13 @@ Describe each true row, join the descriptions with $\lor$, and replace $\land$ u
 | 5 | Factor if useful and justify each law. |
 | 6 | If required, remove AND then verify the table. |
 
-$$C\land D\equiv\neg(\neg C\lor\neg D).$$
+$$
+C\land D\equiv\neg(\neg C\lor\neg D).
+$$
 
-$$f_0\equiv\neg(x\lor\neg x),\qquad f_1\equiv x\lor\neg x.$$
+$$
+f_0\equiv\neg(x\lor\neg x),\qquad f_1\equiv x\lor\neg x.
+$$
 
 Warning: canonical DNF need not be minimal. Output 0 adds no minterm. Treat both constants explicitly; do not leave an empty formula. Print the memo and diagrams from the browser.
 

@@ -69,12 +69,16 @@ Dans la table du PDF, la sortie vaut un exactement pour $010$ et $110$, dans l�
 
 Voici la justification de la simplification par factorisation (L04) :
 
-$$ (\neg x\land y\land\neg z)\lor(x\land y\land\neg z)
-\equiv(\neg x\lor x)\land y\land\neg z $$
+$$
+(\neg x\land y\land\neg z)\lor(x\land y\land\neg z)
+\equiv(\neg x\lor x)\land y\land\neg z
+$$
 
 Distributivité dans le sens de la factorisation.
 
-$$\equiv\top\land y\land\neg z\equiv y\land\neg z.$$
+$$
+\equiv\top\land y\land\neg z\equiv y\land\neg z.
+$$
 
 Tiers exclu, puis élément neutre de ET. Le terme x disparaît car les deux lignes ne diffèrent que par x. On ne peut pas effacer une lettre sans une telle justification.
 
@@ -141,21 +145,31 @@ Dans Revision.pdf, exercice 4 (pages physiques 10–12), le professeur demande u
 
 1.
 
-$$ (\neg x\land\neg y\land\neg z)\lor(\neg x\land y\land\neg z)\lor(\neg x\land y\land z) $$
+$$
+(\neg x\land\neg y\land\neg z)\lor(\neg x\land y\land\neg z)\lor(\neg x\land y\land z)
+$$
 
-$$\equiv\neg x\land[(\neg y\land\neg z)\lor(y\land(\neg z\lor z))]$$
+$$
+\equiv\neg x\land[(\neg y\land\neg z)\lor(y\land(\neg z\lor z))]
+$$
 
 Factorisation.
 
-$$\equiv\neg x\land[(\neg y\land\neg z)\lor y]$$
+$$
+\equiv\neg x\land[(\neg y\land\neg z)\lor y]
+$$
 
 Tiers exclu, puis élément neutre de ET.
 
-$$\equiv\neg x\land[(y\lor\neg y)\land(y\lor\neg z)]\equiv\neg x\land(y\lor\neg z)$$
+$$
+\equiv\neg x\land[(y\lor\neg y)\land(y\lor\neg z)]\equiv\neg x\land(y\lor\neg z)
+$$
 
 Distributivité et commutativité, puis tiers exclu et élément neutre.
 
-$$\equiv\neg(x\lor\neg(y\lor\neg z)).$$
+$$
+\equiv\neg(x\lor\neg(y\lor\neg z)).
+$$
 
 De Morgan et double négation. La colonne attendue est 10110000.
 
@@ -165,11 +179,17 @@ De Morgan et double négation. La colonne attendue est 10110000.
 
 4.
 
-$$ (\neg x\land\neg y\land\neg z)\lor(\neg x\land\neg y\land z)\lor(x\land\neg y\land\neg z)\lor(x\land\neg y\land z) $$
+$$
+(\neg x\land\neg y\land\neg z)\lor(\neg x\land\neg y\land z)\lor(x\land\neg y\land\neg z)\lor(x\land\neg y\land z)
+$$
 
-$$\equiv\neg y\land[(\neg x\land(\neg z\lor z))\lor(x\land(\neg z\lor z))]$$
+$$
+\equiv\neg y\land[(\neg x\land(\neg z\lor z))\lor(x\land(\neg z\lor z))]
+$$
 
-$$\equiv\neg y\land(\neg x\lor x)\equiv\neg y.$$
+$$
+\equiv\neg y\land(\neg x\lor x)\equiv\neg y.
+$$
 
 Factorisation, tiers exclu et élément neutre. La sortie dépend seulement de y ; les valeurs de x et z sont libres. Une formule constante ne conviendrait pas.
 
@@ -198,9 +218,13 @@ Décrivez chaque ligne vraie, reliez les descriptions par $\lor$, puis remplacez
 | 5 | Factoriser si utile et justifier chaque loi. |
 | 6 | Si demandé, éliminer ET puis vérifier la table. |
 
-$$C\land D\equiv\neg(\neg C\lor\neg D).$$
+$$
+C\land D\equiv\neg(\neg C\lor\neg D).
+$$
 
-$$f_0\equiv\neg(x\lor\neg x),\qquad f_1\equiv x\lor\neg x.$$
+$$
+f_0\equiv\neg(x\lor\neg x),\qquad f_1\equiv x\lor\neg x.
+$$
 
 Attention : la FND canonique n'est pas nécessairement minimale. Une sortie 0 n'ajoute aucun minterme. Les deux constantes demandent un traitement explicite ; ne laissez pas une formule vide. Imprimez la fiche et les schémas depuis le navigateur.
 
