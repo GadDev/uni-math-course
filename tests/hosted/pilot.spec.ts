@@ -253,6 +253,128 @@ for (const locale of ['fr', 'en']) {
     }
   });
 
+  test(`H2/H3 ${locale}: saved study resume and history follow the signed-in account`, async ({
+    browser,
+  }) => {
+    const context = await contextFor(browser);
+    try {
+      const control = await context.newPage();
+      const progressPath = `/${locale}/progress/`;
+      const homePath = `/${locale}/`;
+      const readingPath = `/${locale}/lessons/L43/`;
+      const readingRows = (page: Page) => page.locator('.reading-history li');
+      const progressResume = (page: Page) =>
+        page.locator('[data-saved-resume]');
+      const ownerB = await login(control, 'b', locale);
+      await control.goto(progressPath);
+      const attemptsB = await historyTotal(control).innerText();
+      const readingB = await readingRows(control).allTextContents();
+      const targetsB = await progressResume(control).evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')),
+      );
+
+      const ownerA = await login(control, 'a', locale);
+      expect(ownerA).not.toBe(ownerB);
+      await control.goto(readingPath);
+      const toggle = control.locator('[data-completion-toggle]');
+      const mark =
+        locale === 'fr' ? 'Marquer comme terminée' : 'Mark as completed';
+      const undo =
+        locale === 'fr'
+          ? 'Marquer comme non terminée'
+          : 'Mark as not completed';
+      await expect(toggle).toBeEnabled();
+      await expect(toggle).toBeVisible();
+      // Re-record the synthetic completion on repeat runs so it is the latest action.
+      if ((await toggle.innerText()) === undo) await toggle.click();
+      await expect(toggle).toHaveText(mark);
+      await toggle.click();
+      await expect(toggle).toHaveText(undo);
+
+      const progress = await context.newPage();
+      await progress.goto(progressPath);
+      await expect(progressResume(progress)).toHaveAttribute(
+        'href',
+        readingPath,
+      );
+      const readingA = readingRows(progress).filter({ hasText: 'L43 ·' });
+      await expect(readingA).toContainText(
+        locale === 'fr' ? 'Lecture terminée' : 'Reading completed',
+      );
+      const completedAt = await readingA
+        .locator('time')
+        .getAttribute('datetime');
+      expect(Number.isFinite(Date.parse(completedAt ?? ''))).toBe(true);
+      const attemptsA = Number(await historyTotal(progress).innerText());
+
+      await control.goto(practice(locale));
+      await control.locator('.pp-options input').first().check();
+      const saved = control.waitForResponse((r) =>
+        r.url().endsWith('/api/attempts/'),
+      );
+      await control.locator('.pp-button-solid').click();
+      const response = await saved;
+      expect(response.status()).toBe(201);
+      const { exerciseId, version } = response.request().postDataJSON();
+      expect(exerciseId).toBe('L05-E01');
+      expect(Number.isSafeInteger(version)).toBe(true);
+      const practiceTarget = `${practice(locale)}?exercise=${exerciseId}&version=${version}`;
+
+      await logout(context, locale);
+      await login(control, 'a', locale);
+      await progress.goto(progressPath);
+      await expect(historyTotal(progress)).toHaveText(String(attemptsA + 1));
+      await expect(
+        progress.locator('.progress-history li').first(),
+      ).toContainText(/L05 · (Exercice|Exercise) 1 ·/);
+      await expect(readingA.locator('time')).toHaveAttribute(
+        'datetime',
+        completedAt!,
+      );
+      await expect(progressResume(progress)).toHaveAttribute(
+        'href',
+        practiceTarget,
+      );
+
+      const home = await context.newPage();
+      const resume = home.locator('[data-study-resume-link]');
+      await home.goto(homePath);
+      await expect(resume).toHaveAttribute('href', practiceTarget);
+      const resumeResponse = await context.request.get('/api/study-resume/');
+      expect(resumeResponse.status()).toBe(200);
+      expect(resumeResponse.headers()['cache-control']).toContain('no-store');
+
+      await login(control, 'b', locale);
+      expect((await revisit(home)).status()).toBe(200);
+      if (targetsB[0]) {
+        await expect(resume).toHaveAttribute('href', targetsB[0]);
+      } else {
+        await expect(home.locator('[data-study-resume-status]')).toContainText(
+          locale === 'fr'
+            ? 'Aucune activité enregistrée'
+            : 'No saved activity yet',
+        );
+        await expect(resume).toBeHidden();
+      }
+      expect((await revisit(progress)).status()).toBe(200);
+      await expect(progress.locator('[data-session-private]')).toHaveAttribute(
+        'data-session-private',
+        ownerB,
+      );
+      await expect(historyTotal(progress)).toHaveText(attemptsB);
+      await expect(readingRows(progress)).toHaveText(
+        readingB.map((row) => row.trim()),
+      );
+
+      await logout(context, locale);
+      expect((await revisit(home)).status()).toBe(401);
+      await expect(home.locator('[data-study-resume]')).toBeHidden();
+      await expect(resume).not.toHaveAttribute('href');
+    } finally {
+      await context.close();
+    }
+  });
+
   for (const failure of ['lost-response', 'deadline'] as const) {
     test(`H3 ${locale}: ${failure} after real commit retries exact payload once`, async ({
       browser,
