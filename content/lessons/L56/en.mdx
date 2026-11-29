@@ -1,7 +1,7 @@
 ---
 lessonId: L56
 locale: en
-version: 1
+version: 2
 status: extended
 title: "LZW: decode and reconstruct the dictionary"
 summary: "Complete pending entries with the first letter of the next chunk."
@@ -64,16 +64,18 @@ Keep four distinct columns: received code, chunk, completed entry, new pending e
 
 ## Progressive exercises and solutions
 
-1. **Starter.** With `A=1, B=2`, decode `1 2`. Which pending entry remains at the end?
-2. **Application.** With `A=1, N=2, S=3`, decode `1 2 4 1 3` and list complete entries.
-3. **Challenge.** A received chunk is `BAN` and the previous pending entry is `NA?=10`. Which entry is completed? Why not `NABAN`?
+**Unaided work.** Write on paper first, then open the solutions. In the workshop, choose Exam practice before revealing the trace; only the result is checked automatically, not your reasoning or dictionary. For a fresh challenge, change the seed or message.
+
+1. **Starter.** With `A=1, B=2`, decode `1 2`. Give the phrases, completed entry and final pending entry.
+2. **Application.** With `A=1, B=2`, decode `1 2 1 3` without a prefilled trace. Write the PDF's four columns: received code, phrase, completed entry and new pending entry. Re-encode the text to check.
+3. **Challenge.** A received phrase is `BAN` and the previous pending entry is `NA?=10`. Which entry is completed? Why not `NABAN`? Justify in general using consecutive encoder phrases.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. Write A, pending `A?=3`; write B, complete `AB=3`, pending `B?=4`. Output **AB**. Final pending entry `B?=4` remains incomplete.
-2. Chunks `A · N · AN · A · S`, text **ANANAS**. Complete entries are `AN=4, NA=5, ANA=6, AS=7`. Final pending entry is `S?=8`.
-3. Complete **NAB=10**. Only the first letter B of BAN replaces the question mark; the whole chunk is written to the output.
+1. Phrases A then B; `AB=3` is complete and `B?=4` remains pending. Text AB.
+2. Trace (code, phrase, completed entry, pending entry): `1 ; A ; — ; A?=3` → `2 ; B ; AB=3 ; B?=4` → `1 ; A ; BA=4 ; A?=5` → `3 ; AB ; AA=5 ; AB?=6`. Text **ABAAB**; re-encoding gives `1 2 1 3`. Check in particular that AA=5 uses just one letter of AB and AB?=6 remains incomplete.
+3. `NAB=10`. The encoder adds the previous phrase followed by the letter that prevented extending it; this letter starts the next phrase. The decoder therefore uses only B to complete NA?, but writes all of BAN to output. Reconstruction preserves addition order.
 
 </details>
 
