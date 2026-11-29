@@ -1,7 +1,7 @@
 ---
 lessonId: L50
 locale: fr
-version: 1
+version: 2
 status: extended
 title: "Des questions oui/non aux codes"
 summary: "Relier les arbres de décision, les codes préfixes et le nombre moyen de questions."
@@ -61,16 +61,18 @@ Sur papier, comparez les deux moyennes $3/2$ et $7/4$ de l'exemple. Le tableau c
 
 ## Exercices avec raisonnement
 
-1. Pour quatre symboles équiprobables, proposez un arbre et calculez sa moyenne.
-2. Pour les probabilités $(3/4,1/8,1/8)$ et les profondeurs $(1,2,2)$, calculez le coût moyen et le pire coût.
-3. Un étudiant affirme : « une moyenne de 1,5 question est impossible ». Que répondez-vous ?
+**Travail sans aide.** Rédigez sur papier avant d'ouvrir les solutions. Justifiez vos hypothèses, vos calculs et vos conclusions. Les critères servent à l'autoévaluation ; aucune preuve n'est notée automatiquement.
+
+1. Pour quatre symboles équiprobables, dessinez un arbre de questions oui/non, écrivez les questions et les mots codes, puis calculez la moyenne et le maximum.
+2. Pour les probabilités $(3/4,1/8,1/8)$, construisez deux arbres : le premier isole le symbole le plus probable, le second le moins probable. Comparez leurs moyennes et leurs maxima. Expliquez pourquoi la forme seule ne suffit pas.
+3. Pour un dé équilibré, construisez un code préfixe de profondeurs 2,2,3,3,3,3. Montrez pourquoi deux questions au maximum ne suffisent pas et vérifiez l'optimalité moyenne par les fusions de Huffman. Répondez à « une moyenne fractionnaire est impossible ».
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. `00`, `01`, `10`, `11` : quatre trajets de deux questions, donc moyenne 2, égale à l'entropie.
-2. $L=3/4+2/8+2/8=5/4$ ; le maximum vaut 2. Il faut pondérer, pas moyenner les trois longueurs sans tenir compte des probabilités.
-3. Les résultats individuels sont entiers, mais leur moyenne pondérée ne l'est pas nécessairement. L'exemple à trois symboles en donne une réalisation explicite.
+1. Demander si le symbole appartient à {c,d}, puis distinguer les deux symboles du groupe retenu. Avec oui=1 et non=0, une attribution possible est a:00, b:01, c:10, d:11. Chaque trajet coûte deux questions ; moyenne 2, maximum 2. Vérifiez que chaque symbole a une feuille et que les codes suivent réellement les réponses. Toute orientation cohérente convient.
+2. Les profondeurs respectives sont (1,2,2) et (2,2,1), en choisissant le dernier symbole pour le second arbre. $L_1=3/4+2/8+2/8=5/4$ et $L_2=2\cdot3/4+2/8+1/8=15/8$. Les deux maxima valent 2. La différence vient de l'affectation des probabilités aux profondeurs. Vérifiez les deux arbres, les produits et les unités.
+3. Un code possible est 00, 01, 100, 101, 110, 111. Deux questions donnent au plus quatre feuilles, donc pas six. Avec six poids 1, Huffman fusionne trois paires de poids 1, puis 2+2=4 et 2+4=6. Le coût total vaut 2+2+2+4+6=16, donc $L=16/6=8/3$, maximum 3. Le code atteint ce coût optimal. Chaque réalisation est entière, mais l'espérance est fractionnaire. Vérifiez le code, la borne sur les feuilles, les minima réinsérés et le calcul.
 
 </details>
 
