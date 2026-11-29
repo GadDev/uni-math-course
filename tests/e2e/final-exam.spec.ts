@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import type { Paper, Question } from '../../src/lib/final-exam/types';
 const origin = 'http://127.0.0.1:4321';
 const bank = JSON.parse(
-  readFileSync('exercises/final-exam/v1.json', 'utf8'),
+  readFileSync('exercises/final-exam/v2.json', 'utf8'),
 ) as Question[];
 async function session(request: APIRequestContext, context?: BrowserContext) {
   const fixture = await (
@@ -50,7 +50,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   };
   const start = {
     action: 'start',
-    version: 1,
+    version: 2,
     expectedLearnerId: f.session.user.id,
     history: [],
   };
@@ -64,7 +64,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   expect(response.headers()['cache-control']).toBe('private, no-store');
   expect(response.headers()['vercel-cdn-cache-control']).toBe('no-store');
   const paper = (await response.json()) as Paper;
-  expect(paper.questions).toHaveLength(18);
+  expect(paper.questions).toHaveLength(20);
   const serialized = JSON.stringify(paper);
   for (const key of [
     'answer',
@@ -89,7 +89,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   );
   const grading = {
     action: 'grade',
-    version: 1,
+    version: 2,
     expectedLearnerId: f.session.user.id,
     ids: paper.ids,
     seed: paper.seed,
@@ -99,13 +99,31 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   const result = await post(grading);
   expect(result.status()).toBe(200);
   const marked = await result.json();
-  expect(marked.automatic).toBe(27);
-  expect(marked.manualMaximum).toBe(33);
+  expect(marked.automatic).toBe(30);
+  expect(marked.manualMaximum).toBe(38);
+  const legacyIds = paper.ids.slice(0, 18);
+  const legacyResponses = Object.fromEntries(
+    legacyIds.map((id) => [id, responses[id]]),
+  );
+  const legacy = await post({
+    ...grading,
+    version: 1,
+    ids: legacyIds,
+    responses: legacyResponses,
+  });
+  expect(legacy.status()).toBe(200);
+  expect(await legacy.json()).toMatchObject({
+    version: 1,
+    automatic: 27,
+    automaticMaximum: 27,
+    manualMaximum: 33,
+  });
+  expect((await post({ ...grading, version: 1 })).status()).toBe(400);
   expect((await post(start, 'https://outside.example')).status()).toBe(403);
   expect((await post({ ...start, expectedLearnerId: 'other' })).status()).toBe(
     409,
   );
-  expect((await post({ ...start, version: 2 })).status()).toBe(409);
+  expect((await post({ ...start, version: 1 })).status()).toBe(409);
   expect(
     (await post({ ...grading, ids: [...paper.ids].reverse() })).status(),
   ).toBe(400);
@@ -140,13 +158,13 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
     'Rappel sans notes',
   );
   const start = page.getByRole('button', {
-    name: 'Commencer les 120 minutes',
+    name: 'Commencer les 135 minutes',
     exact: true,
   });
   await expect(start).toBeEnabled();
   await start.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('[data-question]')).toHaveCount(18);
+  await expect(page.locator('[data-question]')).toHaveCount(20);
   const first = (await page.evaluate(
     () => JSON.parse(sessionStorage.getItem('um-practice:final:v1')!).paper,
   )) as Paper;
@@ -164,7 +182,7 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
         await section.locator(`input[value="${answer}"]`).check();
   }
   await page.reload();
-  await expect(page.locator('[data-question]')).toHaveCount(18);
+  await expect(page.locator('[data-question]')).toHaveCount(20);
   const restored = await page.evaluate(
     () => JSON.parse(sessionStorage.getItem('um-practice:final:v1')!).paper,
   );
@@ -189,16 +207,16 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
       exact: true,
     })
     .click();
-  await expect(page.locator('.exam-results')).toContainText('27 / 27');
-  await expect(page.locator('.exam-results')).toContainText('33 points');
-  await expect(page.locator('.exam-solution')).toHaveCount(18);
+  await expect(page.locator('.exam-results')).toContainText('30 / 30');
+  await expect(page.locator('.exam-results')).toContainText('38 points');
+  await expect(page.locator('.exam-solution')).toHaveCount(20);
   await expect(page.locator('.exam-results h2')).toBeFocused();
   for (const select of await page.locator('.self-mark select').all()) {
     const value = await select.locator('option').last().getAttribute('value');
     await select.selectOption(value!);
   }
   await expect(page.locator('.exam-results')).toContainText(
-    '60 / 60, soit 20 / 20',
+    '68 / 68, soit 20 / 20',
   );
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.exam-question-nav')).toBeHidden();
@@ -212,7 +230,7 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
       exact: true,
     })
     .click();
-  await expect(page.locator('.exam-results')).toContainText('27 / 27');
+  await expect(page.locator('.exam-results')).toContainText('30 / 30');
   await page
     .getByRole('button', {
       name: 'Préparer une nouvelle tentative',
@@ -220,7 +238,7 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
     })
     .click();
   await start.click();
-  await expect(page.locator('[data-question]')).toHaveCount(18);
+  await expect(page.locator('[data-question]')).toHaveCount(20);
   const second = (await page.evaluate(
     () => JSON.parse(sessionStorage.getItem('um-practice:final:v1')!).paper,
   )) as Paper;
@@ -236,11 +254,11 @@ test('elapsed deadline freezes responses across reload and failed grading remain
   await page.clock.install();
   await page.goto('/fr/training-exams/final/');
   await page
-    .getByRole('button', { name: 'Commencer les 120 minutes', exact: true })
+    .getByRole('button', { name: 'Commencer les 135 minutes', exact: true })
     .click();
   const textarea = page.locator('textarea').first();
   await textarea.fill('Conserver ce brouillon.');
-  await page.clock.fastForward(120 * 60 * 1000 + 2000);
+  await page.clock.fastForward(135 * 60 * 1000 + 2000);
   await expect(page.getByRole('timer')).toHaveText('0:00');
   await expect(textarea).toBeDisabled();
   await page.reload();
@@ -266,7 +284,7 @@ test('elapsed deadline freezes responses across reload and failed grading remain
       exact: true,
     })
     .click();
-  await expect(page.locator('.exam-results')).toContainText('0 / 27');
+  await expect(page.locator('.exam-results')).toContainText('0 / 30');
 });
 
 test('storage failure and account change preserve session boundaries', async ({
@@ -288,9 +306,9 @@ test('storage failure and account change preserve session boundaries', async ({
     'stockage est indisponible',
   );
   await page
-    .getByRole('button', { name: 'Commencer les 120 minutes', exact: true })
+    .getByRole('button', { name: 'Commencer les 135 minutes', exact: true })
     .click();
-  await expect(page.locator('[data-question]')).toHaveCount(18);
+  await expect(page.locator('[data-question]')).toHaveCount(20);
   await session(request, context);
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(page.getByRole('alert')).toContainText('Votre session a changé');

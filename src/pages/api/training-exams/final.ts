@@ -12,7 +12,7 @@ import {
   parseHistory,
   parseResponses,
 } from '../../../lib/final-exam/responses';
-import { BANK_VERSION } from '../../../lib/final-exam/types';
+import { BANK_VERSION, isExamVersion } from '../../../lib/final-exam/types';
 export const prerender = false;
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -37,9 +37,11 @@ export const POST: APIRoute = async ({ locals, request }) => {
   if (!isObject(body)) return json(400, { error: 'invalid_body' });
   if (body.expectedLearnerId !== user.id)
     return json(409, { error: 'learner_context_changed' });
-  if (body.version !== BANK_VERSION)
+  if (!isExamVersion(body.version))
     return json(409, { error: 'exam_version_changed' });
   if (body.action === 'start') {
+    if (body.version !== BANK_VERSION)
+      return json(409, { error: 'exam_version_changed' });
     if (Object.keys(body).length !== 4)
       return json(400, { error: 'invalid_body' });
     const history = parseHistory(body.history);
@@ -52,7 +54,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
   }
   if (body.action !== 'grade' || Object.keys(body).length !== 7)
     return json(400, { error: 'invalid_body' });
-  const paper = reconstruct(body.ids, body.seed, body.startedAt);
+  const paper = reconstruct(body.ids, body.seed, body.startedAt, body.version);
   if (!paper) return json(400, { error: 'invalid_paper' });
   const responses = parseResponses(paper, body.responses);
   if (!responses) return json(400, { error: 'invalid_responses' });
