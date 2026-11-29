@@ -1,7 +1,7 @@
 ---
 lessonId: L43
 locale: en
-version: 2
+version: 3
 status: extended
 title: "From messages to bits"
 summary: "Understand source coding with guided examples."
@@ -30,7 +30,7 @@ Imagine a cloakroom: each item needs a different label. Bits are the label’s s
 
 ## 01 · Why encode information?
 
-**Source motivation, p. 2.** The Perseverance rover and the first image after its arrival on Mars motivate a question: how does an image travel such a distance? Page 3 draws the conceptual chain **sender → channel → receiver**. Both endpoints need to agree how the data is represented.
+**Source motivation, p. 2.** The Perseverance rover and the first image after its arrival on Mars motivate a question: how does an image travel such a distance? Page 3 draws the conceptual chain **sender → channel → receiver**. Both endpoints need to agree how the data is represented. Page 4 introduces Shannon's 1948 work as the starting point for mathematically quantifying information.
 
 A message might be text, an image, audio or video. A **bit** is one symbol of the binary alphabet $T=\{0,1\}$. A binary string is a word over that alphabet; it does not intrinsically mean an image or a letter. **An encoding is a convention**, and a decoder must know that convention.
 
@@ -114,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-To decode: split these bits into bytes, interpret each byte according to UTF-8, and restore the characters in order. Byte splitting works here because every character uses one byte; **UTF-8 does not always use one byte per character**.
+To decode: split the bits into bytes, apply the UTF-8 decoder to the complete byte sequence, and restore the characters in order. Byte splitting works here because every character uses one byte; **UTF-8 does not always use one byte per character**.
 
 ## 04 · Transmission has several separate challenges
 

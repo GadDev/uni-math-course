@@ -1,7 +1,7 @@
 ---
 lessonId: L43
 locale: fr
-version: 2
+version: 3
 status: extended
 title: "Des messages aux bits"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -30,7 +30,7 @@ Imaginez un vestiaire : chaque objet doit recevoir une étiquette différente. L
 
 ## 01 · Pourquoi coder ?
 
-**Motivation du PDF, p. 2.** Le robot Perseverance et sa première image après son arrivée sur Mars illustrent une question : comment transmettre une image à distance ? La figure conceptuelle de la p. 3 est **émetteur → canal → récepteur**. Avant d'envoyer quoi que ce soit, les deux extrémités doivent s'accorder sur la représentation des données.
+**Motivation du PDF, p. 2.** Le robot Perseverance et sa première image après son arrivée sur Mars illustrent une question : comment transmettre une image à distance ? La figure conceptuelle de la p. 3 est **émetteur → canal → récepteur**. Avant d'envoyer quoi que ce soit, les deux extrémités doivent s'accorder sur la représentation des données. La p. 4 présente le travail de Shannon (1948) comme point de départ de la quantification mathématique de l'information.
 
 Un message peut être un texte, une image, un son ou une vidéo. Un **bit** est un symbole appartenant à l'alphabet binaire $T=\{0,1\}$. Une suite binaire est un mot sur cet alphabet ; elle ne représente pas spontanément une image ou une lettre. **Le codage est une convention**, et le décodage doit connaître cette convention.
 
@@ -114,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-Pour décoder : regrouper ici les bits par octets, lire chaque octet selon UTF-8, puis restituer les caractères dans l'ordre. Le regroupement convient à cet exemple parce que ses caractères sont tous codés sur un octet ; **UTF-8 n'a pas toujours un octet par caractère**.
+Pour décoder : regrouper les bits par octets, puis appliquer le décodeur UTF-8 à la séquence complète et restituer les caractères dans l'ordre. Le regroupement convient à cet exemple parce que ses caractères sont tous codés sur un octet ; **UTF-8 n'a pas toujours un octet par caractère**.
 
 ## 04 · La transmission a plusieurs problèmes
 
