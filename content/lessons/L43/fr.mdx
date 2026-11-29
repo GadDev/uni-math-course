@@ -1,7 +1,7 @@
 ---
 lessonId: L43
 locale: fr
-version: 3
+version: 4
 status: extended
 title: "Des messages aux bits"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -122,12 +122,26 @@ Pour décoder : regrouper les bits par octets, puis appliquer le décodeur UTF-8
 
 **Confusion fréquente.** Croire que le mot « binaire » signifie « secret » : un message composé de $0$ et de $1$ peut être parfaitement lisible si la convention de décodage est connue.
 
-## Vérifiez vos acquis — solutions incluses
+## Vérifiez vos acquis — d'abord sans correction
 
-1. **Question.** Combien de mots de quatre bits ? **Réponse.** $2^4=16$.
-2. **Question.** Peut-on coder sept états par trois bits à longueur fixe ? **Réponse.** Oui, huit mots distincts sont disponibles ; un mot reste inutilisé.
-3. **Question.** Une image et un texte ayant la même suite de bits ont-ils forcément le même sens ? **Réponse.** Non ; la représentation et le format déterminent l'interprétation.
-4. **Question.** Si un canal inverse un bit, le codage de texte détectera-t-il forcément l'erreur ? **Réponse.** Non ; il faut un mécanisme supplémentaire de détection ou de correction.
+Rédigez les calculs et les justifications sur papier avant d'ouvrir la correction. Pour vous autoévaluer, vérifiez à la fois le résultat, la méthode et les unités ou hypothèses demandées. Cette activité n'est pas notée automatiquement.
+
+1. Combien de mots de quatre bits ?
+2. Peut-on coder sept états par trois bits à longueur fixe ?
+3. Une station transmet une image par radio à un ordinateur. Identifiez les trois rôles. Une image et un texte ayant la même suite de bits ont-ils forcément le même sens ? Justifiez.
+4. Si un canal inverse un bit, le codage de texte détectera-t-il forcément l'erreur ? Donnez une raison.
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. $2^4=16$.
+2. Oui, huit mots distincts sont disponibles ; un mot reste inutilisé.
+3. Émetteur : station ; canal : liaison radio ; récepteur : ordinateur. Non : le format détermine l'interprétation.
+4. Non ; il faut un mécanisme supplémentaire de détection ou de correction.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Suite.** [L44](/fr/lessons/L44/) introduit les alphabets et la fonction de codage.
 
