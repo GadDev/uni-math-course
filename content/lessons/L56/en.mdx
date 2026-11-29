@@ -58,7 +58,7 @@ Output is `B · A · N · AN · A · BA · NA · NA`, giving **BANANABANANA**. C
 
 ## 04 · Check without losing your place
 
-Keep four distinct columns: received code, chunk, completed entry, new pending entry. Check the dictionary available **before** the code. Then verify that each added index follows the previous one without gaps. Finally, re-encode the text with the same alphabet: the original codes must return.
+Keep four distinct columns: received code, chunk, completed entry, new pending entry. Check the dictionary available **before** the code. Then verify that each added index follows the previous one without gaps. Finally, re-encode the text with the same initial dictionary in the same order: if the codes came from the greedy encoder, you must recover the original sequence.
 
 [Open the LZW workshop and choose Decoding](/en/chapters/C04/lzw/). The dictionary visually distinguishes pending entries from usable entries.
 
