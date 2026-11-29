@@ -1,7 +1,7 @@
 ---
 lessonId: L53
 locale: fr
-version: 3
+version: 4
 status: extended
 title: "Pourquoi l’entropie est une borne inférieure de la longueur moyenne"
 summary: "Assembler McMillan et Gibbs pour démontrer la borne et son cas d’égalité."
@@ -158,19 +158,21 @@ Développer d’abord $\log_2q_i=-\ell_i-\log_2K$. L’opposé pondéré devient
 
 ## Exercices et solutions
 
-1. Reconstituez la preuve sans regarder : quelles sont les deux normalisations ?
-2. Pour les probabilités $(1/2,1/4,1/4)$ et longueurs $(2,3,3)$, calculez K, q et les trois termes.
-3. Une source uniforme sur trois symboles peut-elle avoir une longueur moyenne égale à son entropie avec un code binaire symbole par symbole ?
+**Travail sans aide.** Rédigez sur papier avant d'ouvrir les solutions. Justifiez vos hypothèses, vos calculs et vos conclusions. Les critères servent à l'autoévaluation ; aucune preuve n'est notée automatiquement.
+
+1. Sans regarder la preuve ni le schéma, démontrez la borne $H(S)\le L(c)$ pour un code binaire à décodage unique, symbole par symbole. Énoncez toutes les hypothèses, construisez la distribution à partir des longueurs, appliquez Gibbs et justifiez l'égalité dans les deux sens.
+2. Comparez deux codes préfixes : A, probabilités $(1/2,1/4,1/4)$ et mots 00,010,011 ; B, probabilités $(1/4,1/2,1/4)$ et mots 0,10,11. Calculez K, q, H, L et le terme intermédiaire pour chacun. Quelle inégalité est stricte dans chaque cas ?
+3. Une source uniforme sur trois symboles peut-elle avoir une longueur moyenne égale à son entropie avec un code binaire à décodage unique symbole par symbole ? Justifiez sans vous limiter à un exemple de code.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. p somme à 1 par hypothèse ; les poids binaires deviennent q après division par K. Gibbs puis McMillan terminent la preuve.
-2. $K=1/4+1/8+1/8=1/2$, $q=(1/2,1/4,1/4)$ et $H=3/2$, $L+\log_2K=3/2$, $L=5/2$. Seule la seconde inégalité est stricte.
-3. Non : $1/3$ n'est pas une puissance inverse de deux d'exposant entier. Huffman donne les longueurs 1, 2, 2, de moyenne $5/3>\log_2 3$.
+1. Alphabet fini d'au moins deux symboles, $p_i>0$, $\sum_i p_i=1$, mots non vides de longueurs entières positives, décodage unique. Par McMillan, $K=\sum_i2^{-\ell_i}\le1$ et K est strictement positif. Poser $q_i=2^{-\ell_i}/K>0$ ; $\sum_i q_i=1$. Gibbs donne $H(S)\le-\sum_i p_i\log_2q_i$. Comme $\log_2q_i=-\ell_i-\log_2K$, on obtient $-\sum_i p_i\log_2q_i=L(c)+\log_2K\sum_i p_i=L(c)+\log_2K$. Enfin $\log_2K\le0$, donc $H(S)\le L(c)+\log_2K\le L(c)$. L'égalité exige q=p et K=1, soit $p_i=2^{-\ell_i}$ pour tout i ; réciproquement cette relation donne K=1 et q=p. Critères : hypothèses, borne et positivité de K ; normalisation ; Gibbs ; développement exact et signe ; égalité complète.
+2. A : $K=1/2$, $q=(1/2,1/4,1/4)=p$, $H=3/2$, $L=5/2$ et $L+\log_2K=3/2$. Seule la seconde inégalité est stricte. B : $K=1$, $q=(1/2,1/4,1/4)\ne p$, $H=3/2$, $L=7/4$ et $L+\log_2K=7/4$. Seule la première est stricte. Vérifiez les deux calculs et attribuez chaque stricte inégalité à son hypothèse d'égalité défaillante.
+3. Non : $1/3$ n'est pas une puissance inverse de deux d'exposant entier. La condition nécessaire d'égalité de la preuve exclut toutes les tables admissibles. Huffman donne les longueurs 1,2,2, de moyenne $5/3>\log_2 3$, ce qui illustre mais ne remplace pas le raisonnement général.
 
 </details>
 
 ## À retenir et suite
 
-Hypothèses → McMillan → normalisation → Gibbs → logarithme négatif ou nul. L'égalité demande à la fois un arbre complet et les probabilités adaptées à ses profondeurs. [L54](/fr/lessons/L54/) montre comment coder des blocs pour réduire l'écart par symbole.
+Hypothèses → McMillan → normalisation → Gibbs → logarithme négatif ou nul. L'égalité demande une somme de Kraft égale à 1 et les probabilités adaptées aux longueurs. [L54](/fr/lessons/L54/) montre comment coder des blocs pour réduire l'écart par symbole.
