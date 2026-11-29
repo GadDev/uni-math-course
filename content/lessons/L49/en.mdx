@@ -1,7 +1,7 @@
 ---
 lessonId: L49
 locale: en
-version: 3
+version: 4
 status: extended
 title: "Huffman coding: build a compression tree"
 summary: "Step-by-step introduction to Huffman trees and codes."
@@ -156,14 +156,30 @@ One table is A→`0`, B→`100`, R→`101`, C→`110`, D→`111`. Another tie-ba
 
 **Page 20: precise scope.** Huffman is optimal among binary uniquely decodable codes for a fixed source and symbol-by-symbol coding. Our exchange argument proves the prefix case; [L51](/en/lessons/L51/) explains the extension to all uniquely decodable codes using McMillan and Kraft's converse. [L54](/en/lessons/L54/) changes the alphabet by grouping symbols: this can improve per-symbol cost without contradicting that optimality.
 
-## 06 · Check your understanding, with solutions
+## 06 · Check your understanding — before revealing solutions
 
-1. Which weights merge first? **Answer:** 2 and 2, producing weight 4.
-2. Why does that node weigh 4? **Answer:** its two leaves represent two plus two occurrences.
-3. What is C's codeword in **our tree**? **Answer:** 110, three bits.
-4. Encode AAAB. **Answer:** 0 + 0 + 0 + 10 = 00010 (5 bits).
-5. Can we add codeword 01 for a new letter while retaining A=0? **Answer:** no, because 0 would be its prefix.
-6. Can ties generate different bit strings? **Answer:** yes, while the optimal average lengths are the same.
+Write your calculations and justifications on paper before consulting the solutions. Check the result, steps and requested assumptions; this is self-assessment, not automatic marking.
+
+1. For the counts in our example A:8, B:4, C:2, D:2, which weights merge first?
+2. Construct a new Huffman tree on paper for A:6, B:3, C:2, D:1. Give all merges, codewords and the mean. Justify the two minima at every step.
+3. What is C's codeword in **our tree**?
+4. Encode AAAB.
+5. Can we add codeword 01 for a new letter while retaining A=0?
+6. Can ties generate different bit strings? Is the saving over fixed-length coding always strict?
+
+<details className="info-answer">
+<summary>Show solutions and criteria</summary>
+
+1. 2 and 2, producing weight 4.
+2. Merges 1+2=3, 3+3=6, 6+6=12. One valid tree gives A=0, B=10, D=110, C=111. Total cost 3+6+12=21 bits, mean 21/12=7/4 bits per symbol. For self-assessment, check minima and reinsertion, paths consistent with your tree and weighted cost. Any valid branch orientation or tie choice is accepted.
+3. 110, three bits.
+4. 0 + 0 + 0 + 10 = 00010 (5 bits).
+5. no, because 0 would be its prefix.
+6. yes, while the optimal average lengths are the same. No: four equal counts give four two-bit words, just like a minimal fixed-length code, before tree-transmission overhead.
+
+</details>
+
+For further paper practice: [Chapter 4 workbook and solutions](/en/exercises/#chapter-04) (L43–L49, bilingual).
 
 **Further source (not part of the supplied PDF):** Stanford's Huffman coding tutorial, [Read the Huffman background](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1252/lectures/24-huffman/huffman_background.html).
 
