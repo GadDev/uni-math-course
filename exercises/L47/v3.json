@@ -1,0 +1,1267 @@
+{
+  "lessonId": "L47",
+  "version": 3,
+  "exerciseCount": 15,
+  "exercises": [
+    {
+      "id": "L47-E01",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O01",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Calculer L(c) pour x→0, y→10, z→11 et p(x)=1/2, p(y)=1/3, p(z)=1/6.",
+        "en": "Calculate L(c) for x→0, y→10, z→11 and p(x)=1/2, p(y)=1/3, p(z)=1/6."
+      },
+      "hint": {
+        "fr": "Associez chaque probabilité à la longueur de son propre mot code, puis additionnez les produits.",
+        "en": "Pair each probability with its own codeword length, then add the products."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5/3$",
+            "en": "$5/3$"
+          },
+          "feedback": {
+            "fr": "C'est la moyenne non pondérée des trois longueurs.",
+            "en": "This is the unweighted mean of the three lengths."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Vous avez additionné les longueurs sans les probabilités.",
+            "en": "You added lengths without their probabilities."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$3/2$",
+            "en": "$3/2$"
+          },
+          "feedback": {
+            "fr": "Réponse : 3/2. L(c)=(3+4+2)/6=3/2. Unité : bits par symbole source.",
+            "en": "Answer: 3/2. L(c)=(3+4+2)/6=3/2. Unit: bits per source symbol."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 3/2. L(c)=(3+4+2)/6=3/2. Unité : bits par symbole source.",
+        "en": "Answer: 3/2. L(c)=(3+4+2)/6=3/2. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E02",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O02",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Sur un message contenant exactement 4 x, 3 y et 2 z, combien de bits produit x→10, y→0, z→11 ?",
+        "en": "For exactly 4 x, 3 y and 2 z, how many bits does x→10, y→0, z→11 produce?"
+      },
+      "hint": {
+        "fr": "Multipliez chaque effectif par le nombre de bits de son mot code.",
+        "en": "Multiply each count by its codeword bit length."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$14$",
+            "en": "$14$"
+          },
+          "feedback": {
+            "fr": "Recomptez le coût de chaque groupe : x et z coûtent deux bits par occurrence.",
+            "en": "Recount each group: x and z cost two bits per occurrence."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$15$",
+            "en": "$15$"
+          },
+          "feedback": {
+            "fr": "Réponse : 15. 4×2+3×1+2×2=15.",
+            "en": "Answer: 15. 4×2+3×1+2×2=15."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$9$",
+            "en": "$9$"
+          },
+          "feedback": {
+            "fr": "Ne comptez pas seulement les symboles : certains coûtent deux bits.",
+            "en": "Do not count only symbols: some cost two bits."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 15. 4×2+3×1+2×2=15.",
+        "en": "Answer: 15. 4×2+3×1+2×2=15."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E03",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O03",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec p(x)=5/12, p(y)=1/3, p(z)=1/4 et x→10, y→11, z→0, quelle est la contribution de x à L(c) ?",
+        "en": "With p(x)=5/12, p(y)=1/3, p(z)=1/4 and x→10, y→11, z→0, what does x contribute to L(c)?"
+      },
+      "hint": {
+        "fr": "Ne calculez que le produit associé au symbole demandé, en conservant les zéros initiaux du mot code.",
+        "en": "Compute only the product for the requested symbol, retaining leading zeros of the codeword."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5/6$",
+            "en": "$5/6$"
+          },
+          "feedback": {
+            "fr": "Réponse : 5/6. p(x)|c(x)|=5/6. Unité : bits par symbole source.",
+            "en": "Answer: 5/6. p(x)|c(x)|=5/6. Unit: bits per source symbol."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$5/12$",
+            "en": "$5/12$"
+          },
+          "feedback": {
+            "fr": "Il manque le facteur longueur, deux bits.",
+            "en": "The two-bit length factor is missing."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "C'est la longueur seule, sans pondération.",
+            "en": "This is the length alone, without weighting."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 5/6. p(x)|c(x)|=5/6. Unité : bits par symbole source.",
+        "en": "Answer: 5/6. p(x)|c(x)|=5/6. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E04",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec p(x)=2/5, p(y)=1/3, p(z)=4/15 et x→00, y→01, z→1, quelle est la contribution de y à L(c) ?",
+        "en": "With p(x)=2/5, p(y)=1/3, p(z)=4/15 and x→00, y→01, z→1, what does y contribute to L(c)?"
+      },
+      "hint": {
+        "fr": "Ne calculez que le produit associé au symbole demandé, en conservant les zéros initiaux du mot code.",
+        "en": "Compute only the product for the requested symbol, retaining leading zeros of the codeword."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$1/3$",
+            "en": "$1/3$"
+          },
+          "feedback": {
+            "fr": "Il manque le facteur longueur du mot code de y.",
+            "en": "The length factor of y's codeword is missing."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "C'est la longueur seule, sans pondération.",
+            "en": "This is the length alone, without weighting."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$2/3$",
+            "en": "$2/3$"
+          },
+          "feedback": {
+            "fr": "Réponse : 2/3. p(y)|c(y)|=2/3. Unité : bits par symbole source.",
+            "en": "Answer: 2/3. p(y)|c(y)|=2/3. Unit: bits per source symbol."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 2/3. p(y)|c(y)|=2/3. Unité : bits par symbole source.",
+        "en": "Answer: 2/3. p(y)|c(y)|=2/3. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E05",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec p(x)=7/18, p(y)=1/3, p(z)=5/18 et x→1, y→00, z→01, quelle est la contribution de z à L(c) ?",
+        "en": "With p(x)=7/18, p(y)=1/3, p(z)=5/18 and x→1, y→00, z→01, what does z contribute to L(c)?"
+      },
+      "hint": {
+        "fr": "Ne calculez que le produit associé au symbole demandé, en conservant les zéros initiaux du mot code.",
+        "en": "Compute only the product for the requested symbol, retaining leading zeros of the codeword."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5/18$",
+            "en": "$5/18$"
+          },
+          "feedback": {
+            "fr": "Il manque le facteur longueur de deux bits.",
+            "en": "The two-bit length factor is missing."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$5/9$",
+            "en": "$5/9$"
+          },
+          "feedback": {
+            "fr": "Réponse : 5/9. p(z)|c(z)|=5/9. Unité : bits par symbole source.",
+            "en": "Answer: 5/9. p(z)|c(z)|=5/9. Unit: bits per source symbol."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "C'est la longueur seule, sans pondération.",
+            "en": "This is the length alone, without weighting."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 5/9. p(z)|c(z)|=5/9. Unité : bits par symbole source.",
+        "en": "Answer: 5/9. p(z)|c(z)|=5/9. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E06",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Quelle est la longueur de c(xxyz) pour x→00, y→1, z→01 ?",
+        "en": "What is the length of c(xxyz) using x→00, y→1, z→01?"
+      },
+      "hint": {
+        "fr": "Multipliez chaque effectif par le nombre de bits de son mot code.",
+        "en": "Multiply each count by its codeword bit length."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$7$",
+            "en": "$7$"
+          },
+          "feedback": {
+            "fr": "La concaténation donne 00|00|1|01, soit 7 bits (les séparateurs ne comptent pas).",
+            "en": "Concatenation gives 00|00|1|01, or 7 bits (separators are not bits)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Vous avez compté x une seule fois ; le message contient deux x.",
+            "en": "You counted x only once; the message contains two x symbols."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "C'est le nombre de symboles source, pas de bits codés.",
+            "en": "This is the source symbol count, not encoded bits."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "La concaténation donne 00|00|1|01, soit 7 bits (les séparateurs ne comptent pas).",
+        "en": "Concatenation gives 00|00|1|01, or 7 bits (separators are not bits)."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E07",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O01",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Pour p(x)=3/8, p(y)=1/3, p(z)=7/24, quelle serait la longueur moyenne d'un code à trois mots de 2 bits chacun ?",
+        "en": "For p(x)=3/8, p(y)=1/3, p(z)=7/24, what is the average length if all three codewords have 2 bits?"
+      },
+      "hint": {
+        "fr": "Si toutes les longueurs sont identiques, factorisez cette longueur dans la somme pondérée.",
+        "en": "If all lengths are equal, factor that length out of the weighted sum."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Vous avez additionné les longueurs sans pondération.",
+            "en": "You added the lengths without weighting."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$2/3$",
+            "en": "$2/3$"
+          },
+          "feedback": {
+            "fr": "Les probabilités sont déjà normalisées ; inutile de diviser encore par trois.",
+            "en": "Probabilities are already normalized; do not divide by three again."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "Réponse : 2. La somme des probabilités est 1, donc L=2×1=2. Unité : bits par symbole source.",
+            "en": "Answer: 2. Probabilities sum to 1, so L=2×1=2. Unit: bits per source symbol."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 2. La somme des probabilités est 1, donc L=2×1=2. Unité : bits par symbole source.",
+        "en": "Answer: 2. Probabilities sum to 1, so L=2×1=2. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E08",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O02",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Comparer le code x→100, y→0, z→101 (L(c)=7/3) à un code à longueur fixe de 2 bits : donner 2-L(c), éventuellement négatif.",
+        "en": "Compare x→100, y→0, z→101 (L(c)=7/3) to a fixed 2-bit code: find 2-L(c), possibly negative."
+      },
+      "hint": {
+        "fr": "Soustrayez la longueur moyenne variable de la longueur fixe, dans cet ordre.",
+        "en": "Subtract the variable average length from the fixed length, in that order."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$1/3$",
+            "en": "$1/3$"
+          },
+          "feedback": {
+            "fr": "Vous avez inversé l'ordre de la soustraction.",
+            "en": "You reversed the subtraction."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$-1/3$",
+            "en": "$-1/3$"
+          },
+          "feedback": {
+            "fr": "2−7/3=6/3−7/3=−1/3 bit par symbole. Le signe négatif indique que le code variable coûte en moyenne davantage.",
+            "en": "2−7/3=6/3−7/3=−1/3 bit per symbol. The negative sign means the variable code costs more on average."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$13/3$",
+            "en": "$13/3$"
+          },
+          "feedback": {
+            "fr": "Vous avez additionné les deux longueurs.",
+            "en": "You added the two lengths."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "2−7/3=6/3−7/3=−1/3 bit par symbole. Le signe négatif indique que le code variable coûte en moyenne davantage.",
+        "en": "2−7/3=6/3−7/3=−1/3 bit per symbol. The negative sign means the variable code costs more on average."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E09",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Donner les longueurs des mots codes (x,y,z) pour x→00, y→010, z→011.",
+        "en": "Give codeword lengths (x,y,z) for x→00, y→010, z→011."
+      },
+      "hint": {
+        "fr": "Comptez les positions binaires, même si elles valent zéro.",
+        "en": "Count binary positions, even when they are zero."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$2,3,3$",
+            "en": "$2,3,3$"
+          },
+          "feedback": {
+            "fr": "Réponse : 2,3,3. On compte les bits : (2,3,3).",
+            "en": "Answer: 2,3,3. Count the bits: (2,3,3)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$0,2,2$",
+            "en": "$0,2,2$"
+          },
+          "feedback": {
+            "fr": "Vous avez ignoré les zéros initiaux. Ils comptent comme positions binaires.",
+            "en": "You ignored leading zeros. They count as binary positions."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$2,2,2$",
+            "en": "$2,2,2$"
+          },
+          "feedback": {
+            "fr": "Les mots 010 et 011 contiennent trois positions.",
+            "en": "The words 010 and 011 each have three positions."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 2,3,3. On compte les bits : (2,3,3).",
+        "en": "Answer: 2,3,3. Count the bits: (2,3,3)."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E10",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→000, y→001, z→01 est-il préfixe ? Ce fait permet-il le décodage unique ?",
+        "en": "Is x→000, y→001, z→01 prefix-free? Does this imply unique decoding?"
+      },
+      "hint": {
+        "fr": "Comparez chaque mot code avec le début des autres, sans confondre préfixe et suffixe.",
+        "en": "Compare each codeword with the beginning of the others, not their endings."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non, car des mots commencent par le même bit.",
+            "en": "No, because some words start with the same bit."
+          },
+          "feedback": {
+            "fr": "Un début commun ne signifie pas qu'un mot entier est le préfixe d'un autre.",
+            "en": "A shared beginning does not mean an entire word is a prefix of another."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Oui, mais cela ne suffit pas pour un décodage unique.",
+            "en": "Yes, but that does not ensure unique decoding."
+          },
+          "feedback": {
+            "fr": "Des mots codes distincts, non vides et sans préfixe se décodent de façon unique.",
+            "en": "Distinct, nonempty, prefix-free codewords are uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui : aucun mot code n'est le début d'un autre ; la propriété de préfixe implique le décodage unique.",
+            "en": "Yes: no codeword starts another; prefix-free codes are uniquely decodable."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Oui : aucun mot code n'est le début d'un autre ; la propriété de préfixe implique le décodage unique.",
+        "en": "Yes: no codeword starts another; prefix-free codes are uniquely decodable."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E11",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O05",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec p(x)=1/2, p(y)=1/3, p(z)=1/6 et x→0, y→10, z→11, quelle est la contribution de x à L(c) ?",
+        "en": "With p(x)=1/2, p(y)=1/3, p(z)=1/6 and x→0, y→10, z→11, what does x contribute to L(c)?"
+      },
+      "hint": {
+        "fr": "Ne calculez que le produit associé au symbole demandé, en conservant les zéros initiaux du mot code.",
+        "en": "Compute only the product for the requested symbol, retaining leading zeros of the codeword."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$1$",
+            "en": "$1$"
+          },
+          "feedback": {
+            "fr": "C'est la longueur de x sans sa probabilité.",
+            "en": "This is x's length without its probability."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$1/2$",
+            "en": "$1/2$"
+          },
+          "feedback": {
+            "fr": "Réponse : 1/2. p(x)|c(x)|=1/2. Unité : bits par symbole source.",
+            "en": "Answer: 1/2. p(x)|c(x)|=1/2. Unit: bits per source symbol."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$3/2$",
+            "en": "$3/2$"
+          },
+          "feedback": {
+            "fr": "C'est la moyenne totale, pas la contribution de x.",
+            "en": "This is the full average, not x's contribution."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 1/2. p(x)|c(x)|=1/2. Unité : bits par symbole source.",
+        "en": "Answer: 1/2. p(x)|c(x)|=1/2. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E12",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O06",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec p(x)=4/9, p(y)=1/3, p(z)=2/9 et x→10, y→0, z→11, quelle est la contribution de y à L(c) ?",
+        "en": "With p(x)=4/9, p(y)=1/3, p(z)=2/9 and x→10, y→0, z→11, what does y contribute to L(c)?"
+      },
+      "hint": {
+        "fr": "Ne calculez que le produit associé au symbole demandé, en conservant les zéros initiaux du mot code.",
+        "en": "Compute only the product for the requested symbol, retaining leading zeros of the codeword."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$1/3$",
+            "en": "$1/3$"
+          },
+          "feedback": {
+            "fr": "Réponse : 1/3. p(y)|c(y)|=1/3. Unité : bits par symbole source.",
+            "en": "Answer: 1/3. p(y)|c(y)|=1/3. Unit: bits per source symbol."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$2/3$",
+            "en": "$2/3$"
+          },
+          "feedback": {
+            "fr": "Le mot code de y contient un bit, pas deux.",
+            "en": "The codeword for y has one bit, not two."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$1$",
+            "en": "$1$"
+          },
+          "feedback": {
+            "fr": "C'est la longueur seule.",
+            "en": "This is the length alone."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 1/3. p(y)|c(y)|=1/3. Unité : bits par symbole source.",
+        "en": "Answer: 1/3. p(y)|c(y)|=1/3. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E13",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O01",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec p(x)=5/12, p(y)=1/3, p(z)=1/4 et x→10, y→11, z→0, quelle est la contribution de z à L(c) ?",
+        "en": "With p(x)=5/12, p(y)=1/3, p(z)=1/4 and x→10, y→11, z→0, what does z contribute to L(c)?"
+      },
+      "hint": {
+        "fr": "Ne calculez que le produit associé au symbole demandé, en conservant les zéros initiaux du mot code.",
+        "en": "Compute only the product for the requested symbol, retaining leading zeros of the codeword."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$1/2$",
+            "en": "$1/2$"
+          },
+          "feedback": {
+            "fr": "Le mot code de z contient un bit, pas deux.",
+            "en": "The codeword for z has one bit, not two."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$1$",
+            "en": "$1$"
+          },
+          "feedback": {
+            "fr": "C'est la longueur seule.",
+            "en": "This is the length alone."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$1/4$",
+            "en": "$1/4$"
+          },
+          "feedback": {
+            "fr": "Réponse : 1/4. p(z)|c(z)|=1/4. Unité : bits par symbole source.",
+            "en": "Answer: 1/4. p(z)|c(z)|=1/4. Unit: bits per source symbol."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 1/4. p(z)|c(z)|=1/4. Unité : bits par symbole source.",
+        "en": "Answer: 1/4. p(z)|c(z)|=1/4. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E14",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O02",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Quelle est la longueur de c(xxyz) pour x→00, y→01, z→1 ?",
+        "en": "What is the length of c(xxyz) using x→00, y→01, z→1?"
+      },
+      "hint": {
+        "fr": "Multipliez chaque effectif par le nombre de bits de son mot code.",
+        "en": "Multiply each count by its codeword bit length."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Vous avez compté un seul x au lieu de deux.",
+            "en": "You counted only one x instead of two."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$7$",
+            "en": "$7$"
+          },
+          "feedback": {
+            "fr": "La concaténation donne 00|00|01|1, soit 7 bits.",
+            "en": "Concatenation gives 00|00|01|1, or 7 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "C'est le nombre de symboles source, pas de bits.",
+            "en": "This is the source symbol count, not bits."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "La concaténation donne 00|00|01|1, soit 7 bits.",
+        "en": "Concatenation gives 00|00|01|1, or 7 bits."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L47-E15",
+      "lessonId": "L47",
+      "version": 3,
+      "objectiveId": "L47-O03",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Pour p(x)=7/18, p(y)=1/3, p(z)=5/18, quelle serait la longueur moyenne d'un code à trois mots de 2 bits chacun ?",
+        "en": "For p(x)=7/18, p(y)=1/3, p(z)=5/18, what is the average length if all three codewords have 2 bits?"
+      },
+      "hint": {
+        "fr": "Si toutes les longueurs sont identiques, factorisez cette longueur dans la somme pondérée.",
+        "en": "If all lengths are equal, factor that length out of the weighted sum."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "Réponse : 2. La somme des probabilités est 1, donc L=2×1=2. Unité : bits par symbole source.",
+            "en": "Answer: 2. Probabilities sum to 1, so L=2×1=2. Unit: bits per source symbol."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Vous avez additionné les longueurs sans pondération.",
+            "en": "You added the lengths without weighting."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$2/3$",
+            "en": "$2/3$"
+          },
+          "feedback": {
+            "fr": "Vous avez divisé à nouveau par le nombre de symboles, malgré la normalisation.",
+            "en": "You divided again by the symbol count despite normalization."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 2. La somme des probabilités est 1, donc L=2×1=2. Unité : bits par symbole source.",
+        "en": "Answer: 2. Probabilities sum to 1, so L=2×1=2. Unit: bits per source symbol."
+      },
+      "prerequisites": [
+        "L46"
+      ],
+      "misconceptions": [
+        "c04-t05-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; AI-assisted mathematical and bilingual author self-check recorded in docs/content/L43_L46_L47_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    }
+  ]
+}
