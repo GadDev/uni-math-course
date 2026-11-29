@@ -97,15 +97,15 @@ Le dénominateur est le coût de référence, pas le coût LZW. Ce calcul compar
 
 **Travail sans aide.** Rédigez d'abord sur papier, puis ouvrez les corrections. Dans l'atelier, choisissez Entraînement examen avant de révéler la trace ; le résultat seul est vérifié automatiquement, pas votre raisonnement ni votre dictionnaire. Pour un nouveau défi, changez la graine ou le message.
 
-1. **Démarrage.** Avec `A=1, B=2`, décoder `2 3 4`. Écrivez chaque morceau et chaque attente. Justifiez les deux codes absents et vérifiez le réencodage.
-2. **Application.** Avec `A=1, B=2`, expliquez pourquoi `1 4` est impossible. Puis un décodeur permissif lit `1 1 1` et écrit AAA. Réencodez AAA : que démontre la comparaison ?
+1. **Démarrage.** Avec `A=1, B=2`, décoder `1 3 4`. Écrivez chaque morceau et chaque attente. Justifiez les deux codes absents et vérifiez le réencodage.
+2. **Application.** Avec `A=1, B=2`, expliquez pourquoi `1 4` est impossible. Puis un décodeur permissif lit `2 2 2` et écrit BBB. Réencodez BBB : que démontre la comparaison ?
 3. **Défi.** Un message de 40 lettres codées sur 2 bits par lettre donne 18 codes LZW tous représentables sur 5 bits. Calculez les deux coûts hors frais, le coût LZW par lettre et le nombre maximal de codes permettant un gain strict. Expliquez pourquoi le nombre de codes seul ne suffit pas et pourquoi une réduction sous l'entropie des lettres n'est pas une contradiction avec L53.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. Trace : `2 ; B ; — ; B?=3` → `3 ; BB ; BB=3 ; BB?=4` → `4 ; BBB ; BBB=4 ; BBB?=5`. 3 désigne B? et donne B+B=BB ; 4 désigne BB? et donne BB+B=BBB. Texte BBBBBB, réencodé en `2 3 4`. BBB?=5 ne devient pas une entrée complète.
-2. Après 1, l'attente A?=3 est seule admissible parmi les codes absents : 4 saute un numéro. Le flux `1 1 1` contient seulement des indices connus, mais AAA s'encode en `1 3` : après l'ajout AA=3, le dernier morceau est AA. Le flux proposé n'est pas la sortie de l'encodeur glouton pour AAA. L'exemple est un complément pédagogique ; un aller-retour sur un cas n'est pas une preuve universelle.
+1. Trace : `1 ; A ; — ; A?=3` → `3 ; AA ; AA=3 ; AA?=4` → `4 ; AAA ; AAA=4 ; AAA?=5`. 3 désigne A? et donne A+A=AA ; 4 désigne AA? et donne AA+A=AAA. Texte AAAAAA, réencodé en `1 3 4`. AAA?=5 ne devient pas une entrée complète.
+2. Après 1, l'attente A?=3 est seule admissible parmi les codes absents : 4 saute un numéro. Le flux `2 2 2` contient seulement des indices connus, mais BBB s'encode en `2 3` : après l'ajout BB=3, le dernier morceau est BB. Le flux proposé n'est pas la sortie de l'encodeur glouton pour BBB. L'exemple est un complément pédagogique ; un aller-retour sur un cas n'est pas une preuve universelle.
 3. Référence 80 bits ; LZW 90 bits, soit 10 bits de plus et 90/40=2,25 bits par lettre. Gain strict si 5q est strictement inférieur à 80, donc au plus 15 codes. Vérifiez la largeur et les frais : des indices ne sont pas des bits. La borne de L53 concerne un code à décodage unique symbole par symbole pour une loi donnée ; LZW code des phrases et exploite éventuellement des dépendances. Le résultat du PDF sur la Bible est rapporté, non garanti.
 
 </details>
