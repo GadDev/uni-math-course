@@ -1,7 +1,7 @@
 ---
 lessonId: L48
 locale: fr
-version: 4
+version: 5
 status: extended
 title: "Surprise, information et entropie de Shannon"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -198,14 +198,30 @@ Deux messages particuliers peuvent avoir une longueur identique mais venir de so
 
 **Erreur fréquente.** Confondre $I(s)$, information d'un symbole, avec $H(S)$, moyenne pondérée sur tous les symboles ; ou confondre les deux avec $L(c)$, longueur moyenne d'un code choisi.
 
-## Vérifiez vos acquis — solutions incluses
+## Vérifiez vos acquis — d'abord sans correction
 
-1. **Question.** Si $p(s)=1/4$, combien vaut $I(s)$ ? **Réponse.** $2$ bits.
-2. **Question.** Si $p(s)=1$, combien vaut $I(s)$ ? **Réponse.** $0$ bit.
-3. **Question.** Calculer l'entropie de $(1/2,1/2)$. **Réponse.** $H(S)=1$.
-4. **Question.** Calculer $H(S)$ pour $(1/2,1/4,1/4)$. **Réponse.** $3/2=1{,}5$.
-5. **Question.** Une grande entropie signifie-t-elle un message plus « important » ? **Réponse.** Non ; elle mesure une moyenne de surprise probabiliste, pas un jugement de valeur.
-6. **Question.** Pour le code $c_2$ des pages 14–15, $H(S)=L(c_2)$ ? **Réponse.** Non : $H(S)=1{,}5$ tandis que $L(c_2)=1{,}75$.
+Rédigez vos calculs et justifications sur papier avant de consulter les corrections. Vérifiez le résultat, les étapes et les hypothèses demandées ; cette activité est une autoévaluation, sans note automatique.
+
+1. Si $p(s)=1/4$, combien vaut $I(s)$ ?
+2. Si $p(s)=1$, combien vaut $I(s)$ ? Et pourquoi ne peut-on pas calculer une information propre finie pour p=0 ?
+3. Calculer l'entropie de $(1/2,1/2)$.
+4. Calculer $H(S)$ pour $(1/2,1/4,1/4)$.
+5. Comparez l'entropie de deux sources à quatre symboles, A de distribution uniforme et B de distribution (1/2,1/4,1/8,1/8). Une plus grande entropie signifie-t-elle une plus grande importance du message ?
+6. Pour le code $c_2$ des pages 14–15, $H(S)=L(c_2)$ ?
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. $2$ bits.
+2. $0$ bit. Le logarithme de zéro n'est pas défini ; le terme pondéré de l'entropie peut, lui, être prolongé par limite.
+3. $H(S)=1$.
+4. $3/2=1{,}5$.
+5. H(A)=2 et H(B)=1/2+1/2+3/8+3/8=7/4 bits par symbole. A a une plus grande surprise moyenne, pas nécessairement une plus grande importance.
+6. Non : $H(S)=1{,}5$ tandis que $L(c_2)=1{,}75$.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Suite du parcours source.** Le PDF continue avec les arbres de questions ([L50](/fr/lessons/L50/)), la borne d'entropie ([L53](/fr/lessons/L53/)) et les extensions de source ([L54](/fr/lessons/L54/)). Les exemples uniformes et dyadiques correspondent aux pp. 29–32 ; les autres exercices sont des développements pédagogiques.
 
