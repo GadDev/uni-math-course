@@ -1,7 +1,7 @@
 ---
 lessonId: L48
 locale: en
-version: 4
+version: 5
 status: extended
 title: "Surprise, self-information and Shannon entropy"
 summary: "Understand source coding with guided examples."
@@ -198,14 +198,30 @@ Messages of the same length can come from sources with different probability dis
 
 **Common mistake.** Confusing $I(s)$, information about one symbol, with $H(S)$, its weighted average over all symbols, or confusing either with $L(c)$, the average length of a chosen code.
 
-## Check your understanding — with answers
+## Check your understanding — before revealing solutions
 
-1. **Question.** If $p(s)=1/4$, what is $I(s)$? **Answer.** $2$ bits.
-2. **Question.** If $p(s)=1$, what is $I(s)$? **Answer.** $0$ bits.
-3. **Question.** Compute entropy for $(1/2,1/2)$. **Answer.** $H(S)=1$.
-4. **Question.** Compute $H(S)$ for $(1/2,1/4,1/4)$. **Answer.** $3/2=1{,}5$.
-5. **Question.** Does high entropy mean a message is more “important”? **Answer.** No; it is average probabilistic surprise, not a value judgement.
-6. **Question.** For the code $c_2$ on pp. 14–15, is $H(S)=L(c_2)$? **Answer.** No: $H(S)=1{,}5$ but $L(c_2)=1{,}75$.
+Write your calculations and justifications on paper before consulting the solutions. Check the result, steps and requested assumptions; this is self-assessment, not automatic marking.
+
+1. If $p(s)=1/4$, what is $I(s)$?
+2. If $p(s)=1$, what is $I(s)$? And why can we not compute finite self-information for p=0?
+3. Compute entropy for $(1/2,1/2)$.
+4. Compute $H(S)$ for $(1/2,1/4,1/4)$.
+5. Compare entropy of two four-symbol sources, A uniform and B with distribution (1/2,1/4,1/8,1/8). Does greater entropy mean a more important message?
+6. For the code $c_2$ on pp. 14–15, is $H(S)=L(c_2)$?
+
+<details className="info-answer">
+<summary>Show solutions and criteria</summary>
+
+1. $2$ bits.
+2. $0$ bits. The logarithm of zero is undefined; the weighted entropy term, however, can be extended by a limit.
+3. $H(S)=1$.
+4. $3/2=1{,}5$.
+5. H(A)=2 and H(B)=1/2+1/2+3/8+3/8=7/4 bits per symbol. A has greater mean surprise, not necessarily greater importance.
+6. No: $H(S)=1{,}5$ but $L(c_2)=1{,}75$.
+
+</details>
+
+For further paper practice: [Chapter 4 workbook and solutions](/en/exercises/#chapter-04) (L43–L49, bilingual).
 
 **Source route continues.** The PDF continues with question trees ([L50](/en/lessons/L50/)), the entropy bound ([L53](/en/lessons/L53/)) and source extensions ([L54](/en/lessons/L54/)). Uniform and dyadic examples correspond to pp. 29–32; other exercises are teaching developments.
 
