@@ -3,7 +3,6 @@ import { equivalentNumber } from '../training-exams/grading.ts';
 import { bank, bankForVersion } from './bank.ts';
 import {
   BANK_VERSION,
-  blueprint,
   blueprintForVersion,
   durationForVersion,
   isExamVersion,
@@ -37,6 +36,7 @@ export function selectQuestions(
   history: History,
   seed: number,
   source = bank,
+  version: ExamVersion = BANK_VERSION,
 ): Question[] {
   const rng = random(seed);
   const seen = new Map<string, number>();
@@ -48,7 +48,7 @@ export function selectQuestions(
     families.set(q.family, Math.max(families.get(q.family) ?? 0, item.seen));
   }
   const used = new Set<string>();
-  return blueprint.map((slot) => {
+  return blueprintForVersion(version).map((slot) => {
     const candidates = shuffled(
       source.filter((q) => q.slot === slot.slot),
       rng,
