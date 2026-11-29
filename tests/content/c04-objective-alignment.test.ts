@@ -12,9 +12,8 @@ import type { AttemptRow } from '../../src/lib/exercises/submit.ts';
 
 type Item = SingleChoiceExercise & { objectiveId: string };
 const readBank = (lesson: string, version: number): Item[] =>
-  JSON.parse(
-    readFileSync(`exercises/${lesson}/v${version}.json`, 'utf8'),
-  ).exercises;
+  JSON.parse(readFileSync(`exercises/${lesson}/v${version}.json`, 'utf8'))
+    .exercises;
 
 const objectives = {
   L43: [4, 4, 4, 4, 5, 5, 4, 4, 3, 3, 1, 2, 5, 6, 4],
@@ -55,7 +54,9 @@ test('C04 v4 covers each reviewed objective without changing exercise IDs', () =
       assert.ok(!Object.hasOwn(projected, 'answer'));
       assert.ok(!Object.hasOwn(projected, 'explanation'));
       if (projected.type === 'single-choice') {
-        assert.ok(projected.options.every((o) => !Object.hasOwn(o, 'feedback')));
+        assert.ok(
+          projected.options.every((o) => !Object.hasOwn(o, 'feedback')),
+        );
       }
     }
   }
