@@ -1,7 +1,7 @@
 ---
 lessonId: L18
 locale: fr
-version: 4
+version: 5
 status: extended
 title: "SQL comme compréhension : EXISTS et NOT EXISTS"
 summary: "Lire une requête SELECT comme un ensemble défini par compréhension, associer AND, OR, NOT à ∧, ∨, ¬, et associer EXISTS et NOT EXISTS à ∃ et ¬∃."
@@ -33,7 +33,7 @@ import AppliedLogicLab from '../../../src/components/AppliedLogicLab';
 
 ### La base de données jouet
 
-Utilisez la table `Student(id)` avec les identifiants lia, max et noa, et la table `Enrolled(student, course)` avec les lignes (lia, art), (max, bio) et (noa, bio). Comme dans L17, chaque table est un ensemble de lignes sans doublons ; les doublons et les valeurs manquantes de SQL sortent du cadre de cette leçon.
+Utilisez la table `Student(id)` avec les identifiants lia, max et noa, et la table `Enrolled(student, course)` avec les lignes (lia, art), (max, bio) et (noa, bio). Comme dans L17, chaque table est un ensemble de lignes sans doublons ; les identifiants sont distincts et non NULL, les références sont valides et les inscriptions ne contiennent pas de NULL. En SQL réel, même une table sans lignes dupliquées peut produire des doublons après projection. `DISTINCT` les élimine.
 
 ### Une requête est une compréhension
 
@@ -70,13 +70,13 @@ Pour analyser la sous-requête de l’exemple, fixez d’abord `s` à lia : une 
 
 Ce travail guidé, dont la solution est visible, n’est pas une réponse indépendante pour mesurer la maîtrise.
 
-### SQL n’a pas de ∀
+### Exprimer ∀ en SQL
 
-SQL n’a pas de quantificateur universel. Ce n’est pas grave, car
+SQL n’a pas de symbole ∀ ni de quantificateur universel général de prédicats comme en logique (il existe des comparaisons quantifiées `ALL`). Dans le modèle à deux valeurs du cours, on utilise l’équivalence
 $$
 \forall x\ P(x) \equiv \neg\exists x\ \neg P(x).
 $$
-Pour exprimer « tous… », écrivez `NOT EXISTS` d’un contre-exemple.
+Pour exprimer « tous… », écrivez `NOT EXISTS` d’un contre-exemple. Si le prédicat peut valoir UNKNOWN à cause de NULL, `WHERE NOT P` ne retient pas ce cas ; définissez la politique de traitement des valeurs manquantes. `EXISTS` teste la présence de lignes, même si une colonne retournée contient NULL.
 
 ### Exemple résolu : chaque étudiant a un cours
 
@@ -169,4 +169,4 @@ WHERE filtre les lignes ; EXISTS signifie au moins une ligne ; NOT EXISTS signif
 
 Dans le modèle simplifié sans doublons ni valeurs manquantes de cette leçon, on lit une requête `SELECT … WHERE` comme une compréhension. `EXISTS` est $\exists$, `NOT EXISTS` est $\neg\exists$, et $\forall$ s’écrit avec $\neg\exists\neg$.
 
-Texte et exemples originaux du projet. La couverture suit les pages 82 à 89 du PDF selon la carte du cours du dépôt ; les données et les requêtes d’exemple sont originales.
+Texte et exemples originaux du projet. La couverture suit les pages 82 à 89 du PDF selon la carte du cours du dépôt ; le jeu de données ana/ben/cleo et les requêtes prog et sans inscription proviennent de cette source ; le modèle lia/max/noa et le double NOT EXISTS sont des compléments originaux.

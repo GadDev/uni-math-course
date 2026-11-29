@@ -12,9 +12,8 @@ import type { AttemptRow } from '../../src/lib/exercises/submit.ts';
 
 type Item = SingleChoiceExercise & { objectiveId: string };
 const readBank = (lesson: string, version: number): Item[] =>
-  JSON.parse(
-    readFileSync(`exercises/${lesson}/v${version}.json`, 'utf8'),
-  ).exercises;
+  JSON.parse(readFileSync(`exercises/${lesson}/v${version}.json`, 'utf8'))
+    .exercises;
 
 const objectives = {
   L50: [1, 2, 3, 6, 2, 4, 5, 6, 4, 1, 5, 3, 4, 6, 5],
@@ -30,8 +29,14 @@ test('L50–L54 proof prerequisites cover all objectives and retain stable keys'
     const old = readBank(lesson, 1);
     const current = readBank(lesson, 2);
     assert.equal(current.length, 15);
-    assert.deepEqual(current.map((e) => e.id), old.map((e) => e.id));
-    assert.deepEqual(current.map((e) => e.objectiveId), mapping.map((n) => `${lesson}-O0${n}`));
+    assert.deepEqual(
+      current.map((e) => e.id),
+      old.map((e) => e.id),
+    );
+    assert.deepEqual(
+      current.map((e) => e.objectiveId),
+      mapping.map((n) => `${lesson}-O0${n}`),
+    );
     assert.equal(new Set(current.map((e) => e.objectiveId)).size, 6);
     for (const [i, exercise] of current.entries()) {
       assert.equal(exercise.version, 2);
@@ -52,7 +57,9 @@ test('L50–L54 proof prerequisites cover all objectives and retain stable keys'
       assert.ok(!Object.hasOwn(projected, 'answer'));
       assert.ok(!Object.hasOwn(projected, 'explanation'));
       if (projected.type === 'single-choice') {
-        assert.ok(projected.options.every((o) => !Object.hasOwn(o, 'feedback')));
+        assert.ok(
+          projected.options.every((o) => !Object.hasOwn(o, 'feedback')),
+        );
       }
     }
   }
@@ -62,9 +69,9 @@ test('L50–L54 proof prerequisites cover all objectives and retain stable keys'
 test('the two strict inequalities are distinct; equality requires both conditions', () => {
   const entropy = (p: number[]) => -p.reduce((s, x) => s + x * Math.log2(x), 0);
   const cases = [
-    { p: [.5, .25, .25], lengths: [2, 3, 3], expected: [1.5, 1.5, 2.5] },
-    { p: [.25, .5, .25], lengths: [1, 2, 2], expected: [1.5, 1.75, 1.75] },
-    { p: [.5, .25, .25], lengths: [1, 2, 2], expected: [1.5, 1.5, 1.5] },
+    { p: [0.5, 0.25, 0.25], lengths: [2, 3, 3], expected: [1.5, 1.5, 2.5] },
+    { p: [0.25, 0.5, 0.25], lengths: [1, 2, 2], expected: [1.5, 1.75, 1.75] },
+    { p: [0.5, 0.25, 0.25], lengths: [1, 2, 2], expected: [1.5, 1.5, 1.5] },
   ];
   for (const { p, lengths, expected } of cases) {
     const k = lengths.reduce((s, l) => s + 2 ** -l, 0);
@@ -72,15 +79,19 @@ test('the two strict inequalities are distinct; equality requires both condition
     assert.deepEqual([entropy(p), l + Math.log2(k), l], expected);
   }
   const item = readBank('L53', 2).find((e) => e.id === 'L53-E12')!;
-  assert.equal(item.options.find((o) => o.id === item.answer)!.label.fr, 'La première seulement.');
+  assert.equal(
+    item.options.find((o) => o.id === item.answer)!.label.fr,
+    'La première seulement.',
+  );
 });
 
 test('block entropy additivity and Huffman cost satisfy the quantitative bound for examples', () => {
-  const p = [.75, .25];
+  const p = [0.75, 0.25];
   const entropy = (a: number[]) => -a.reduce((s, x) => s + x * Math.log2(x), 0);
   for (let n = 1; n <= 8; n++) {
     let blocks = [1];
-    for (let i = 0; i < n; i++) blocks = blocks.flatMap((x) => p.map((y) => x * y));
+    for (let i = 0; i < n; i++)
+      blocks = blocks.flatMap((x) => p.map((y) => x * y));
     const h = entropy(blocks);
     assert.ok(Math.abs(h - n * entropy(p)) < 1e-10);
     let cost = 0;
@@ -116,7 +127,12 @@ test('archived L53 prompt and evidence remain historical', () => {
     [`${original.id}@1`, original],
     [`${revised.id}@2`, revised],
   ]);
-  const summary = summarise([attempt], new Map([[revised.id, revised]]), 20, archive);
+  const summary = summarise(
+    [attempt],
+    new Map([[revised.id, revised]]),
+    20,
+    archive,
+  );
   assert.equal(summary.totalAttempts, 1);
   assert.equal(summary.lessons[0]!.attempted, 0);
   assert.equal(summary.lessons[0]!.mastered, 0);

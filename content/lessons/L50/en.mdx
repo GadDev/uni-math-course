@@ -70,7 +70,7 @@ On paper, compare the means $3/2$ and $7/4$ above. The table also provides a tex
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. Ask whether the symbol belongs to {c,d}, then distinguish the two symbols in the selected group. With yes=1 and no=0, one assignment is a:00, b:01, c:10, d:11. Each path costs two questions; mean 2, maximum 2. Check that each symbol has a leaf and the codes really follow the answers. Any consistent orientation is acceptable.
+1. Ask whether the symbol belongs to $\{c,d\}$, then distinguish the two symbols in the selected group. With yes=1 and no=0, one assignment is a:00, b:01, c:10, d:11. Each path costs two questions; mean 2, maximum 2. Check that each symbol has a leaf and the codes really follow the answers. Any consistent orientation is acceptable.
 2. The respective depths are (1,2,2) and (2,2,1), choosing the last symbol for the second tree. $L_1=3/4+2/8+2/8=5/4$ and $L_2=2\cdot3/4+2/8+1/8=15/8$. Both maxima are 2. The difference comes from assigning probabilities to depths. Check both trees, products and units.
 3. One code is 00, 01, 100, 101, 110, 111. Two questions allow at most four leaves, not six. With six unit weights, Huffman merges three pairs of unit weights, then 2+2=4 and 2+4=6. Total cost is 2+2+2+4+6=16, so $L=16/6=8/3$, maximum 3. The code attains this optimal cost. Every outcome is an integer but the expectation is fractional. Check the code, leaf bound, reinserted minima and calculation.
 
