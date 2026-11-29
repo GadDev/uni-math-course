@@ -1,7 +1,7 @@
 ---
 lessonId: L45
 locale: en
-version: 3
+version: 4
 status: extended
 title: "Decoding without ambiguity"
 summary: "Understand source coding with guided examples."
@@ -121,13 +121,28 @@ This code **is not prefix-free**, since $0$ is a prefix of $01$ and $011$. Never
 
 **Reading note.** Page 10 states that codes considered from then on are uniquely decodable. The example $c_1$ on page 14 is an exception to that statement; we flag it rather than silently treating it as uniquely decodable.
 
-## Check your understanding — with answers
+## Check your understanding — before revealing solutions
 
-1. **Question.** Given `c(z)=10=c(yx)`, what property fails? **Answer.** Injectivity of the extended function $c:S^*\to T^*$.
-2. **Question.** Is $d(x)=0,d(y)=10,d(z)=11$ prefix-free? **Answer.** Yes: no codeword begins another.
-3. **Question.** Is $c_2$ prefix-free? **Answer.** No; $0$ begins $01$.
-4. **Question.** Is $c_2$ still uniquely decodable? **Answer.** Yes: each occurrence of $0$ marks a codeword boundary.
-5. **Question.** Is one successful decoding enough to prove uniqueness for every message? **Answer.** No, a general argument is required.
+Write your calculations and justifications on paper before consulting the solutions. Check the result, steps and requested assumptions; this is self-assessment, not automatic marking.
+
+1. With x→0, y→1, z→10, find two distinct messages giving bits 10. Which property fails? State it over all finite messages.
+2. Is $d(x)=0,d(y)=10,d(z)=11$ prefix-free?
+3. Is $c_2$ prefix-free?
+4. Is $c_2$ still uniquely decodable? Justify for every valid finite message, not merely one example.
+5. Is one successful decoding enough to prove uniqueness for every message?
+
+<details className="info-answer">
+<summary>Show solutions and criteria</summary>
+
+1. z and yx both give 10. Injectivity of the extended function $c:S^*\to T^*$ fails: for all u and v, equal encodings should imply u=v.
+2. Yes: no codeword begins another.
+3. No; $0$ begins $01$.
+4. Yes, each occurrence of $0$ starts a codeword. The number of ones up to the next zero or the known message end determines the symbol. This segmentation is unique.
+5. No, a general argument is required.
+
+</details>
+
+For further paper practice: [Chapter 4 workbook and solutions](/en/exercises/#chapter-04) (L43–L49, bilingual).
 
 **Next.** [L46](/en/lessons/L46/) introduces the probabilities of source symbols.
 
