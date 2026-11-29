@@ -1,7 +1,7 @@
 ---
 lessonId: L51
 locale: en
-version: 2
+version: 3
 status: extended
 title: "Kraft–McMillan: which lengths are possible?"
 summary: "Calculate the Kraft sum and distinguish existence from decodability."
@@ -88,16 +88,18 @@ The converse guarantees **another** prefix code, for example a→`0`, b→`10`, 
 
 ## Exercises and solutions
 
-1. Can $(2,2,2)$ be prefix-code lengths?
-2. Can $(1,2,2,3)$ belong to a uniquely decodable code?
-3. Is a code with sum 1 necessarily uniquely decodable? Justify using messages.
+**Unaided work.** Write on paper before opening the solutions. Justify assumptions, calculations and conclusions. The criteria support self-assessment; no proof is automatically graded.
+
+1. For lengths $(2,2,2)$, compute K and construct a prefix codebook. Then prove Kraft necessity for prefix codes of positive integer lengths in general using maximum depth M. State precisely what this proof does not establish.
+2. Can lengths $(1,2,2,3)$ belong to a uniquely decodable binary code? Justify using a necessary condition.
+3. For a→0, b→01, c→10, compute K, find a collision and construct another prefix codebook of the same lengths. In general, explain how McMillan and Kraft's converse extend Huffman's prefix-code optimality.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. $K=3/4\le1$. Yes, for example `00`, `01`, `10`.
-2. $K=1/2+1/4+1/4+1/8=9/8>1$. No, by McMillan's necessity.
-3. No. The ambiguous table in section 04 satisfies the sum, but ac and ba share image `010`.
+1. Example: $K=3/4$, words 00, 01, 10. In general, at depth $M=\max_i\ell_i$, there are $2^M$ positions. Word i reserves $2^{M-\ell_i}$ extensions. Two sets of extensions cannot overlap: otherwise one word would prefix the other. Thus $\sum_i2^{M-\ell_i}\le2^M$. Divide by $2^M>0$ to obtain $\sum_i2^{-\ell_i}\le1$. Check counting, disjointness and division. This proof does not establish the general McMillan theorem, admitted in this lesson.
+2. $K=1/2+1/4+1/4+1/8=9/8>1$. McMillan requires K at most 1: by contraposition, no uniquely decodable binary code of these lengths exists. Probabilities do not change this conclusion.
+3. $K=1$. Distinct messages ac and ba give 010. The codebook 0,10,11 is prefix-free and has the same lengths in the same order. For every uniquely decodable code, McMillan gives K at most 1; Kraft ensures a prefix code with the same lengths assigned to the same symbols. It therefore has the same mean. Huffman minimises this mean among prefix codes, themselves uniquely decodable: it is optimal in the whole class of uniquely decodable binary symbol-by-symbol codes. Check the witness, existence and both directions of comparison; distinguish the codebook from its lengths.
 
 </details>
 
