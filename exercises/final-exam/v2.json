@@ -6770,26 +6770,26 @@
     "difficulty": "medium",
     "marks": 3,
     "minutes": 6,
-    "prompt": "Décoder les codes 1 2 3 3 2 avec A=1, B=2, numéros croissants dès 3, sans remise à zéro ni saturation. Donner la longueur du texte, le nombre d'entrées complètes ajoutées et le numéro de la dernière entrée complète.",
-    "explanation": "Morceaux : A | B | AB | AB | B ; texte ABABABB. Ajouts : 3:AB, 4:BA, 5:ABA, 6:ABB. La dernière attente ne devient pas une entrée complète.",
+    "prompt": "Décoder les codes 1 2 3 4 avec A=1, B=2, numéros croissants dès 3, sans remise à zéro ni saturation. Donner la longueur du texte, le nombre d'entrées complètes ajoutées et le numéro de la dernière entrée complète.",
+    "explanation": "Morceaux : A | B | AB | BA ; texte ABABBA. Ajouts : 3:AB, 4:BA, 5:ABB. La dernière attente ne devient pas une entrée complète.",
     "pitfall": "Ne pas compter l'attente finale comme une entrée complète.",
-    "verification": "Réencodage : 1 2 3 3 2.",
+    "verification": "Réencodage : 1 2 3 4.",
     "type": "numeric",
     "fields": [
       {
         "id": "a",
         "label": "Longueur",
-        "answer": "7"
+        "answer": "6"
       },
       {
         "id": "b",
         "label": "Ajouts",
-        "answer": "4"
+        "answer": "3"
       },
       {
         "id": "c",
         "label": "Dernier numéro",
-        "answer": "6"
+        "answer": "5"
       }
     ]
   },
@@ -7139,7 +7139,7 @@
     "marks": 5,
     "minutes": 8,
     "prompt": "Avec A=1, B=2, décoder 2 3 4 sans saturation ni remise à zéro. Les nouveaux indices commencent à 3. Justifier chaque code qui n'existe pas encore. Expliquer pourquoi remplacer le dernier 4 par 5 serait invalide.",
-    "explanation": "Morceaux : B | BB | BBB ; texte BBBBBB. Après 2, le prochain libre est 3 : B+B=B B (BB). Après 3, le prochain libre est 4 : BB+B=BBB. Ajouts : 3:BB, 4:BBB. Le code 5 sauterait le prochain indice libre 4, donc impossible.",
+    "explanation": "Morceaux : B | BB | BBB ; texte BBBBBB. Après 2, le prochain libre est 3 : B+B=BB. Après 3, le prochain libre est 4 : BB+B=BBB. Ajouts : 3:BB, 4:BBB. Le code 5 sauterait le prochain indice libre 4, donc impossible.",
     "pitfall": "Seul le prochain numéro libre peut désigner l'entrée encore inconnue.",
     "verification": "Réencodage : 2 3 4.",
     "type": "written",
