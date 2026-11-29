@@ -1,0 +1,1237 @@
+{
+  "lessonId": "L44",
+  "version": 4,
+  "exerciseCount": 15,
+  "exercises": [
+    {
+      "id": "L44-E01",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→0, y→01, z→011, coder le mot source xyz sans séparateurs et donner sa longueur.",
+        "en": "Using code x→0, y→01, z→011, encode source word xyz with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "101011 ; 6 bits",
+            "en": "101011 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 0 | 01 | 011 → 001011, soit 6 bits.",
+            "en": "Incorrect answer. Concatenate: 0 | 01 | 011 → 001011, which is 6 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "001011 ; 3 bits",
+            "en": "001011 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 6. Concaténation : 0 | 01 | 011 → 001011, soit 6 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 6. Concatenate: 0 | 01 | 011 → 001011, which is 6 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "001011 ; 6 bits",
+            "en": "001011 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 0 | 01 | 011 → 001011, soit 6 bits.",
+            "en": "Concatenate: 0 | 01 | 011 → 001011, which is 6 bits."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Concaténation : 0 | 01 | 011 → 001011, soit 6 bits.",
+        "en": "Concatenate: 0 | 01 | 011 → 001011, which is 6 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E02",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→1, y→10, z→100, coder le mot source zyx sans séparateurs et donner sa longueur.",
+        "en": "Using code x→1, y→10, z→100, encode source word zyx with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "1001010 ; 7 bits",
+            "en": "1001010 ; 7 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 100 | 10 | 1 → 100101, soit 6 bits.",
+            "en": "Incorrect answer. Concatenate: 100 | 10 | 1 → 100101, which is 6 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "100101 ; 6 bits",
+            "en": "100101 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 100 | 10 | 1 → 100101, soit 6 bits.",
+            "en": "Concatenate: 100 | 10 | 1 → 100101, which is 6 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "100101 ; 3 bits",
+            "en": "100101 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 6. Concaténation : 100 | 10 | 1 → 100101, soit 6 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 6. Concatenate: 100 | 10 | 1 → 100101, which is 6 bits."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Concaténation : 100 | 10 | 1 → 100101, soit 6 bits.",
+        "en": "Concatenate: 100 | 10 | 1 → 100101, which is 6 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E03",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→0, y→10, z→11, coder le mot source xxy sans séparateurs et donner sa longueur.",
+        "en": "Using code x→0, y→10, z→11, encode source word xxy with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "0010 ; 4 bits",
+            "en": "0010 ; 4 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 0 | 0 | 10 → 0010, soit 4 bits.",
+            "en": "Concatenate: 0 | 0 | 10 → 0010, which is 4 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "1010 ; 4 bits",
+            "en": "1010 ; 4 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 0 | 0 | 10 → 0010, soit 4 bits.",
+            "en": "Incorrect answer. Concatenate: 0 | 0 | 10 → 0010, which is 4 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "0010 ; 3 bits",
+            "en": "0010 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 4. Concaténation : 0 | 0 | 10 → 0010, soit 4 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 4. Concatenate: 0 | 0 | 10 → 0010, which is 4 bits."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Concaténation : 0 | 0 | 10 → 0010, soit 4 bits.",
+        "en": "Concatenate: 0 | 0 | 10 → 0010, which is 4 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E04",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→00, y→01, z→1, coder le mot source yyz sans séparateurs et donner sa longueur.",
+        "en": "Using code x→00, y→01, z→1, encode source word yyz with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "11011 ; 5 bits",
+            "en": "11011 ; 5 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 01 | 01 | 1 → 01011, soit 5 bits.",
+            "en": "Incorrect answer. Concatenate: 01 | 01 | 1 → 01011, which is 5 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "01011 ; 3 bits",
+            "en": "01011 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 5. Concaténation : 01 | 01 | 1 → 01011, soit 5 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 5. Concatenate: 01 | 01 | 1 → 01011, which is 5 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "01011 ; 5 bits",
+            "en": "01011 ; 5 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 01 | 01 | 1 → 01011, soit 5 bits.",
+            "en": "Concatenate: 01 | 01 | 1 → 01011, which is 5 bits."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Concaténation : 01 | 01 | 1 → 01011, soit 5 bits.",
+        "en": "Concatenate: 01 | 01 | 1 → 01011, which is 5 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E05",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→01, y→0, z→11, coder le mot source zzy sans séparateurs et donner sa longueur.",
+        "en": "Using code x→01, y→0, z→11, encode source word zzy with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "111100 ; 6 bits",
+            "en": "111100 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 11 | 11 | 0 → 11110, soit 5 bits.",
+            "en": "Incorrect answer. Concatenate: 11 | 11 | 0 → 11110, which is 5 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "11110 ; 5 bits",
+            "en": "11110 ; 5 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 11 | 11 | 0 → 11110, soit 5 bits.",
+            "en": "Concatenate: 11 | 11 | 0 → 11110, which is 5 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "11110 ; 3 bits",
+            "en": "11110 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 5. Concaténation : 11 | 11 | 0 → 11110, soit 5 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 5. Concatenate: 11 | 11 | 0 → 11110, which is 5 bits."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Concaténation : 11 | 11 | 0 → 11110, soit 5 bits.",
+        "en": "Concatenate: 11 | 11 | 0 → 11110, which is 5 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E06",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→10, y→0, z→11, coder le mot source xyxy sans séparateurs et donner sa longueur.",
+        "en": "Using code x→10, y→0, z→11, encode source word xyxy with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "100100 ; 6 bits",
+            "en": "100100 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 10 | 0 | 10 | 0 → 100100, soit 6 bits.",
+            "en": "Concatenate: 10 | 0 | 10 | 0 → 100100, which is 6 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "000100 ; 6 bits",
+            "en": "000100 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 10 | 0 | 10 | 0 → 100100, soit 6 bits.",
+            "en": "Incorrect answer. Concatenate: 10 | 0 | 10 | 0 → 100100, which is 6 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "100100 ; 4 bits",
+            "en": "100100 ; 4 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 4 compte les symboles source. Il faut compter les bits transmis : 6. Concaténation : 10 | 0 | 10 | 0 → 100100, soit 6 bits.",
+            "en": "The encoded word is correct, but 4 counts source symbols. Count transmitted bits instead: 6. Concatenate: 10 | 0 | 10 | 0 → 100100, which is 6 bits."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Concaténation : 10 | 0 | 10 | 0 → 100100, soit 6 bits.",
+        "en": "Concatenate: 10 | 0 | 10 | 0 → 100100, which is 6 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E07",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→001, y→01, z→0, coder le mot source yxz sans séparateurs et donner sa longueur.",
+        "en": "Using code x→001, y→01, z→0, encode source word yxz with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "110010 ; 6 bits",
+            "en": "110010 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 01 | 001 | 0 → 010010, soit 6 bits.",
+            "en": "Incorrect answer. Concatenate: 01 | 001 | 0 → 010010, which is 6 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "010010 ; 3 bits",
+            "en": "010010 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 6. Concaténation : 01 | 001 | 0 → 010010, soit 6 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 6. Concatenate: 01 | 001 | 0 → 010010, which is 6 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "010010 ; 6 bits",
+            "en": "010010 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 01 | 001 | 0 → 010010, soit 6 bits.",
+            "en": "Concatenate: 01 | 001 | 0 → 010010, which is 6 bits."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Concaténation : 01 | 001 | 0 → 010010, soit 6 bits.",
+        "en": "Concatenate: 01 | 001 | 0 → 010010, which is 6 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E08",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→0, y→1, z→10, coder le mot source zxx sans séparateurs et donner sa longueur.",
+        "en": "Using code x→0, y→1, z→10, encode source word zxx with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "10000 ; 5 bits",
+            "en": "10000 ; 5 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 10 | 0 | 0 → 1000, soit 4 bits.",
+            "en": "Incorrect answer. Concatenate: 10 | 0 | 0 → 1000, which is 4 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "1000 ; 4 bits",
+            "en": "1000 ; 4 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 10 | 0 | 0 → 1000, soit 4 bits.",
+            "en": "Concatenate: 10 | 0 | 0 → 1000, which is 4 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "1000 ; 3 bits",
+            "en": "1000 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 4. Concaténation : 10 | 0 | 0 → 1000, soit 4 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 4. Concatenate: 10 | 0 | 0 → 1000, which is 4 bits."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Concaténation : 10 | 0 | 0 → 1000, soit 4 bits.",
+        "en": "Concatenate: 10 | 0 | 0 → 1000, which is 4 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E09",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→1, y→11, z→0, coder le mot source yyy sans séparateurs et donner sa longueur.",
+        "en": "Using code x→1, y→11, z→0, encode source word yyy with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "111111 ; 6 bits",
+            "en": "111111 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 11 | 11 | 11 → 111111, soit 6 bits.",
+            "en": "Concatenate: 11 | 11 | 11 → 111111, which is 6 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "011111 ; 6 bits",
+            "en": "011111 ; 6 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 11 | 11 | 11 → 111111, soit 6 bits.",
+            "en": "Incorrect answer. Concatenate: 11 | 11 | 11 → 111111, which is 6 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "111111 ; 3 bits",
+            "en": "111111 ; 3 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 3 compte les symboles source. Il faut compter les bits transmis : 6. Concaténation : 11 | 11 | 11 → 111111, soit 6 bits.",
+            "en": "The encoded word is correct, but 3 counts source symbols. Count transmitted bits instead: 6. Concatenate: 11 | 11 | 11 → 111111, which is 6 bits."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Concaténation : 11 | 11 | 11 → 111111, soit 6 bits.",
+        "en": "Concatenate: 11 | 11 | 11 → 111111, which is 6 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E10",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec le code x→00, y→101, z→11, coder le mot source zzxx sans séparateurs et donner sa longueur.",
+        "en": "Using code x→00, y→101, z→11, encode source word zzxx with no separators and give the length."
+      },
+      "hint": {
+        "fr": "Écrivez un bloc pour chaque symbole dans l'ordre ; comptez toutes les positions, même les zéros initiaux.",
+        "en": "Write one block per symbol in order; count every position, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "01110000 ; 8 bits",
+            "en": "01110000 ; 8 bits"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Concaténation : 11 | 11 | 00 | 00 → 11110000, soit 8 bits.",
+            "en": "Incorrect answer. Concatenate: 11 | 11 | 00 | 00 → 11110000, which is 8 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "11110000 ; 4 bits",
+            "en": "11110000 ; 4 bits"
+          },
+          "feedback": {
+            "fr": "Le mot codé est correct, mais 4 compte les symboles source. Il faut compter les bits transmis : 8. Concaténation : 11 | 11 | 00 | 00 → 11110000, soit 8 bits.",
+            "en": "The encoded word is correct, but 4 counts source symbols. Count transmitted bits instead: 8. Concatenate: 11 | 11 | 00 | 00 → 11110000, which is 8 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "11110000 ; 8 bits",
+            "en": "11110000 ; 8 bits"
+          },
+          "feedback": {
+            "fr": "Concaténation : 11 | 11 | 00 | 00 → 11110000, soit 8 bits.",
+            "en": "Concatenate: 11 | 11 | 00 | 00 → 11110000, which is 8 bits."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Concaténation : 11 | 11 | 00 | 00 → 11110000, soit 8 bits.",
+        "en": "Concatenate: 11 | 11 | 00 | 00 → 11110000, which is 8 bits."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E11",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O01",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Pour coder les symboles x, y, z en binaire, quels sont les alphabets source S et cible T ?",
+        "en": "To encode x, y, z in binary, what are the source alphabet S and target alphabet T?"
+      },
+      "hint": {
+        "fr": "Distinguez les symboles à coder des symboles utilisés pour coder.",
+        "en": "Distinguish the symbols to encode from those used to encode."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "S={0,1} ; T={x,y,z}",
+            "en": "S={0,1}; T={x,y,z}"
+          },
+          "feedback": {
+            "fr": "Les deux alphabets sont inversés.",
+            "en": "The two alphabets are reversed."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "S={x,y,z} ; T={0,1}",
+            "en": "S={x,y,z}; T={0,1}"
+          },
+          "feedback": {
+            "fr": "S contient x, y, z ; T contient 0 et 1. Les mots codes appartiennent à T*, pas nécessairement à T.",
+            "en": "S contains x, y, z; T contains 0 and 1. Codewords belong to T*, not necessarily T."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "S={x,y,z} ; T={0,01,011}",
+            "en": "S={x,y,z}; T={0,01,011}"
+          },
+          "feedback": {
+            "fr": "T contient les bits individuels, pas une liste de mots codes.",
+            "en": "T contains individual bits, not a list of codewords."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "S contient x, y, z ; T contient 0 et 1. Les mots codes appartiennent à T*, pas nécessairement à T.",
+        "en": "S contains x, y, z; T contains 0 and 1. Codewords belong to T*, not necessarily T."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E12",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O02",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Soit $S=\\{x,y\\}$. Quels mots appartiennent à $S^*$ ?",
+        "en": "Let $S=\\{x,y\\}$. Which words belong to $S^*$?"
+      },
+      "hint": {
+        "fr": "L'étoile inclut toutes les suites finies, même celle de longueur zéro.",
+        "en": "The star includes all finite strings, including length zero."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Le mot vide et xyx.",
+            "en": "The empty word and xyx."
+          },
+          "feedback": {
+            "fr": "Le mot vide et xyx sont des suites finies sur S ; z ne l'est pas.",
+            "en": "The empty word and xyx are finite strings over S; z is not."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Seulement x et y.",
+            "en": "Only x and y."
+          },
+          "feedback": {
+            "fr": "S* contient aussi les mots de longueur différente de un.",
+            "en": "S* also contains words whose length is not one."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "xyx et z.",
+            "en": "xyx and z."
+          },
+          "feedback": {
+            "fr": "z n'appartient pas à l'alphabet.",
+            "en": "z is not in the alphabet."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Le mot vide et xyx sont des suites finies sur S ; z ne l'est pas.",
+        "en": "The empty word and xyx are finite strings over S; z is not."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E13",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O03",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Quelle est la signature d'un codage par substitution qui associe un mot code à chaque symbole source ?",
+        "en": "What is the signature of a substitution code assigning one codeword to each source symbol?"
+      },
+      "hint": {
+        "fr": "Le domaine contient les symboles individuels ; l'image peut contenir plusieurs bits.",
+        "en": "The domain contains individual symbols; an output can have multiple bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$c:T\\to S^*$",
+            "en": "$c:T\\to S^*$"
+          },
+          "feedback": {
+            "fr": "Le sens du codage est inversé.",
+            "en": "The encoding direction is reversed."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$c:S\\to T$",
+            "en": "$c:S\\to T$"
+          },
+          "feedback": {
+            "fr": "Un mot code n'est pas nécessairement un seul symbole cible.",
+            "en": "A codeword need not be a single target symbol."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$c:S\\to T^*$",
+            "en": "$c:S\\to T^*$"
+          },
+          "feedback": {
+            "fr": "Le codage de base est $c:S\\to T^*$ ; son extension aux messages a pour domaine S*.",
+            "en": "The basic code is $c:S\\to T^*$; its extension to messages has domain S*."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Le codage de base est $c:S\\to T^*$ ; son extension aux messages a pour domaine S*.",
+        "en": "The basic code is $c:S\\to T^*$; its extension to messages has domain S*."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E14",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Si c(x)=001, combien de symboles source et de bits cible sont concernés par ce remplacement ?",
+        "en": "If c(x)=001, how many source symbols and target bits does this substitution involve?"
+      },
+      "hint": {
+        "fr": "Comptez les positions, y compris les zéros initiaux.",
+        "en": "Count positions, including leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "1 symbole ; 1 bit",
+            "en": "1 symbol; 1 bit"
+          },
+          "feedback": {
+            "fr": "Un mot binaire n'est pas un entier dont on supprime les zéros.",
+            "en": "A binary word is not an integer whose leading zeros may be dropped."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "1 symbole ; 3 bits",
+            "en": "1 symbol; 3 bits"
+          },
+          "feedback": {
+            "fr": "x est un symbole source ; 001 contient trois bits. Les zéros initiaux font partie du mot.",
+            "en": "x is one source symbol; 001 contains three bits. Leading zeros are part of the word."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "3 symboles ; 3 bits",
+            "en": "3 symbols; 3 bits"
+          },
+          "feedback": {
+            "fr": "La longueur du mot code ne change pas la longueur du symbole source.",
+            "en": "Codeword length does not change the source symbol count."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "x est un symbole source ; 001 contient trois bits. Les zéros initiaux font partie du mot.",
+        "en": "x is one source symbol; 001 contains three bits. Leading zeros are part of the word."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L44-E15",
+      "lessonId": "L44",
+      "version": 4,
+      "objectiveId": "L44-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec x→01, y→0, z→11, un étudiant propose c(yxz)=00111 et 5 bits. Quel contrôle valide cette réponse ?",
+        "en": "With x→01, y→0, z→11, a student proposes c(yxz)=00111 and 5 bits. Which check validates this answer?"
+      },
+      "hint": {
+        "fr": "Reconstruisez les blocs dans l'ordre du mot source.",
+        "en": "Rebuild the blocks in source order."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "0 | 01 | 11 ; 5 bits",
+            "en": "0 | 01 | 11; 5 bits"
+          },
+          "feedback": {
+            "fr": "Les blocs 0 | 01 | 11 donnent exactement 00111, de longueur 1+2+2=5. Cela vérifie cet encodage, pas le décodage unique en général.",
+            "en": "The blocks 0 | 01 | 11 give exactly 00111, of length 1+2+2=5. This verifies this encoding, not unique decodability in general."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "01 | 0 | 11 ; 5 bits",
+            "en": "01 | 0 | 11; 5 bits"
+          },
+          "feedback": {
+            "fr": "Ces blocs codent xyz, pas yxz.",
+            "en": "These blocks encode xyz, not yxz."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "0 | 01 | 11 ; 3 bits",
+            "en": "0 | 01 | 11; 3 bits"
+          },
+          "feedback": {
+            "fr": "Trois est le nombre de symboles source, pas le nombre de bits.",
+            "en": "Three counts source symbols, not bits."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Les blocs 0 | 01 | 11 donnent exactement 00111, de longueur 1+2+2=5. Cela vérifie cet encodage, pas le décodage unique en général.",
+        "en": "The blocks 0 | 01 | 11 give exactly 00111, of length 1+2+2=5. This verifies this encoding, not unique decodability in general."
+      },
+      "prerequisites": [
+        "L43"
+      ],
+      "misconceptions": [
+        "c04-t02-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    }
+  ]
+}
