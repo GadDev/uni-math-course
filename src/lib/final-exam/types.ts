@@ -109,8 +109,20 @@ export const legacyBlueprint = Object.keys(topics).flatMap((topic) =>
 
 export const blueprint = [
   ...legacyBlueprint,
-  { slot: 'information-4', topic: 'information' as Topic, difficulty: 'medium' as const, marks: 3, minutes: 6 },
-  { slot: 'information-5', topic: 'information' as Topic, difficulty: 'hard' as const, marks: 5, minutes: 8 },
+  {
+    slot: 'information-4',
+    topic: 'information' as Topic,
+    difficulty: 'medium' as const,
+    marks: 3,
+    minutes: 6,
+  },
+  {
+    slot: 'information-5',
+    topic: 'information' as Topic,
+    difficulty: 'hard' as const,
+    marks: 5,
+    minutes: 8,
+  },
 ];
 export const blueprintForVersion = (version: ExamVersion) =>
   version === 1 ? legacyBlueprint : blueprint;

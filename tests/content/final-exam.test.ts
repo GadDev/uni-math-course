@@ -486,7 +486,6 @@ test('every regression model agrees with raw-moment least squares and centered r
   }
 });
 
-
 test('v2 preserves all v1 questions and v1 resumes with original blueprint, timer and marks', () => {
   assert.deepEqual(bank.slice(0, 180), legacyBank);
   const old = projectPaper(selectQuestions([], 7, legacyBank, 1), 7, 1000, 1);
@@ -502,8 +501,14 @@ test('v2 preserves all v1 questions and v1 resumes with original blueprint, time
   assert.equal(result.manualMaximum, 33);
   assert.equal(result.automaticMaximum + result.manualMaximum, 60);
   const current = projectPaper(selectQuestions([], 7), 7, 1000);
-  assert.equal(reconstruct(current.ids, current.seed, current.startedAt, 1), null);
-  assert.equal(reconstruct(current.ids, current.seed, current.startedAt, 99), null);
+  assert.equal(
+    reconstruct(current.ids, current.seed, current.startedAt, 1),
+    null,
+  );
+  assert.equal(
+    reconstruct(current.ids, current.seed, current.startedAt, 99),
+    null,
+  );
   assert.equal(validStoredPaper({ ...old, version: 2 }), false);
 });
 
@@ -512,72 +517,104 @@ test('new slots guarantee numerical and written advanced material, all eight les
   const lessons = new Set<string>();
   for (let i = 0; i < 10; i++) {
     const paper = selectQuestions(history, i + 100);
-    const advanced = paper.filter(q => q.slot === 'information-4' || q.slot === 'information-5');
-    assert.deepEqual(advanced.map(q => q.type), ['numeric', 'written']);
+    const advanced = paper.filter(
+      (q) => q.slot === 'information-4' || q.slot === 'information-5',
+    );
+    assert.deepEqual(
+      advanced.map((q) => q.type),
+      ['numeric', 'written'],
+    );
     for (const q of advanced) lessons.add(q.lessonId);
-    for (const q of paper) history.push({id:q.id, seen:1000+i});
+    for (const q of paper) history.push({ id: q.id, seen: 1000 + i });
   }
-  assert.deepEqual([...lessons].sort(), ['L50','L51','L52','L53','L54','L55','L56','L57']);
+  assert.deepEqual([...lessons].sort(), [
+    'L50',
+    'L51',
+    'L52',
+    'L53',
+    'L54',
+    'L55',
+    'L56',
+    'L57',
+  ]);
 });
 
 test('advanced numerical keys agree with independent computation and LZW traces round trip', () => {
   const encode = (text: string) => {
-    const dictionary = new Map([['A',1],['B',2]]);
+    const dictionary = new Map([
+      ['A', 1],
+      ['B', 2],
+    ]);
     const out: number[] = [];
     let word = text[0]!;
     for (const c of text.slice(1)) {
-      if (dictionary.has(word+c)) word += c;
+      if (dictionary.has(word + c)) word += c;
       else {
         out.push(dictionary.get(word)!);
-        dictionary.set(word+c,dictionary.size+1);
-        word=c;
+        dictionary.set(word + c, dictionary.size + 1);
+        word = c;
       }
     }
     out.push(dictionary.get(word)!);
     return { out, dictionary };
   };
   const decode = (codes: number[]) => {
-    const dictionary = new Map([[1,'A'],[2,'B']]);
+    const dictionary = new Map([
+      [1, 'A'],
+      [2, 'B'],
+    ]);
     let word = dictionary.get(codes[0]!)!;
     let text = word;
     for (const k of codes.slice(1)) {
-      const next = dictionary.get(k) ?? (k === dictionary.size+1 ? word+word[0] : undefined);
+      const next =
+        dictionary.get(k) ??
+        (k === dictionary.size + 1 ? word + word[0] : undefined);
       assert.ok(next);
-      dictionary.set(dictionary.size+1,word+next[0]);
+      dictionary.set(dictionary.size + 1, word + next[0]);
       text += next;
       word = next;
     }
     return { text, dictionary };
   };
   const first = encode('AABABAAB');
-  const second = decode([1,2,3,4]);
+  const second = decode([1, 2, 3, 4]);
   const expected = [
-    [8+4*2+3*3+3,28/16,3],
-    [2**-1+2*2**-3,8*(1-(2**-1+2*2**-3))],
-    [2,4*2**-2],
-    [-(.5*Math.log2(.5)+2*.25*Math.log2(.25)), -(.5*Math.log2(.25)+.25*Math.log2(.5)+.25*Math.log2(.25)), .25],
-    [2*2**-2+2*2**-3,2**-2/(2*2**-2+2*2**-3),.5*2+.25*2+.125*3+.125*3],
-    [(.75)**2*.25,.25**3,2**3],
-    [8*1.25,1.25+1/8],
-    [first.out.length,first.out.at(-1),first.dictionary.size-2],
-    [second.text.length,second.dictionary.size-2,second.dictionary.size],
-    [15*5,48*Math.ceil(Math.log2(7)),48*3-15*5],
+    [8 + 4 * 2 + 3 * 3 + 3, 28 / 16, 3],
+    [2 ** -1 + 2 * 2 ** -3, 8 * (1 - (2 ** -1 + 2 * 2 ** -3))],
+    [2, 4 * 2 ** -2],
+    [
+      -(0.5 * Math.log2(0.5) + 2 * 0.25 * Math.log2(0.25)),
+      -(0.5 * Math.log2(0.25) + 0.25 * Math.log2(0.5) + 0.25 * Math.log2(0.25)),
+      0.25,
+    ],
+    [
+      2 * 2 ** -2 + 2 * 2 ** -3,
+      2 ** -2 / (2 * 2 ** -2 + 2 * 2 ** -3),
+      0.5 * 2 + 0.25 * 2 + 0.125 * 3 + 0.125 * 3,
+    ],
+    [0.75 ** 2 * 0.25, 0.25 ** 3, 2 ** 3],
+    [8 * 1.25, 1.25 + 1 / 8],
+    [first.out.length, first.out.at(-1), first.dictionary.size - 2],
+    [second.text.length, second.dictionary.size - 2, second.dictionary.size],
+    [15 * 5, 48 * Math.ceil(Math.log2(7)), 48 * 3 - 15 * 5],
   ];
   for (const [i, values] of expected.entries()) {
-    const item = bank.find(q=>q.id === `FINAL-information-4-${String(i+1).padStart(2,'0')}`)!;
-    assert.equal(item.type,'numeric');
+    const item = bank.find(
+      (q) => q.id === `FINAL-information-4-${String(i + 1).padStart(2, '0')}`,
+    )!;
+    assert.equal(item.type, 'numeric');
     if (item.type !== 'numeric') assert.fail();
-    assert.equal(item.fields.length,values.length);
-    for (const [j,f] of item.fields.entries()) {
-      const [a,b] = f.answer.split('/').map(Number);
-      assert.ok(Math.abs(a!/(b??1)-values[j]!)<1e-12,item.id);
+    assert.equal(item.fields.length, values.length);
+    for (const [j, f] of item.fields.entries()) {
+      const [a, b] = f.answer.split('/').map(Number);
+      assert.ok(Math.abs(a! / (b ?? 1) - values[j]!) < 1e-12, item.id);
     }
   }
-  assert.deepEqual(encode(second.text).out,[1,2,3,4]);
-  assert.equal(decode(first.out).text,'AABABAAB');
-  assert.deepEqual(encode('ABBABBABA').out,[1,2,2,3,5,5]);
-  assert.equal(decode([1,2,2,3,5,5]).text,'ABBABBABA');
-  assert.equal(decode([1,2,3,3,2]).text,'ABABABB');
-  assert.equal(decode([2,3,4]).text,'BBBBBB');
-  assert.throws(()=>decode([2,3,5]));
+  assert.deepEqual(encode(second.text).out, [1, 2, 3, 4]);
+  assert.equal(decode(first.out).text, 'AABABAAB');
+  assert.deepEqual(encode('ABBABBABA').out, [1, 2, 2, 3, 5, 5]);
+  assert.equal(decode([1, 2, 2, 3, 5, 5]).text, 'ABBABBABA');
+  assert.equal(decode([1, 2, 3, 3, 2]).text, 'ABABABB');
+  assert.equal(decode([2, 3, 4]).text, 'BBBBBB');
+  assert.throws(() => decode([2, 3, 5]));
 });

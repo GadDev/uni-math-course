@@ -236,7 +236,8 @@ export default function FinalExam({ learner }: { learner: string }) {
           data.error === 'exam_version_changed' ? 'version' : 'request',
         );
       if (action === 'start') {
-        if (!validStoredPaper(data) || data.version !== BANK_VERSION) throw new Error('request');
+        if (!validStoredPaper(data) || data.version !== BANK_VERSION)
+          throw new Error('request');
         setPaper(data);
         setNow(Date.now());
         setResponses({});
@@ -316,7 +317,9 @@ export default function FinalExam({ learner }: { learner: string }) {
   const remaining = paper
     ? Math.max(0, Math.ceil((paper.deadline - now) / 1000))
     : DURATION_MS / 1000;
-  const totalMaximum = result ? result.automaticMaximum + result.manualMaximum : 0;
+  const totalMaximum = result
+    ? result.automaticMaximum + result.manualMaximum
+    : 0;
   return (
     <div className="training-exam final-exam">
       <p>
@@ -327,13 +330,19 @@ export default function FinalExam({ learner }: { learner: string }) {
       </p>
       <p className="exam-coverage-note">
         {paper?.version === 1 ? (
-          <>Sujet archivé v1 : L43 à L49 seulement. Vous pouvez terminer ce sujet avec son barème et sa durée d’origine.</>
+          <>
+            Sujet archivé v1 : L43 à L49 seulement. Vous pouvez terminer ce
+            sujet avec son barème et sa durée d’origine.
+          </>
         ) : (
-          <>La banque couvre les bases du codage, Huffman, l’entropie et
+          <>
+            La banque couvre les bases du codage, Huffman, l’entropie et
             <a href="/fr/lessons/L50/"> L50 à L57</a> (arbres de questions,
             Kraft–McMillan, Gibbs, preuve de la borne, blocs de Shannon et LZW).
-            Chaque nouveau sujet comprend un calcul et un problème rédigé de ce dernier ensemble ;
-            tous les sous-thèmes ne figurent pas nécessairement dans chaque sujet.</>
+            Chaque nouveau sujet comprend un calcul et un problème rédigé de ce
+            dernier ensemble ; tous les sous-thèmes ne figurent pas
+            nécessairement dans chaque sujet.
+          </>
         )}
       </p>
       {storageFailure && (
@@ -362,7 +371,11 @@ export default function FinalExam({ learner }: { learner: string }) {
           <ul>
             {Object.entries(topics).map(([id, label]) => (
               <li key={id}>
-                {label} : {id === 'information' ? '5 questions, 18 points, 32 minutes estimées' : '3 questions, 10 points, 18 minutes estimées'}.
+                {label} :{' '}
+                {id === 'information'
+                  ? '5 questions, 18 points, 32 minutes estimées'
+                  : '3 questions, 10 points, 18 minutes estimées'}
+                .
               </li>
             ))}
           </ul>
@@ -393,10 +406,10 @@ export default function FinalExam({ learner }: { learner: string }) {
           </p>
           <p>
             Le chronomètre commence au lancement et continue pendant une
-            fermeture de page. À la fin de la durée annoncée, les réponses sont figées; vous
-            demandez ensuite la correction. Les solutions restent cachées
-            jusqu’à cette demande confirmée. Le temps est géré dans votre
-            navigateur pour cet entraînement.
+            fermeture de page. À la fin de la durée annoncée, les réponses sont
+            figées; vous demandez ensuite la correction. Les solutions restent
+            cachées jusqu’à cette demande confirmée. Le temps est géré dans
+            votre navigateur pour cet entraînement.
           </p>
           <p>
             Vous pouvez rédiger sur papier ou dans les zones prévues. Les
@@ -427,7 +440,9 @@ export default function FinalExam({ learner }: { learner: string }) {
         <>
           {!result && (
             <div className="exam-toolbar">
-              <p>{count} / {paper.ids.length} questions renseignées</p>
+              <p>
+                {count} / {paper.ids.length} questions renseignées
+              </p>
               <p>
                 Temps restant :{' '}
                 <span role="timer" aria-live="off">
@@ -465,7 +480,7 @@ export default function FinalExam({ learner }: { learner: string }) {
               <p>
                 Partie à autoévaluer : {result.manualMaximum} points.{' '}
                 {allAssessed
-                  ? `Total avec votre autoévaluation : ${format(result.automatic + manualEarned)} / ${totalMaximum}, soit ${format((result.automatic + manualEarned) * 20 / totalMaximum)} / 20.`
+                  ? `Total avec votre autoévaluation : ${format(result.automatic + manualEarned)} / ${totalMaximum}, soit ${format(((result.automatic + manualEarned) * 20) / totalMaximum)} / 20.`
                   : 'Complétez toutes les grilles pour obtenir un total estimé sur 20.'}
               </p>
               <p>
@@ -750,10 +765,10 @@ export default function FinalExam({ learner }: { learner: string }) {
                       Confirmer la remise
                     </h2>
                     <p>
-                      {paper.ids.length - count} question(s) incomplète(s). Les réponses
-                      seront figées et les corrections révélées. Une démarche
-                      faite sur papier peut être évaluée avec les grilles après
-                      remise.
+                      {paper.ids.length - count} question(s) incomplète(s). Les
+                      réponses seront figées et les corrections révélées. Une
+                      démarche faite sur papier peut être évaluée avec les
+                      grilles après remise.
                     </p>
                     <button
                       type="button"

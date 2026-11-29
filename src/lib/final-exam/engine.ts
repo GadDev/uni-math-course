@@ -187,7 +187,8 @@ function approximate(given: string, expected: string, tolerance: number) {
   );
 }
 export function grade(paper: Paper, responses: Responses): Result {
-  if (!isExamVersion(paper.version)) throw new Error('Unsupported exam version');
+  if (!isExamVersion(paper.version))
+    throw new Error('Unsupported exam version');
   const source = bankForVersion(paper.version);
   const marks: Mark[] = paper.ids.map((id) => {
     const q = source.find((q) => q.id === id);

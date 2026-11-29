@@ -102,11 +102,23 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   expect(marked.automatic).toBe(30);
   expect(marked.manualMaximum).toBe(38);
   const legacyIds = paper.ids.slice(0, 18);
-  const legacyResponses = Object.fromEntries(legacyIds.map(id=>[id,responses[id]]));
-  const legacy = await post({...grading, version:1, ids:legacyIds, responses:legacyResponses});
+  const legacyResponses = Object.fromEntries(
+    legacyIds.map((id) => [id, responses[id]]),
+  );
+  const legacy = await post({
+    ...grading,
+    version: 1,
+    ids: legacyIds,
+    responses: legacyResponses,
+  });
   expect(legacy.status()).toBe(200);
-  expect(await legacy.json()).toMatchObject({version:1,automatic:27,automaticMaximum:27,manualMaximum:33});
-  expect((await post({...grading,version:1})).status()).toBe(400);
+  expect(await legacy.json()).toMatchObject({
+    version: 1,
+    automatic: 27,
+    automaticMaximum: 27,
+    manualMaximum: 33,
+  });
+  expect((await post({ ...grading, version: 1 })).status()).toBe(400);
   expect((await post(start, 'https://outside.example')).status()).toBe(403);
   expect((await post({ ...start, expectedLearnerId: 'other' })).status()).toBe(
     409,
