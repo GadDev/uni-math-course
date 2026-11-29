@@ -1,5 +1,12 @@
-export const BANK_VERSION = 1;
-export const DURATION_MS = 120 * 60 * 1000;
+export const BANK_VERSION = 2;
+export const BANK_SIZE = 200;
+export const DURATION_MS = 135 * 60 * 1000;
+export type ExamVersion = 1 | 2;
+export function isExamVersion(version: unknown): version is ExamVersion {
+  return version === 1 || version === 2;
+}
+export const durationForVersion = (version: ExamVersion) =>
+  version === 1 ? 120 * 60 * 1000 : DURATION_MS;
 export const topics = {
   logique: 'Logique et quantificateurs',
   nombres: 'Nombres et algèbre',
@@ -84,7 +91,7 @@ export type Result = {
 };
 export type History = { id: string; seen: number }[];
 
-export const blueprint = Object.keys(topics).flatMap((topic) =>
+export const legacyBlueprint = Object.keys(topics).flatMap((topic) =>
   (
     [
       ['easy', 2, 4],
@@ -99,3 +106,11 @@ export const blueprint = Object.keys(topics).flatMap((topic) =>
     minutes,
   })),
 );
+
+export const blueprint = [
+  ...legacyBlueprint,
+  { slot: 'information-4', topic: 'information' as Topic, difficulty: 'medium' as const, marks: 3, minutes: 6 },
+  { slot: 'information-5', topic: 'information' as Topic, difficulty: 'hard' as const, marks: 5, minutes: 8 },
+];
+export const blueprintForVersion = (version: ExamVersion) =>
+  version === 1 ? legacyBlueprint : blueprint;
