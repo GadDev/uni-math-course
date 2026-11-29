@@ -274,7 +274,10 @@ test('independent practice traces match the existing LZW engine', () => {
   const noncanonical = decodeLzw([1, 1, 1], 'AB');
   assert.equal(noncanonical.message, 'AAA');
   assert.deepEqual(encodeLzw(noncanonical.message, 'AB').codes, [1, 3]);
-  assert.notDeepEqual(encodeLzw(noncanonical.message, 'AB').codes, noncanonical.codes);
+  assert.notDeepEqual(
+    encodeLzw(noncanonical.message, 'AB').codes,
+    noncanonical.codes,
+  );
 });
 
 test('revised LZW banks preserve historical identities and use all six objectives', () => {
@@ -283,13 +286,28 @@ test('revised LZW banks preserve historical identities and use all six objective
     ['L56', 1, 2],
     ['L57', 2, 3],
   ] as const) {
-    const old = JSON.parse(readFileSync(`exercises/${id}/v${oldVersion}.json`, 'utf8'));
-    const revised = JSON.parse(readFileSync(`exercises/${id}/v${newVersion}.json`, 'utf8'));
+    const old = JSON.parse(
+      readFileSync(`exercises/${id}/v${oldVersion}.json`, 'utf8'),
+    );
+    const revised = JSON.parse(
+      readFileSync(`exercises/${id}/v${newVersion}.json`, 'utf8'),
+    );
     assert.equal(revised.exercises.length, 6);
     assert.deepEqual(
-      revised.exercises.map((e: { id: string; answer: string }) => [e.id, e.answer]),
-      old.exercises.map((e: { id: string; answer: string }) => [e.id, e.answer]),
+      revised.exercises.map((e: { id: string; answer: string }) => [
+        e.id,
+        e.answer,
+      ]),
+      old.exercises.map((e: { id: string; answer: string }) => [
+        e.id,
+        e.answer,
+      ]),
     );
-    assert.equal(new Set(revised.exercises.map((e: { objectiveId: string }) => e.objectiveId)).size, 6);
+    assert.equal(
+      new Set(
+        revised.exercises.map((e: { objectiveId: string }) => e.objectiveId),
+      ).size,
+      6,
+    );
   }
 });
