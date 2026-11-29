@@ -31,6 +31,7 @@ async function exercise(page: Page, target: Target) {
     .toBeNull();
   if (target.module === 'GeometryLab') {
     const slider = activity.locator('input[type="range"]').first();
+    await expect(slider).toBeVisible();
     await slider.focus();
     const before = await slider.inputValue();
     await slider.press('ArrowRight');
@@ -39,9 +40,7 @@ async function exercise(page: Page, target: Target) {
     await expect(slider).toHaveValue('2');
   } else if (target.module === 'DerivativeExplorer') {
     await activity.locator('[data-h="0.1"]').click();
-    await expect(activity.locator('[data-secant-value]')).toHaveText(
-      /1[.,]05/,
-    );
+    await expect(activity.locator('[data-secant-value]')).toHaveText(/1[.,]05/);
     const slider = activity.locator('[data-control="h"]');
     await slider.focus();
     const before = await slider.inputValue();
@@ -56,9 +55,7 @@ async function exercise(page: Page, target: Target) {
     await next.focus();
     await next.press('Enter');
     await expect(output).toHaveText('2');
-    await page
-      .getByRole('button', { name: /^(Recommencer|Restart)$/ })
-      .click();
+    await page.getByRole('button', { name: /^(Recommencer|Restart)$/ }).click();
     await expect(output).toHaveText('—');
   }
 }
@@ -108,20 +105,20 @@ test.describe('public activity loading investigation', () => {
                 .map((url) => url.pathname),
             ),
           ];
-          expect(urls, 'Expected one emitted component module').toHaveLength(
-            1,
-          );
+          expect(urls, 'Expected one emitted component module').toHaveLength(1);
           const asset = urls[0]!;
           const events: string[] = [];
           let intercepted = 0;
           let failed = 0;
           page.on('pageerror', (error) =>
-            events.push('pageerror: ' + error.name),
+            events.push('pageerror: ' + error.message),
           );
           page.on('requestfailed', (req) => {
             if (new URL(req.url()).pathname === asset) {
               failed++;
-              events.push('component request failed: ' + req.failure()?.errorText);
+              events.push(
+                'component request failed: ' + req.failure()?.errorText,
+              );
             }
           });
           let release = () => {};
@@ -147,7 +144,9 @@ test.describe('public activity loading investigation', () => {
             const island = activity.locator('xpath=ancestor::astro-island[1]');
             await expect(island).toHaveAttribute('ssr', '');
             if (target.module !== 'LzwWorkshop') {
-              await expect(activity.locator('[data-static-note]')).toBeVisible();
+              await expect(
+                activity.locator('[data-static-note]'),
+              ).toBeVisible();
               await expect(activity.locator('fieldset')).toBeHidden();
             } else {
               await expect(page.getByTestId('lzw-output')).toHaveText('—');
