@@ -42,7 +42,7 @@ export default class AcceptanceReporter implements Reporter {
       status: result.status,
       checks: this.checks,
       limitations: [
-        'Writes persistent synthetic attempts; no cleanup or learner-account mutation',
+        'Writes persistent attempts and marks L43 complete on synthetic accounts only; no post-run cleanup',
         'Lost response and deadline are client-injected after a real server request',
         'Tab-return handler events include deterministic synthetic focus/visibility',
         'No real expiry/refresh, provider outage or guaranteed native BFCache acceptance',
