@@ -1,7 +1,7 @@
 ---
 lessonId: L57
 locale: fr
-version: 2
+version: 3
 status: extended
 title: "LZW : le cas particulier et le vrai coût du codage"
 summary: "Résoudre une entrée incomplète, rejeter un code impossible et comparer les coûts en bits."
@@ -48,7 +48,7 @@ Avant le dernier code, `AB?=5` n’est pas complet. Le code 5 désigne justement
 2. Chaque nouvelle entrée reçoit-elle le prochain numéro, sans ajout final fictif ?
 3. Décoder les codes rend-il exactement le message initial, puis réencoder ce message rend-il les mêmes codes ?
 
-Ce double contrôle détecte beaucoup d’erreurs. Il ne suffit pas à prouver qu’un programme est correct pour tous les messages : les exemples connus et les cas limites restent utiles.
+Ce double contrôle détecte beaucoup d’erreurs. L'atelier reconstruit les indices connus et le seul cas spécial ; un flux personnalisé décodable n'est pas nécessairement produit par l'encodeur glouton. Le réencodage permet de distinguer ces cas. Il ne suffit pas à prouver qu’un programme est correct pour tous les messages : les exemples connus et les cas limites restent utiles.
 
 [Pratiquer le cas particulier dans l’atelier LZW](/fr/chapters/C04/lzw/) : choisir ABABABA ou un défi avancé, puis Décodage. Essayez d’abord sans révéler la trace.
 
@@ -95,16 +95,18 @@ Le dénominateur est le coût de référence, pas le coût LZW. Ce calcul compar
 
 ## Exercices progressifs et corrigés
 
-1. **Démarrage.** Avec `A=1`, décoder `1 2`. Pourquoi 2 est-il autorisé ?
-2. **Application.** Avec `A=1, B=2`, peut-on décoder `1 4` ? Justifier à l’étape exacte.
-3. **Défi.** Un message de 40 lettres, codé initialement sur 2 bits par lettre, donne 18 codes LZW sur 5 bits. Comparer les coûts avant les frais. Quel est le plus grand nombre entier de codes de 5 bits permettant un gain strict ?
+**Travail sans aide.** Rédigez d'abord sur papier, puis ouvrez les corrections. Dans l'atelier, choisissez Entraînement examen avant de révéler la trace ; le résultat seul est vérifié automatiquement, pas votre raisonnement ni votre dictionnaire. Pour un nouveau défi, changez la graine ou le message.
+
+1. **Démarrage.** Avec `A=1, B=2`, décoder `2 3 4`. Écrivez chaque morceau et chaque attente. Justifiez les deux codes absents et vérifiez le réencodage.
+2. **Application.** Avec `A=1, B=2`, expliquez pourquoi `1 4` est impossible. Puis un décodeur permissif lit `1 1 1` et écrit AAA. Réencodez AAA : que démontre la comparaison ?
+3. **Défi.** Un message de 40 lettres codées sur 2 bits par lettre donne 18 codes LZW tous représentables sur 5 bits. Calculez les deux coûts hors frais, le coût LZW par lettre et le nombre maximal de codes permettant un gain strict. Expliquez pourquoi le nombre de codes seul ne suffit pas et pourquoi une réduction sous l'entropie des lettres n'est pas une contradiction avec L53.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. Premier morceau A, attente `A?=2`. Le code 2 désigne cette attente : `A + A = AA`. Sortie **AAA** ; entrée complète `AA=2`, attente finale `AA?=3`.
-2. Non. Après le premier code 1, l’attente est `A?=3`. Le code 4 n’est ni initial ni celui de cette attente. La règle spéciale ne s’applique pas.
-3. Référence : 40 × 2 = 80 bits ; LZW : 18 × 5 = 90 bits. C’est une augmentation de 10 bits. Pour un gain strict, il faut 5q < 80, donc q < 16 : au plus **15 codes**.
+1. Trace : `2 ; B ; — ; B?=3` → `3 ; BB ; BB=3 ; BB?=4` → `4 ; BBB ; BBB=4 ; BBB?=5`. 3 désigne B? et donne B+B=BB ; 4 désigne BB? et donne BB+B=BBB. Texte BBBBBB, réencodé en `2 3 4`. BBB?=5 ne devient pas une entrée complète.
+2. Après 1, l'attente A?=3 est seule admissible parmi les codes absents : 4 saute un numéro. Le flux `1 1 1` contient seulement des indices connus, mais AAA s'encode en `1 3` : après l'ajout AA=3, le dernier morceau est AA. Le flux proposé n'est pas la sortie de l'encodeur glouton pour AAA. L'exemple est un complément pédagogique ; un aller-retour sur un cas n'est pas une preuve universelle.
+3. Référence 80 bits ; LZW 90 bits, soit 10 bits de plus et 90/40=2,25 bits par lettre. Gain strict si 5q est strictement inférieur à 80, donc au plus 15 codes. Vérifiez la largeur et les frais : des indices ne sont pas des bits. La borne de L53 concerne un code à décodage unique symbole par symbole pour une loi donnée ; LZW code des phrases et exploite éventuellement des dépendances. Le résultat du PDF sur la Bible est rapporté, non garanti.
 
 </details>
 
