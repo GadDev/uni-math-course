@@ -97,15 +97,15 @@ The denominator is the baseline cost, not the LZW cost. This calculation compare
 
 **Unaided work.** Write on paper first, then open the solutions. In the workshop, choose Exam practice before revealing the trace; only the result is checked automatically, not your reasoning or dictionary. For a fresh challenge, change the seed or message.
 
-1. **Starter.** With `A=1, B=2`, decode `2 3 4`. Write every phrase and pending entry. Justify both missing codes and check re-encoding.
-2. **Application.** With `A=1, B=2`, explain why `1 4` is impossible. Then a permissive decoder reads `1 1 1` and writes AAA. Re-encode AAA: what does the comparison establish?
+1. **Starter.** With `A=1, B=2`, decode `1 3 4`. Write every phrase and pending entry. Justify both missing codes and check re-encoding.
+2. **Application.** With `A=1, B=2`, explain why `1 4` is impossible. Then a permissive decoder reads `2 2 2` and writes BBB. Re-encode BBB: what does the comparison establish?
 3. **Challenge.** A message of 40 letters encoded with 2 bits per letter gives 18 LZW codes, all representable using 5 bits. Compute both costs excluding overhead, LZW cost per letter and the maximum number of codes permitting a strict gain. Explain why code count alone is insufficient and why a reduction below letter entropy does not contradict L53.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. Trace: `2 ; B ; — ; B?=3` → `3 ; BB ; BB=3 ; BB?=4` → `4 ; BBB ; BBB=4 ; BBB?=5`. 3 refers to B? and gives B+B=BB; 4 refers to BB? and gives BB+B=BBB. Text BBBBBB re-encodes as `2 3 4`. BBB?=5 does not become a completed entry.
-2. After 1, pending A?=3 is the only permitted missing code: 4 skips an index. Stream `1 1 1` contains only known indices, but AAA encodes as `1 3`: after adding AA=3, the final phrase is AA. The proposed stream is not the greedy encoder's output for AAA. This is a teaching extension; a round trip on one case is not a universal proof.
+1. Trace: `1 ; A ; — ; A?=3` → `3 ; AA ; AA=3 ; AA?=4` → `4 ; AAA ; AAA=4 ; AAA?=5`. 3 refers to A? and gives A+A=AA; 4 refers to AA? and gives AA+A=AAA. Text AAAAAA re-encodes as `1 3 4`. AAA?=5 does not become a completed entry.
+2. After 1, pending A?=3 is the only permitted missing code: 4 skips an index. Stream `2 2 2` contains only known indices, but BBB encodes as `2 3`: after adding BB=3, the final phrase is BB. The proposed stream is not the greedy encoder's output for BBB. This is a teaching extension; a round trip on one case is not a universal proof.
 3. Baseline 80 bits; LZW 90 bits, 10 bits more and 90/40=2.25 bits per letter. Strict gain if 5q is strictly less than 80, hence at most 15 codes. Check width and overhead: indices are not bits. The L53 bound concerns uniquely decodable symbol-by-symbol coding for a given distribution; LZW codes phrases and can exploit dependencies. The PDF's Bible result is reported, not guaranteed.
 
 </details>
