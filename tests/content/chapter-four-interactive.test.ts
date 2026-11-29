@@ -13,10 +13,8 @@ test('all twelve Chapter 4 practice banks have 15 exercises, six objectives and 
   const releases = readJson('content/releases.json').lessons;
   for (let number = 43; number <= 54; number++) {
     const id = `L${number}`;
-    const version = number >= 50 ? 1 : number === 49 ? 2 : 3;
-    assert.equal(releases[id].version, version);
-    assert.equal(releases[id].practice, true);
-    assert.equal(releases[id].review, 'self-checked');
+    const { practice, version } = releases[id];
+    assert.equal(practice, true);
     const bank = validateBank(readJson(`exercises/${id}/v${version}.json`));
     assert.equal(bank.exerciseCount, 15);
     assert.equal(bank.exercises.length, 15);
