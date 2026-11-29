@@ -1,7 +1,7 @@
 ---
 lessonId: L46
 locale: en
-version: 3
+version: 4
 status: extended
 title: "Probabilities of a source"
 summary: "Understand source coding with guided examples."
@@ -34,7 +34,7 @@ Before assigning short codewords, we need to know which symbols are common. As w
 
 $$p_i>0,\qquad \sum_{i=1}^{n}p_i=1.$$
 
-The number $p_i$ is the probability that the emitted symbol is $s_i$. These values must form a coherent distribution: neither a negative probability nor a sum different from $1$ is allowed.
+The number $p_i$ is the probability that the emitted symbol is $s_i$. These values must form a coherent distribution: neither a zero or negative probability nor a sum different from $1$ is allowed in this model. A general distribution may include zero probabilities; the PDF retains symbols with strictly positive probability.
 
 **PDF example, p. 14 (introduced here to prepare [L47](/en/lessons/L47/)).** The source $S=\{x,y,z\}$ has distribution $(1/2,1/4,1/4)$. Since $1/2+1/4+1/4=1$, the distribution is valid.
 
@@ -56,7 +56,7 @@ They sum to $1$. The hat on $\widehat p$ means **estimate** here: future symbols
 
 $$\sum_i\widehat p_i=\sum_i\frac{n_i}{N}=\frac{\sum_i n_i}{N}=\frac NN=1.$$
 
-**Procedure.** Fix the alphabet and counting rules, count each symbol, add counts, then divide by that same total. Check the exact sum before rounding. Counts $(6,3,1)$ have $N=10$ and give $(6/10,3/10,1/10)$. Independence is not required for this counting calculation.
+**Procedure.** Fix the alphabet and counting rules, count each symbol, add counts, then divide by that same total. Check the exact sum before rounding. Counts $(6,3,1)$ have $N=10$ and give $(6/10,3/10,1/10)$. Independence is not required for this counting calculation. For N emissions with the same probability of a symbol at each position, its expected count is N times that probability by linearity of expectation; this is not a guaranteed count.
 
 To **validate a model distribution**, separately check $p_i>0$ for every retained symbol and $\sum_i p_i=1$. A zero count gives zero empirical frequency without proving zero true probability. An empty sample permits no division. Rounded values may also appear not to total one: return to fractions to check.
 
