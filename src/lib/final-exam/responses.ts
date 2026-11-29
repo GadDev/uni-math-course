@@ -1,7 +1,8 @@
 import {
-  BANK_VERSION,
-  DURATION_MS,
-  blueprint,
+  BANK_SIZE,
+  blueprintForVersion,
+  durationForVersion,
+  isExamVersion,
   type History,
   type Paper,
   type Responses,
@@ -40,7 +41,7 @@ export function parseResponses(paper: Paper, raw: unknown): Responses | null {
 export function parseHistory(raw: unknown): History | null {
   if (
     !Array.isArray(raw) ||
-    raw.length > 180 ||
+    raw.length > BANK_SIZE ||
     raw.some(
       (v) =>
         !isObject(v) ||
@@ -58,7 +59,7 @@ export function parseHistory(raw: unknown): History | null {
 export function validStoredPaper(value: unknown): value is Paper {
   if (
     !isObject(value) ||
-    value.version !== BANK_VERSION ||
+    !isExamVersion(value.version) ||
     typeof value.seed !== 'number' ||
     !Number.isInteger(value.seed) ||
     value.seed < 0 ||
@@ -67,16 +68,17 @@ export function validStoredPaper(value: unknown): value is Paper {
     !Number.isSafeInteger(value.startedAt) ||
     value.startedAt <= 0 ||
     value.startedAt > Date.now() + 60_000 ||
-    value.deadline !== value.startedAt + DURATION_MS ||
+    value.deadline !== value.startedAt + durationForVersion(value.version) ||
     !Array.isArray(value.ids) ||
     !Array.isArray(value.questions) ||
-    value.ids.length !== blueprint.length ||
-    value.questions.length !== blueprint.length ||
-    new Set(value.ids).size !== blueprint.length
+    value.ids.length !== blueprintForVersion(value.version).length ||
+    value.questions.length !== blueprintForVersion(value.version).length ||
+    new Set(value.ids).size !== blueprintForVersion(value.version).length
   )
     return false;
+  const slots = blueprintForVersion(value.version);
   return value.questions.every((q, i) => {
-    const slot = blueprint[i]!;
+    const slot = slots[i]!;
     if (
       !isObject(q) ||
       typeof q.id !== 'string' ||

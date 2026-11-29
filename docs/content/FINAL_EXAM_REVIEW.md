@@ -1,5 +1,7 @@
 # Final mock exam — blueprint and author review
 
+**Archived v1 record.** For new starts, see [v2 blueprint and review](FINAL_EXAM_V2_REVIEW.md). The original record below describes the 18-question version, retained for valid existing attempts.
+
 Date: 2026-11-11. Status: mathematical author self-check; no independent review, university endorsement or hosted acceptance. All final-exam learner content is French, as requested; `/en/training-exams/final/` redirects to French. Existing bilingual chapter exams remain unchanged.
 
 ## Sources inspected

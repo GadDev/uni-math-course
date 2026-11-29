@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import katex from 'katex';
-import { bank } from '../../src/lib/final-exam/bank.ts';
+import { bank, legacyBank } from '../../src/lib/final-exam/bank.ts';
 import {
   grade,
   projectPaper,
@@ -19,6 +19,7 @@ import {
   BANK_VERSION,
   DURATION_MS,
   blueprint,
+  legacyBlueprint,
   topics,
   type History,
   type Responses,
@@ -40,11 +41,11 @@ const perfect = (ids: string[]): Responses =>
       ];
     }),
   );
-test('180 complete original items cover all blueprint slots; keys, rubrics, links and mathematics render', () => {
-  assert.equal(bank.length, 180);
-  assert.equal(new Set(bank.map((q) => q.id)).size, 180);
-  assert.equal(new Set(bank.map((q) => q.family)).size, 180);
-  assert.equal(new Set(bank.map((q) => q.prompt)).size, 180);
+test('200 complete original items cover all blueprint slots; keys, rubrics, links and mathematics render', () => {
+  assert.equal(bank.length, 200);
+  assert.equal(new Set(bank.map((q) => q.id)).size, 200);
+  assert.equal(new Set(bank.map((q) => q.family)).size, 200);
+  assert.equal(new Set(bank.map((q) => q.prompt)).size, 200);
   for (const slot of blueprint) {
     const pool = bank.filter((q) => q.slot === slot.slot);
     assert.equal(pool.length, 10);
@@ -57,11 +58,11 @@ test('180 complete original items cover all blueprint slots; keys, rubrics, link
   }
   assert.equal(
     blueprint.reduce((s, b) => s + b.marks, 0),
-    60,
+    68,
   );
   assert.equal(
     blueprint.reduce((s, b) => s + b.minutes, 0),
-    108,
+    122,
   );
   for (const q of bank) {
     for (const field of [
@@ -108,16 +109,16 @@ test('180 complete original items cover all blueprint slots; keys, rubrics, link
     walk(q);
   }
 });
-test('ten attempts exhaust the 180-item bank without repeats; later attempts preserve coverage', () => {
+test('ten attempts exhaust the 200-item bank without repeats; later attempts preserve coverage', () => {
   let history: History = [];
   const seen = new Set<string>();
   for (let i = 0; i < 10; i++) {
     const chosen = selectQuestions(history, i + 1);
-    assert.equal(chosen.length, 18);
-    assert.equal(new Set(chosen.map((q) => q.family)).size, 18);
+    assert.equal(chosen.length, 20);
+    assert.equal(new Set(chosen.map((q) => q.family)).size, 20);
     assert.equal(
       chosen.reduce((s, q) => s + q.marks, 0),
-      60,
+      68,
     );
     for (const q of chosen) {
       assert.ok(!seen.has(q.id));
@@ -125,7 +126,7 @@ test('ten attempts exhaust the 180-item bank without repeats; later attempts pre
       history.push({ id: q.id, seen: 1000 + i });
     }
   }
-  assert.equal(seen.size, 180);
+  assert.equal(seen.size, 200);
   const again = selectQuestions(history, 42);
   assert.deepEqual(
     again.map((q) => q.slot),
@@ -177,10 +178,10 @@ test('projected papers omit all solution data, and seed/order/version survive re
     assert.ok(parsed);
     assert.deepEqual(parsed, answers);
     const result = grade(paper, parsed);
-    assert.equal(result.automatic, 27);
-    assert.equal(result.automaticMaximum, 27);
-    assert.equal(result.manualMaximum, 33);
-    assert.equal(result.marks.filter((m) => m.earned === null).length, 7);
+    assert.equal(result.automatic, 30);
+    assert.equal(result.automaticMaximum, 30);
+    assert.equal(result.manualMaximum, 38);
+    assert.equal(result.marks.filter((m) => m.earned === null).length, 8);
   }
   const orders = new Set(
     Array.from({ length: 10 }, (_, seed) =>
@@ -209,7 +210,7 @@ test('paper and response contracts reject substitutions, duplicates, extra field
   assert.equal(parseResponses(paper, { foreign: ['a'] }), null);
   assert.equal(parseHistory([{ id: 'x', seen: Infinity }]), null);
   assert.equal(
-    parseHistory(Array.from({ length: 181 }, () => ({ id: 'x', seen: 1000 }))),
+    parseHistory(Array.from({ length: 201 }, () => ({ id: 'x', seen: 1000 }))),
     null,
   );
   const numeric = paper.questions.find((q) => q.type === 'numeric')!;
@@ -336,7 +337,7 @@ test('entropy keys and all Huffman exemplar codes independently match Shannon an
     assert.ok(Math.abs(value - h) < 1e-6, family);
   }
   for (const q of bank.filter(
-    (q) => q.topic === 'information' && q.type === 'written',
+    (q) => q.slot === 'information-3' && q.type === 'written',
   )) {
     const weights = [...q.prompt.split('.')[0]!.matchAll(/([A-Z]):(\d+)/g)].map(
       (m) => ({
@@ -385,7 +386,7 @@ test('final routes use existing private auth/no-store policy and preserve the lo
     '/fr/training-exams/final/',
   );
   assert.equal(authRoute('/api/training-exams/final/other/'), false);
-  assert.equal(BANK_VERSION, 1);
+  assert.equal(BANK_VERSION, 2);
   assert.equal(Object.keys(topics).length, 6);
 });
 
@@ -483,4 +484,137 @@ test('every regression model agrees with raw-moment least squares and centered r
         1e-10,
     );
   }
+});
+
+test('v2 preserves all v1 questions and v1 resumes with original blueprint, timer and marks', () => {
+  assert.deepEqual(bank.slice(0, 180), legacyBank);
+  const old = projectPaper(selectQuestions([], 7, legacyBank, 1), 7, 1000, 1);
+  assert.equal(old.version, 1);
+  assert.equal(old.questions.length, legacyBlueprint.length);
+  assert.equal(old.deadline - old.startedAt, 120 * 60 * 1000);
+  assert.ok(validStoredPaper(old));
+  assert.deepEqual(reconstruct(old.ids, old.seed, old.startedAt, 1), old);
+  assert.equal(reconstruct(old.ids, old.seed, old.startedAt, 2), null);
+  const result = grade(old, perfect(old.ids));
+  assert.equal(result.version, 1);
+  assert.equal(result.automatic, 27);
+  assert.equal(result.manualMaximum, 33);
+  assert.equal(result.automaticMaximum + result.manualMaximum, 60);
+  const current = projectPaper(selectQuestions([], 7), 7, 1000);
+  assert.equal(
+    reconstruct(current.ids, current.seed, current.startedAt, 1),
+    null,
+  );
+  assert.equal(
+    reconstruct(current.ids, current.seed, current.startedAt, 99),
+    null,
+  );
+  assert.equal(validStoredPaper({ ...old, version: 2 }), false);
+});
+
+test('new slots guarantee numerical and written advanced material, all eight lesson objectives occur across ten fresh papers', () => {
+  const history: History = [];
+  const lessons = new Set<string>();
+  for (let i = 0; i < 10; i++) {
+    const paper = selectQuestions(history, i + 100);
+    const advanced = paper.filter(
+      (q) => q.slot === 'information-4' || q.slot === 'information-5',
+    );
+    assert.deepEqual(
+      advanced.map((q) => q.type),
+      ['numeric', 'written'],
+    );
+    for (const q of advanced) lessons.add(q.lessonId);
+    for (const q of paper) history.push({ id: q.id, seen: 1000 + i });
+  }
+  assert.deepEqual([...lessons].sort(), [
+    'L50',
+    'L51',
+    'L52',
+    'L53',
+    'L54',
+    'L55',
+    'L56',
+    'L57',
+  ]);
+});
+
+test('advanced numerical keys agree with independent computation and LZW traces round trip', () => {
+  const encode = (text: string) => {
+    const dictionary = new Map([
+      ['A', 1],
+      ['B', 2],
+    ]);
+    const out: number[] = [];
+    let word = text[0]!;
+    for (const c of text.slice(1)) {
+      if (dictionary.has(word + c)) word += c;
+      else {
+        out.push(dictionary.get(word)!);
+        dictionary.set(word + c, dictionary.size + 1);
+        word = c;
+      }
+    }
+    out.push(dictionary.get(word)!);
+    return { out, dictionary };
+  };
+  const decode = (codes: number[]) => {
+    const dictionary = new Map([
+      [1, 'A'],
+      [2, 'B'],
+    ]);
+    let word = dictionary.get(codes[0]!)!;
+    let text = word;
+    for (const k of codes.slice(1)) {
+      const next =
+        dictionary.get(k) ??
+        (k === dictionary.size + 1 ? word + word[0] : undefined);
+      assert.ok(next);
+      dictionary.set(dictionary.size + 1, word + next[0]);
+      text += next;
+      word = next;
+    }
+    return { text, dictionary };
+  };
+  const first = encode('AABABAAB');
+  const second = decode([1, 2, 3, 4]);
+  const expected = [
+    [8 + 4 * 2 + 3 * 3 + 3, 28 / 16, 3],
+    [2 ** -1 + 2 * 2 ** -3, 8 * (1 - (2 ** -1 + 2 * 2 ** -3))],
+    [2, 4 * 2 ** -2],
+    [
+      -(0.5 * Math.log2(0.5) + 2 * 0.25 * Math.log2(0.25)),
+      -(0.5 * Math.log2(0.25) + 0.25 * Math.log2(0.5) + 0.25 * Math.log2(0.25)),
+      0.25,
+    ],
+    [
+      2 * 2 ** -2 + 2 * 2 ** -3,
+      2 ** -2 / (2 * 2 ** -2 + 2 * 2 ** -3),
+      0.5 * 2 + 0.25 * 2 + 0.125 * 3 + 0.125 * 3,
+    ],
+    [0.75 ** 2 * 0.25, 0.25 ** 3, 2 ** 3],
+    [8 * 1.25, 1.25 + 1 / 8],
+    [first.out.length, first.out.at(-1), first.dictionary.size - 2],
+    [second.text.length, second.dictionary.size - 2, second.dictionary.size],
+    [15 * 5, 48 * Math.ceil(Math.log2(7)), 48 * 3 - 15 * 5],
+  ];
+  for (const [i, values] of expected.entries()) {
+    const item = bank.find(
+      (q) => q.id === `FINAL-information-4-${String(i + 1).padStart(2, '0')}`,
+    )!;
+    assert.equal(item.type, 'numeric');
+    if (item.type !== 'numeric') assert.fail();
+    assert.equal(item.fields.length, values.length);
+    for (const [j, f] of item.fields.entries()) {
+      const [a, b] = f.answer.split('/').map(Number);
+      assert.ok(Math.abs(a! / (b ?? 1) - values[j]!) < 1e-12, item.id);
+    }
+  }
+  assert.deepEqual(encode(second.text).out, [1, 2, 3, 4]);
+  assert.equal(decode(first.out).text, 'AABABAAB');
+  assert.deepEqual(encode('ABBABBABA').out, [1, 2, 2, 3, 5, 5]);
+  assert.equal(decode([1, 2, 2, 3, 5, 5]).text, 'ABBABBABA');
+  assert.equal(decode([1, 2, 3, 3, 2]).text, 'ABABABB');
+  assert.equal(decode([2, 3, 4]).text, 'BBBBBB');
+  assert.throws(() => decode([2, 3, 5]));
 });
