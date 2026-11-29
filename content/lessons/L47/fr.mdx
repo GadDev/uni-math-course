@@ -1,7 +1,7 @@
 ---
 lessonId: L47
 locale: fr
-version: 3
+version: 4
 status: extended
 title: "Longueur moyenne et efficacité du code"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -34,7 +34,7 @@ Un ticket de caisse ne calcule pas la moyenne des prix affichés : il tient comp
 
 $$L(c)=\sum_{i=1}^{n}p_i|w_i|.$$
 
-Le terme $|w_i|$ est la longueur du mot code, et $p_i$ est sa fréquence attendue. Il ne s'agit **pas** de la moyenne simple des longueurs si les symboles ne sont pas équiprobables.
+Le terme $|w_i|$ est la longueur du mot code, et $p_i$ est la probabilité du symbole source correspondant. Il faut utiliser une moyenne pondérée ; la moyenne simple est justifiée si les symboles sont équiprobables (elle peut aussi coïncider par hasard dans d'autres cas).
 
 **Exemple pédagogique complémentaire.** Pour deux symboles de probabilités $(3/4,1/4)$ et mots codes de longueurs $(1,3)$, on obtient $L(c)=3/4\times1+1/4\times3=3/2$ bit par symbole source. La moyenne simple des longueurs aurait donné $2$, ce qui ne reflète pas les fréquences.
 
@@ -71,6 +71,10 @@ $$\frac BN=\sum_i\frac{n_i}{N}|w_i|=\sum_i\widehat p_i|w_i|.$$
 Si les effectifs relatifs sont remplacés par le modèle $p_i$, on obtient $L(c)=\sum_i p_i|w_i|$. C’est une espérance : le coût d’une émission est la variable qui vaut $|w_i|$ lorsque le symbole vaut $s_i$. Pour $N$ émissions ayant la même distribution marginale, le total attendu est $NL(c)$ par additivité de l’espérance ; cette égalité ne nécessite pas l’indépendance. Un message particulier n’a pas forcément ce total.
 
 **Comment procéder ?** Vérifiez les probabilités, comptez les longueurs, multipliez chaque longueur par **sa** probabilité et additionnez. Indiquez l’unité. Vérifiez ensuite la décodabilité avant de comparer les moyennes. Avec $p=(1/2,1/4,1/4)$ et $c_2$, les contributions valent $1/2$, $1/2$ et $3/4$ : leur somme est $7/4$. Pour quatre symboles ayant exactement les effectifs $(2,1,1)$, cela donne sept bits, mais un autre message de quatre symboles peut coûter autrement.
+
+Pour préparer la comparaison, définissons maintenant le code préfixe complémentaire du projet :
+
+$d(x)=0,\qquad d(y)=10,\qquad d(z)=11.$
 
 **À vous de jouer.** Pour la même distribution et le code $d$, calculez les bits d’un message contenant deux x, un y et un z ; retrouvez la moyenne.
 
@@ -109,17 +113,13 @@ Exemple sur papier : pour (2, 1, 1), c1 coûte 9 bits, c2 en coûte 7 et d en co
 
 Une comparaison de longueur ne suffit pas pour déclarer un code utilisable.
 
-**Contrôle mathématique du PDF.** Comme vu en [L45](/fr/lessons/L45/), $c_1(x)=001=c_1(zy)$ : `c_1` est ambigu, donc impropre au décodage unique. En revanche, `c_2` est à décodage unique bien qu'il ne soit pas préfixe. Les valeurs de $L$ calculées restent correctes, mais comparer des moyennes n'efface pas ce critère.
+**Contrôle mathématique de l'exemple du PDF (complément du projet).** Le PDF impose le décodage unique p. 10, mais son premier code pp. 14–15 ne respecte pas cette exigence. Comme vu en [L45](/fr/lessons/L45/), $c_1(x)=001=c_1(zy)$ : `c_1` est ambigu, donc impropre au décodage unique. En revanche, `c_2` est à décodage unique bien qu'il ne soit pas préfixe. Les valeurs de $L$ calculées restent correctes, mais comparer des moyennes n'efface pas ce critère.
 
 ## 04 · Plus court ne veut pas dire le plus court possible
 
 **Question du PDF, pp. 15–16.** En quel sens $L(c_2)$ est-il « bon » ? Pour cette comparaison particulière, il est plus petit que $L(c_1)$. **Cela ne prouve pas qu'il minimise toutes les longueurs possibles.**
 
-**Contre-exemple pédagogique complémentaire.** Choisissons plutôt un code préfixe :
-
-$$d(x)=0,\qquad d(y)=10,\qquad d(z)=11.$$
-
-Il est à décodage unique et
+**Contre-exemple pédagogique complémentaire.** Reprenons le code préfixe d défini avant l'exercice. Il est à décodage unique et
 
 $$L(d)=\frac12\cdot1+\frac14\cdot2+\frac14\cdot2=\frac32=1{,}5.$$
 
