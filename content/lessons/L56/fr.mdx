@@ -67,14 +67,14 @@ Gardez quatre colonnes distinctes : code reçu, morceau, entrée complétée, no
 **Travail sans aide.** Rédigez d'abord sur papier, puis ouvrez les corrections. Dans l'atelier, choisissez Entraînement examen avant de révéler la trace ; le résultat seul est vérifié automatiquement, pas votre raisonnement ni votre dictionnaire. Pour un nouveau défi, changez la graine ou le message.
 
 1. **Démarrage.** Avec `A=1, B=2`, décoder `1 2`. Donnez les morceaux, l'entrée complète et l'attente finale.
-2. **Application.** Avec `A=1, B=2`, décoder `1 2 1 3` sans trace préremplie. Écrivez les quatre colonnes du PDF : code reçu, morceau, entrée complétée et nouvelle attente. Réencodez le texte pour vérifier.
+2. **Application.** Avec `A=1, B=2`, décoder `2 1 2 3` sans trace préremplie. Écrivez les quatre colonnes du PDF : code reçu, morceau, entrée complétée et nouvelle attente. Réencodez le texte pour vérifier.
 3. **Défi.** Un morceau reçu est `BAN` et l'attente précédente vaut `NA?=10`. Quelle entrée complète-t-on ? Pourquoi pas `NABAN` ? Justifiez en général avec les morceaux consécutifs de l'encodeur.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
 1. Morceaux A puis B ; `AB=3` est complet et `B?=4` reste en attente. Texte AB.
-2. Trace (code, morceau, entrée complète, attente) : `1 ; A ; — ; A?=3` → `2 ; B ; AB=3 ; B?=4` → `1 ; A ; BA=4 ; A?=5` → `3 ; AB ; AA=5 ; AB?=6`. Texte **ABAAB** ; le réencodage donne `1 2 1 3`. Vérifiez notamment que AA=5 utilise une seule lettre de AB et que AB?=6 reste incomplet.
+2. Trace (code, morceau, entrée complète, attente) : `2 ; B ; — ; B?=3` → `1 ; A ; BA=3 ; A?=4` → `2 ; B ; AB=4 ; B?=5` → `3 ; BA ; BB=5 ; BA?=6`. Texte **BABBA** ; le réencodage donne `2 1 2 3`. Vérifiez notamment que BB=5 utilise une seule lettre de BA et que BA?=6 reste incomplet.
 3. `NAB=10`. L'encodeur ajoute le morceau précédent suivi de la lettre qui a empêché de le prolonger ; cette lettre ouvre le morceau suivant. Le décodeur utilise donc seulement B pour compléter NA?, mais écrit BAN entier dans la sortie. La reconstruction conserve le même ordre d'ajouts.
 
 </details>
