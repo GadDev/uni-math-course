@@ -1,7 +1,7 @@
 ---
 lessonId: L45
 locale: fr
-version: 3
+version: 4
 status: extended
 title: "Décoder sans ambiguïté"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -121,13 +121,28 @@ Ce code **n'est pas préfixe** car $0$ commence $01$ et $011$. Cependant, **il e
 
 **Note de lecture.** La p. 10 annonce que les codes considérés ensuite sont à décodage unique. L'usage de $c_1$ p. 14 constitue une exception à cette annonce ; nous la signalons explicitement au lieu de l'ignorer.
 
-## Vérifiez vos acquis — solutions incluses
+## Vérifiez vos acquis — d'abord sans correction
 
-1. **Question.** Avec `c(z)=10` et `c(yx)=10`, quelle propriété échoue ? **Réponse.** L'injectivité de l'extension $c:S^*\to T^*$.
-2. **Question.** $d(x)=0,d(y)=10,d(z)=11$ est-il préfixe ? **Réponse.** Oui, aucun mot code n'est préfixe d'un autre.
-3. **Question.** $c_2$ est-il préfixe ? **Réponse.** Non, $0$ est préfixe de $01$.
-4. **Question.** $c_2$ est-il malgré cela à décodage unique ? **Réponse.** Oui, les séparations sont repérées par chaque occurrence de $0$.
-5. **Question.** Un seul décodage réussi suffit-il pour démontrer la propriété pour tous les messages ? **Réponse.** Non ; il faut un raisonnement général.
+Rédigez vos calculs et justifications sur papier avant de consulter les corrections. Vérifiez le résultat, les étapes et les hypothèses demandées ; cette activité est une autoévaluation, sans note automatique.
+
+1. Avec x→0, y→1, z→10, trouvez deux messages distincts qui donnent les bits 10. Quelle propriété échoue ? Énoncez-la sur tous les messages finis.
+2. $d(x)=0,d(y)=10,d(z)=11$ est-il préfixe ?
+3. $c_2$ est-il préfixe ?
+4. $c_2$ est-il malgré cela à décodage unique ? Justifiez pour tout message fini valide, sans vous limiter à un exemple.
+5. Un seul décodage réussi suffit-il pour démontrer la propriété pour tous les messages ?
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. z et yx donnent tous deux 10. L'injectivité de l'extension $c:S^*\to T^*$ échoue : pour tous u et v, l'égalité des codes devrait impliquer u=v.
+2. Oui, aucun mot code n'est préfixe d'un autre.
+3. Non, $0$ est préfixe de $01$.
+4. Oui, chaque occurrence de $0$ marque le début d'un mot code. Le nombre de uns jusqu'au zéro suivant ou à la fin connue du message détermine le symbole. Cette découpe est unique.
+5. Non ; il faut un raisonnement général.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Suite.** [L46](/fr/lessons/L46/) introduit les probabilités d'apparition des symboles.
 
