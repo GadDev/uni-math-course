@@ -1,7 +1,7 @@
 ---
 lessonId: L47
 locale: en
-version: 3
+version: 4
 status: extended
 title: "Average length and coding efficiency"
 summary: "Understand source coding with guided examples."
@@ -34,7 +34,7 @@ A receipt does not average listed prices: it accounts for quantities bought. Lik
 
 $$L(c)=\sum_{i=1}^{n}p_i|w_i|.$$
 
-Here $|w_i|$ is the codeword length and $p_i$ is its expected frequency. This is **not** the simple average of lengths unless the symbols are equally likely.
+Here $|w_i|$ is the codeword length and $p_i$ is the probability of the corresponding source symbol. Use a weighted mean; the simple average is justified for equally likely symbols (it may also happen to coincide in other cases).
 
 **Additional teaching example.** For two symbols of probabilities $(3/4,1/4)$ with lengths $(1,3)$, we get $L(c)=3/4\times1+1/4\times3=3/2$ bits per source symbol. The unweighted average would be $2$, which ignores symbol frequencies.
 
@@ -71,6 +71,10 @@ $$\frac BN=\sum_i\frac{n_i}{N}|w_i|=\sum_i\widehat p_i|w_i|.$$
 Replacing relative counts with model probabilities $p_i$ gives $L(c)=\sum_i p_i|w_i|$. This is an expectation: one emission’s cost is the variable equal to $|w_i|$ when its symbol is $s_i$. For $N$ emissions with the same marginal distribution, expected total cost is $NL(c)$ by linearity of expectation; independence is not needed for this equality. An individual message need not have that total.
 
 **Procedure.** Validate probabilities, count lengths, multiply each length by **its own** probability and add. State the unit. Then check decodability before comparing averages. With $p=(1/2,1/4,1/4)$ and $c_2$, contributions are $1/2$, $1/2$ and $3/4$, summing to $7/4$. For four symbols with exact counts $(2,1,1)$, this gives seven bits, but another four-symbol message may cost differently.
+
+To prepare the comparison, define the project's additional prefix code now:
+
+$d(x)=0,\qquad d(y)=10,\qquad d(z)=11.$
 
 **Your turn.** For the same distribution and code $d$, calculate the bits of a message containing two x, one y and one z; recover the average.
 
@@ -109,17 +113,13 @@ Paper example: for (2, 1, 1), c1 costs 9 bits, c2 costs 7 and d costs 6, giving 
 
 An average-length calculation alone does not make a code usable.
 
-**Mathematical check of the PDF example.** As [L45](/en/lessons/L45/) explains, $c_1(x)=001=c_1(zy)$: the first code is ambiguous and not uniquely decodable. The second code is uniquely decodable even though it is not prefix-free. The arithmetic of $L$ is correct in both cases, but it does not override this requirement.
+**Mathematical check of the PDF example (project extension).** Page 10 requires unique decodability, but its first code on pp. 14–15 does not meet that requirement. As [L45](/en/lessons/L45/) explains, $c_1(x)=001=c_1(zy)$: the first code is ambiguous and not uniquely decodable. The second code is uniquely decodable even though it is not prefix-free. The arithmetic of $L$ is correct in both cases, but it does not override this requirement.
 
 ## 04 · Shorter is not necessarily shortest
 
 **PDF question, pp. 15–16.** In what sense is $L(c_2)$ “good”? It is smaller than $L(c_1)$ for this comparison. **This does not prove it minimises average length across every possible code.**
 
-**Additional counterexample.** Consider the prefix code
-
-$$d(x)=0,\qquad d(y)=10,\qquad d(z)=11.$$
-
-It is uniquely decodable, and
+**Additional counterexample.** Reuse the prefix code d defined before the exercise. It is uniquely decodable, and
 
 $$L(d)=\frac12\cdot1+\frac14\cdot2+\frac14\cdot2=\frac32=1{,}5.$$
 
