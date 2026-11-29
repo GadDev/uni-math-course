@@ -170,7 +170,7 @@ test('block coding updates both units, animates manual merges, and respects redu
   await expect(panel.locator('fieldset')).toBeHidden();
   await expect(panel.locator('.theory-print-merges')).toBeVisible();
 });
-test('exam preparation discloses the new-topic coverage gap and new glossary symbols are searchable', async ({
+test('exam preparation explains information-theory coverage and glossary symbols are searchable', async ({
   page,
   request,
   context,
@@ -190,9 +190,9 @@ test('exam preparation discloses the new-topic coverage gap and new glossary sym
     },
   ]);
   await page.goto('/fr/training-exams/final/');
-  await expect(page.locator('.exam-coverage-note')).toContainText(
-    'n’évalue pas encore',
-  );
+  const coverage = page.locator('.exam-coverage-note');
+  await expect(coverage).toContainText('L50 à L57');
+  await expect(coverage).toContainText('un calcul et un problème rédigé');
   await page.goto('/fr/glossary/?q=Kraft&category=information#E70');
   await expect(page.locator('#E70')).toBeVisible();
   await expect(page.locator('#E70')).toContainText('45');
