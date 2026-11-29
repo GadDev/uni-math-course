@@ -1,7 +1,7 @@
 ---
 lessonId: L46
 locale: fr
-version: 4
+version: 5
 status: extended
 title: "Probabilités d'une source"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -105,13 +105,28 @@ Si un symbole fréquent a un mot code plus court, on peut parfois réduire la lo
 
 **Erreur fréquente.** Traiter $p(x)=1/2$ comme « exactement une occurrence sur deux dans chaque message ». C'est une propriété probabiliste, pas une obligation pour chaque échantillon fini.
 
-## Vérifiez vos acquis — solutions incluses
+## Vérifiez vos acquis — d'abord sans correction
 
-1. **Question.** $(1/2,1/3,1/6)$ est-elle valide ? **Réponse.** Oui, car les trois valeurs sont positives et leur somme vaut $1$.
-2. **Question.** $(1/2,1/2,1/4)$ est-elle valide ? **Réponse.** Non, la somme vaut $5/4$.
-3. **Question.** Cinq $x$ et trois $y$ : estimer $\widehat p(x)$. **Réponse.** $5/8$.
-4. **Question.** Une fréquence observée garantit-elle la fréquence d'une prochaine série ? **Réponse.** Non ; elle n'est qu'une estimation.
-5. **Question.** Connaître $p(x)$ et $p(y)$ prouve-t-il l'indépendance des caractères successifs ? **Réponse.** Non ; il manque l'information sur les transitions.
+Rédigez les calculs et les justifications sur papier avant d'ouvrir la correction. Pour vous autoévaluer, vérifiez à la fois le résultat, la méthode et les unités ou hypothèses demandées. Cette activité n'est pas notée automatiquement.
+
+1. $(1/2,1/3,1/6)$ est-elle valide ?
+2. $(1/2,1/2,1/4)$ est-elle valide ?
+3. Alphabet $S=\{x,y,z\}$, cinq $x$ et trois $y$ observés : donner la taille de l'alphabet, le total des observations et estimer $\widehat p(x)$.
+4. Une fréquence observée garantit-elle la fréquence d'une prochaine série ?
+5. Connaître $p(x)$ et $p(y)$ prouve-t-il l'indépendance des caractères successifs ? Justifiez par deux exemples de sources.
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. Oui, car les trois valeurs sont positives et leur somme vaut $1$.
+2. Non, la somme vaut $5/4$.
+3. Trois symboles, huit observations et $5/8$. L'absence de z dans l'échantillon ne le retire pas de l'alphabet.
+4. Non ; elle n'est qu'une estimation.
+5. Non. Une source alternée après un premier bit équitable et une source de bits équitables indépendants ont les mêmes marginales mais des dépendances différentes.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Suite.** [L47](/fr/lessons/L47/) : la longueur moyenne d'un code.
 
