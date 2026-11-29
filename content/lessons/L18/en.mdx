@@ -1,7 +1,7 @@
 ---
 lessonId: L18
 locale: en
-version: 4
+version: 5
 status: extended
 title: "SQL as comprehension: EXISTS and NOT EXISTS"
 summary: "Read a SELECT query as a set defined by comprehension, match AND, OR, NOT with ∧, ∨, ¬, and match EXISTS and NOT EXISTS with ∃ and ¬∃."
@@ -33,7 +33,7 @@ By the end of this lesson, you can read a `SELECT` query as a set defined by com
 
 ### The toy database
 
-Use the table `Student(id)` with the ids lia, max and noa, and the table `Enrolled(student, course)` with the rows (lia, art), (max, bio) and (noa, bio). As in L17, each table is a set of rows without duplicates; SQL’s duplicates and missing values are outside this lesson.
+Use the table `Student(id)` with the ids lia, max and noa, and the table `Enrolled(student, course)` with the rows (lia, art), (max, bio) and (noa, bio). As in L17, each table is a set of rows without duplicates; identifiers are distinct and non-NULL, references are valid and enrolments contain no NULL. In real SQL even a duplicate-free table can produce duplicate rows after projection. `DISTINCT` removes them.
 
 ### A query is a comprehension
 
@@ -70,13 +70,13 @@ To trace the example subquery, first fix `s` to lia: an art row exists, so `NOT 
 
 This guided work, whose solution is visible, is not an independent response for mastery evidence.
 
-### SQL has no ∀
+### Expressing ∀ in SQL
 
-SQL has no universal quantifier. This is not a problem, because
+SQL has no ∀ symbol or general universal predicate quantifier as in logic (it does have quantified `ALL` comparisons). In the course's two-valued model, use the equivalence
 $$
 \forall x\ P(x) \equiv \neg\exists x\ \neg P(x).
 $$
-To express “every …”, write `NOT EXISTS` of a counterexample.
+To express “every …”, write `NOT EXISTS` of a counterexample. If the predicate can be UNKNOWN because of NULL, `WHERE NOT P` does not retain that case; define how missing values are treated. `EXISTS` checks for rows, even if a returned column contains NULL.
 
 ### Worked example: every student has a course
 
@@ -169,4 +169,4 @@ WHERE filters rows; EXISTS means at least one row; NOT EXISTS means no rows. Exp
 
 In this lesson’s simplified model without duplicates or missing values, read a `SELECT … WHERE` query as comprehension. `EXISTS` is $\exists$, `NOT EXISTS` is $\neg\exists$, and $\forall$ is written with $\neg\exists\neg$.
 
-Original project text and examples. Coverage follows PDF pages 82–89 in the repository’s course map; the example data and queries are original.
+Original project text and examples. Coverage follows PDF pages 82–89 in the repository’s course map; the ana/ben/cleo dataset and the prog and no-enrolment queries come from that source; the lia/max/noa model and double NOT EXISTS are original extensions.
