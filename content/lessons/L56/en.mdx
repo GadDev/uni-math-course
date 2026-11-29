@@ -67,14 +67,14 @@ Keep four distinct columns: received code, chunk, completed entry, new pending e
 **Unaided work.** Write on paper first, then open the solutions. In the workshop, choose Exam practice before revealing the trace; only the result is checked automatically, not your reasoning or dictionary. For a fresh challenge, change the seed or message.
 
 1. **Starter.** With `A=1, B=2`, decode `1 2`. Give the phrases, completed entry and final pending entry.
-2. **Application.** With `A=1, B=2`, decode `1 2 1 3` without a prefilled trace. Write the PDF's four columns: received code, phrase, completed entry and new pending entry. Re-encode the text to check.
+2. **Application.** With `A=1, B=2`, decode `2 1 2 3` without a prefilled trace. Write the PDF's four columns: received code, phrase, completed entry and new pending entry. Re-encode the text to check.
 3. **Challenge.** A received phrase is `BAN` and the previous pending entry is `NA?=10`. Which entry is completed? Why not `NABAN`? Justify in general using consecutive encoder phrases.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
 1. Phrases A then B; `AB=3` is complete and `B?=4` remains pending. Text AB.
-2. Trace (code, phrase, completed entry, pending entry): `1 ; A ; — ; A?=3` → `2 ; B ; AB=3 ; B?=4` → `1 ; A ; BA=4 ; A?=5` → `3 ; AB ; AA=5 ; AB?=6`. Text **ABAAB**; re-encoding gives `1 2 1 3`. Check in particular that AA=5 uses just one letter of AB and AB?=6 remains incomplete.
+2. Trace (code, phrase, completed entry, pending entry): `2 ; B ; — ; B?=3` → `1 ; A ; BA=3 ; A?=4` → `2 ; B ; AB=4 ; B?=5` → `3 ; BA ; BB=5 ; BA?=6`. Text **BABBA**; re-encoding gives `2 1 2 3`. Check in particular that BB=5 uses just one letter of BA and BA?=6 remains incomplete.
 3. `NAB=10`. The encoder adds the previous phrase followed by the letter that prevented extending it; this letter starts the next phrase. The decoder therefore uses only B to complete NA?, but writes all of BAN to output. Reconstruction preserves addition order.
 
 </details>
