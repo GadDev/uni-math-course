@@ -1,7 +1,7 @@
 ---
 lessonId: L46
 locale: fr
-version: 3
+version: 4
 status: extended
 title: "Probabilités d'une source"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -34,7 +34,7 @@ Avant d’attribuer des mots codes courts, il faut savoir quels symboles sont fr
 
 $$p_i>0,\qquad \sum_{i=1}^{n}p_i=1.$$
 
-La valeur $p_i$ représente la probabilité qu'un symbole émis soit $s_i$. Les nombres doivent former une distribution cohérente : ni une probabilité négative, ni une somme différente de $1$ n'est admissible.
+La valeur $p_i$ représente la probabilité qu'un symbole émis soit $s_i$. Les nombres doivent former une distribution cohérente : ni une probabilité nulle ou négative, ni une somme différente de $1$ n'est admissible dans ce modèle. Une distribution générale peut admettre des probabilités nulles ; ici le PDF retient les symboles de probabilité strictement positive.
 
 **Exemple du PDF, p. 14 (annoncé ici pour préparer [L47](/fr/lessons/L47/)).** Sur $S=\{x,y,z\}$, la distribution est $(1/2,1/4,1/4)$. La somme $1/2+1/4+1/4=1$ : elle est valide.
 
@@ -56,7 +56,7 @@ La somme est $1$. Le chapeau dans $\widehat p$ signifie ici **estimation** : la 
 
 $$\sum_i\widehat p_i=\sum_i\frac{n_i}{N}=\frac{\sum_i n_i}{N}=\frac NN=1.$$
 
-**Comment procéder ?** Fixez l’alphabet et les règles de comptage, comptez chaque symbole, additionnez les effectifs, puis divisez par ce même total. Vérifiez la somme exacte avant d’arrondir. Pour les effectifs $(6,3,1)$, $N=10$ donne $(6/10,3/10,1/10)$. Il n’est pas nécessaire de supposer l’indépendance pour effectuer ce comptage.
+**Comment procéder ?** Fixez l’alphabet et les règles de comptage, comptez chaque symbole, additionnez les effectifs, puis divisez par ce même total. Vérifiez la somme exacte avant d’arrondir. Pour les effectifs $(6,3,1)$, $N=10$ donne $(6/10,3/10,1/10)$. Il n’est pas nécessaire de supposer l’indépendance pour effectuer ce comptage. Pour N émissions ayant toutes la même probabilité d'un symbole, son effectif attendu est N fois cette probabilité, par additivité de l'espérance ; ce n'est pas un effectif garanti.
 
 Pour **valider une distribution du modèle**, vérifiez séparément $p_i>0$ pour chaque symbole retenu et $\sum_i p_i=1$. Un effectif nul donne une fréquence empirique nulle, mais ne prouve pas une probabilité vraie nulle. Un échantillon vide ne permet aucune division. Enfin, des valeurs arrondies peuvent sembler ne pas totaliser exactement un : revenez aux fractions pour vérifier.
 
