@@ -1,10 +1,12 @@
 // Server only: selection and grading keep the answer-bearing bank on the server.
 import { equivalentNumber } from '../training-exams/grading.ts';
-import { bank } from './bank.ts';
+import { bank, bankForVersion } from './bank.ts';
 import {
   BANK_VERSION,
-  DURATION_MS,
-  blueprint,
+  blueprintForVersion,
+  durationForVersion,
+  isExamVersion,
+  type ExamVersion,
   type History,
   type Paper,
   type Question,
@@ -34,6 +36,7 @@ export function selectQuestions(
   history: History,
   seed: number,
   source = bank,
+  version: ExamVersion = BANK_VERSION,
 ): Question[] {
   const rng = random(seed);
   const seen = new Map<string, number>();
@@ -45,7 +48,7 @@ export function selectQuestions(
     families.set(q.family, Math.max(families.get(q.family) ?? 0, item.seen));
   }
   const used = new Set<string>();
-  return blueprint.map((slot) => {
+  return blueprintForVersion(version).map((slot) => {
     const candidates = shuffled(
       source.filter((q) => q.slot === slot.slot),
       rng,
@@ -67,13 +70,14 @@ export function projectPaper(
   questions: Question[],
   seed: number,
   startedAt: number,
+  version: ExamVersion = BANK_VERSION,
 ): Paper {
   const rng = random(seed);
   return {
-    version: BANK_VERSION,
+    version,
     seed,
     startedAt,
-    deadline: startedAt + DURATION_MS,
+    deadline: startedAt + durationForVersion(version),
     ids: questions.map((q) => q.id),
     questions: questions.map((q) => {
       const {
@@ -130,10 +134,14 @@ export function reconstruct(
   ids: unknown,
   seed: unknown,
   startedAt: unknown,
+  version: unknown = BANK_VERSION,
 ): Paper | null {
+  if (!isExamVersion(version)) return null;
+  const slots = blueprintForVersion(version);
+  const source = bankForVersion(version);
   if (
     !Array.isArray(ids) ||
-    ids.length !== blueprint.length ||
+    ids.length !== slots.length ||
     new Set(ids).size !== ids.length ||
     typeof seed !== 'number' ||
     !Number.isInteger(seed) ||
@@ -147,16 +155,16 @@ export function reconstruct(
     return null;
   const questions: Question[] = [];
   for (const [i, id] of ids.entries()) {
-    const q = bank.find((q) => q.id === id);
+    const q = source.find((q) => q.id === id);
     if (
       !q ||
-      q.slot !== blueprint[i]!.slot ||
+      q.slot !== slots[i]!.slot ||
       questions.some((old) => old.family === q.family)
     )
       return null;
     questions.push(q);
   }
-  return projectPaper(questions, seed, startedAt);
+  return projectPaper(questions, seed, startedAt, version);
 }
 function approximate(given: string, expected: string, tolerance: number) {
   // Same bounded rational syntax as the existing exact parser, never eval.
@@ -179,8 +187,12 @@ function approximate(given: string, expected: string, tolerance: number) {
   );
 }
 export function grade(paper: Paper, responses: Responses): Result {
+  if (!isExamVersion(paper.version))
+    throw new Error('Unsupported exam version');
+  const source = bankForVersion(paper.version);
   const marks: Mark[] = paper.ids.map((id) => {
-    const q = bank.find((q) => q.id === id)!;
+    const q = source.find((q) => q.id === id);
+    if (!q) throw new Error('Unknown exam question');
     const base = {
       id,
       topic: q.topic,
@@ -225,7 +237,7 @@ export function grade(paper: Paper, responses: Responses): Result {
     };
   });
   return {
-    version: BANK_VERSION,
+    version: paper.version,
     marks,
     automatic: marks.reduce((sum, m) => sum + (m.earned ?? 0), 0),
     automaticMaximum: marks
