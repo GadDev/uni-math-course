@@ -1,7 +1,7 @@
 ---
 lessonId: L57
 locale: en
-version: 2
+version: 3
 status: extended
 title: "LZW: the special case and the real coding cost"
 summary: "Resolve an incomplete entry, reject impossible codes and compare costs in bits."
@@ -48,7 +48,7 @@ Before the final code, `AB?=5` is incomplete. Code 5 refers precisely to this pe
 2. Does each new entry receive the next index, without a fictitious final addition?
 3. Does decoding reproduce the exact original message, and does re-encoding that message return the same codes?
 
-This double check detects many errors. It does not prove a program correct for every message: known examples and edge cases remain useful.
+This double check detects many errors. The workshop reconstructs known indices and the single special case; a decodable custom stream need not have been produced by the greedy encoder. Re-encoding distinguishes these cases. It does not prove a program correct for every message: known examples and edge cases remain useful.
 
 [Practise the special case in the LZW workshop](/en/chapters/C04/lzw/): choose ABABABA or an advanced challenge, then Decoding. Try before revealing the trace.
 
@@ -95,16 +95,18 @@ The denominator is the baseline cost, not the LZW cost. This calculation compare
 
 ## Progressive exercises and solutions
 
-1. **Starter.** With `A=1`, decode `1 2`. Why is 2 allowed?
-2. **Application.** With `A=1, B=2`, can `1 4` be decoded? Justify at the exact step.
-3. **Challenge.** A 40-letter message, originally encoded with 2 bits per letter, produces 18 LZW codes of 5 bits each. Compare costs before overhead. What is the largest integer number of 5-bit codes permitting a strict gain?
+**Unaided work.** Write on paper first, then open the solutions. In the workshop, choose Exam practice before revealing the trace; only the result is checked automatically, not your reasoning or dictionary. For a fresh challenge, change the seed or message.
+
+1. **Starter.** With `A=1, B=2`, decode `2 3 4`. Write every phrase and pending entry. Justify both missing codes and check re-encoding.
+2. **Application.** With `A=1, B=2`, explain why `1 4` is impossible. Then a permissive decoder reads `1 1 1` and writes AAA. Re-encode AAA: what does the comparison establish?
+3. **Challenge.** A message of 40 letters encoded with 2 bits per letter gives 18 LZW codes, all representable using 5 bits. Compute both costs excluding overhead, LZW cost per letter and the maximum number of codes permitting a strict gain. Explain why code count alone is insufficient and why a reduction below letter entropy does not contradict L53.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. First chunk A, pending `A?=2`. Code 2 refers to this entry: `A + A = AA`. Output **AAA**; complete entry `AA=2`, final pending entry `AA?=3`.
-2. No. After first code 1, the pending entry is `A?=3`. Code 4 is neither initial nor the pending entry’s code. The special rule does not apply.
-3. Baseline: 40 × 2 = 80 bits; LZW: 18 × 5 = 90 bits, an increase of 10 bits. Strict gain requires 5q < 80, hence q < 16: at most **15 codes**.
+1. Trace: `2 ; B ; — ; B?=3` → `3 ; BB ; BB=3 ; BB?=4` → `4 ; BBB ; BBB=4 ; BBB?=5`. 3 refers to B? and gives B+B=BB; 4 refers to BB? and gives BB+B=BBB. Text BBBBBB re-encodes as `2 3 4`. BBB?=5 does not become a completed entry.
+2. After 1, pending A?=3 is the only permitted missing code: 4 skips an index. Stream `1 1 1` contains only known indices, but AAA encodes as `1 3`: after adding AA=3, the final phrase is AA. The proposed stream is not the greedy encoder's output for AAA. This is a teaching extension; a round trip on one case is not a universal proof.
+3. Baseline 80 bits; LZW 90 bits, 10 bits more and 90/40=2.25 bits per letter. Strict gain if 5q is strictly less than 80, hence at most 15 codes. Check width and overhead: indices are not bits. The L53 bound concerns uniquely decodable symbol-by-symbol coding for a given distribution; LZW codes phrases and can exploit dependencies. The PDF's Bible result is reported, not guaranteed.
 
 </details>
 
