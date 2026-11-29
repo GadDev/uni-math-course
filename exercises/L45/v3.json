@@ -1,0 +1,1237 @@
+{
+  "lessonId": "L45",
+  "version": 3,
+  "exerciseCount": 15,
+  "exercises": [
+    {
+      "id": "L45-E01",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O01",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→01, z→011 est-il préfixe ?",
+        "en": "Is code x→0, y→01, z→011 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. 0 est un préfixe strict de 01 et de 011. Le code reste à décodage unique : chaque 0 marque le début d'un mot code, jusqu'au 0 suivant ou à la fin du message.",
+            "en": "No. 0 is a proper prefix of 01 and 011. The code is still uniquely decodable: each 0 starts a codeword, up to the next 0 or the message end."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 0 est un préfixe strict de 01 et de 011. Le code reste à décodage unique : chaque 0 marque le début d'un mot code, jusqu'au 0 suivant ou à la fin du message.",
+            "en": "Incorrect answer. No. 0 is a proper prefix of 01 and 011. The code is still uniquely decodable: each 0 starts a codeword, up to the next 0 or the message end."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 0 est un préfixe strict de 01 et de 011. Le code reste à décodage unique : chaque 0 marque le début d'un mot code, jusqu'au 0 suivant ou à la fin du message.",
+            "en": "Incorrect answer. No. 0 is a proper prefix of 01 and 011. The code is still uniquely decodable: each 0 starts a codeword, up to the next 0 or the message end."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Non. 0 est un préfixe strict de 01 et de 011. Le code reste à décodage unique : chaque 0 marque le début d'un mot code, jusqu'au 0 suivant ou à la fin du message.",
+        "en": "No. 0 is a proper prefix of 01 and 011. The code is still uniquely decodable: each 0 starts a codeword, up to the next 0 or the message end."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E02",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O02",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→1, y→10, z→100 est-il à décodage unique ?",
+        "en": "Is code x→1, y→10, z→100 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Chaque mot code a un seul 1, placé au début ; ce 1 sépare les mots codes.",
+            "en": "Incorrect answer. Yes. Each codeword has exactly one 1, at the start, which marks the boundaries."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Chaque mot code a un seul 1, placé au début ; ce 1 sépare les mots codes.",
+            "en": "Incorrect answer. Yes. Each codeword has exactly one 1, at the start, which marks the boundaries."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Chaque mot code a un seul 1, placé au début ; ce 1 sépare les mots codes.",
+            "en": "Yes. Each codeword has exactly one 1, at the start, which marks the boundaries."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Oui. Chaque mot code a un seul 1, placé au début ; ce 1 sépare les mots codes.",
+        "en": "Yes. Each codeword has exactly one 1, at the start, which marks the boundaries."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E03",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O03",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→10, z→11 est-il préfixe ?",
+        "en": "Is code x→0, y→10, z→11 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+        "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E04",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→00, y→01, z→1 est-il à décodage unique ?",
+        "en": "Is code x→00, y→01, z→1 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+        "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E05",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→00, z→1 est-il préfixe ?",
+        "en": "Is code x→0, y→00, z→1 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 0 est un préfixe strict de 00. Ce code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=00=c(xx).",
+            "en": "Incorrect answer. No. 0 is a proper prefix of 00. This code is also not uniquely decodable: y differs from xx, but c(y)=00=c(xx)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 0 est un préfixe strict de 00. Ce code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=00=c(xx).",
+            "en": "Incorrect answer. No. 0 is a proper prefix of 00. This code is also not uniquely decodable: y differs from xx, but c(y)=00=c(xx)."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. 0 est un préfixe strict de 00. Ce code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=00=c(xx).",
+            "en": "No. 0 is a proper prefix of 00. This code is also not uniquely decodable: y differs from xx, but c(y)=00=c(xx)."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Non. 0 est un préfixe strict de 00. Ce code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=00=c(xx).",
+        "en": "No. 0 is a proper prefix of 00. This code is also not uniquely decodable: y differs from xx, but c(y)=00=c(xx)."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E06",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→10, y→0, z→11 est-il à décodage unique ?",
+        "en": "Is code x→10, y→0, z→11 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+        "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E07",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O01",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→001, y→01, z→0 est-il préfixe ?",
+        "en": "Is code x→001, y→01, z→0 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. 0 est un préfixe strict de 001 et de 01. De plus, x ≠ zy, mais c(x)=001=c(zy).",
+            "en": "No. 0 is a proper prefix of 001 and 01. Moreover, x differs from zy, but c(x)=001=c(zy)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 0 est un préfixe strict de 001 et de 01. De plus, x ≠ zy, mais c(x)=001=c(zy).",
+            "en": "Incorrect answer. No. 0 is a proper prefix of 001 and 01. Moreover, x differs from zy, but c(x)=001=c(zy)."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 0 est un préfixe strict de 001 et de 01. De plus, x ≠ zy, mais c(x)=001=c(zy).",
+            "en": "Incorrect answer. No. 0 is a proper prefix of 001 and 01. Moreover, x differs from zy, but c(x)=001=c(zy)."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Non. 0 est un préfixe strict de 001 et de 01. De plus, x ≠ zy, mais c(x)=001=c(zy).",
+        "en": "No. 0 is a proper prefix of 001 and 01. Moreover, x differs from zy, but c(x)=001=c(zy)."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E08",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O02",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→1, z→10 est-il à décodage unique ?",
+        "en": "Is code x→0, y→1, z→10 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. z ≠ yx, mais c(z)=10=c(yx).",
+            "en": "Incorrect answer. No. z differs from yx, but c(z)=10=c(yx)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. z ≠ yx, mais c(z)=10=c(yx).",
+            "en": "Incorrect answer. No. z differs from yx, but c(z)=10=c(yx)."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. z ≠ yx, mais c(z)=10=c(yx).",
+            "en": "No. z differs from yx, but c(z)=10=c(yx)."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Non. z ≠ yx, mais c(z)=10=c(yx).",
+        "en": "No. z differs from yx, but c(z)=10=c(yx)."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E09",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→1, y→11, z→0 est-il préfixe ?",
+        "en": "Is code x→1, y→11, z→0 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 1 est un préfixe strict de 11. Le code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=11=c(xx).",
+            "en": "Incorrect answer. No. 1 is a proper prefix of 11. The code is also not uniquely decodable: y differs from xx, but c(y)=11=c(xx)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. 1 est un préfixe strict de 11. Le code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=11=c(xx).",
+            "en": "No. 1 is a proper prefix of 11. The code is also not uniquely decodable: y differs from xx, but c(y)=11=c(xx)."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 1 est un préfixe strict de 11. Le code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=11=c(xx).",
+            "en": "Incorrect answer. No. 1 is a proper prefix of 11. The code is also not uniquely decodable: y differs from xx, but c(y)=11=c(xx)."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Non. 1 est un préfixe strict de 11. Le code n'est pas non plus à décodage unique : y ≠ xx, mais c(y)=11=c(xx).",
+        "en": "No. 1 is a proper prefix of 11. The code is also not uniquely decodable: y differs from xx, but c(y)=11=c(xx)."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E10",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→00, y→101, z→11 est-il à décodage unique ?",
+        "en": "Is code x→00, y→101, z→11 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+        "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E11",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O05",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→01, z→011 est-il à décodage unique ?",
+        "en": "Is code x→0, y→01, z→011 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Chaque mot code a un seul 0, placé au début ; ce 0 sépare les mots codes.",
+            "en": "Incorrect answer. Yes. Each codeword has exactly one 0, at the start, which marks the boundaries."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Chaque mot code a un seul 0, placé au début ; ce 0 sépare les mots codes.",
+            "en": "Incorrect answer. Yes. Each codeword has exactly one 0, at the start, which marks the boundaries."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Chaque mot code a un seul 0, placé au début ; ce 0 sépare les mots codes.",
+            "en": "Yes. Each codeword has exactly one 0, at the start, which marks the boundaries."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Oui. Chaque mot code a un seul 0, placé au début ; ce 0 sépare les mots codes.",
+        "en": "Yes. Each codeword has exactly one 0, at the start, which marks the boundaries."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E12",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O06",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→1, y→10, z→100 est-il préfixe ?",
+        "en": "Is code x→1, y→10, z→100 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 1 est un préfixe strict de 10 et de 100. Le code reste à décodage unique : chaque 1 marque le début d'un mot code, jusqu'au 1 suivant ou à la fin du message.",
+            "en": "Incorrect answer. No. 1 is a proper prefix of 10 and 100. The code is still uniquely decodable: each 1 starts a codeword, up to the next 1 or the message end."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. 1 est un préfixe strict de 10 et de 100. Le code reste à décodage unique : chaque 1 marque le début d'un mot code, jusqu'au 1 suivant ou à la fin du message.",
+            "en": "No. 1 is a proper prefix of 10 and 100. The code is still uniquely decodable: each 1 starts a codeword, up to the next 1 or the message end."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. 1 est un préfixe strict de 10 et de 100. Le code reste à décodage unique : chaque 1 marque le début d'un mot code, jusqu'au 1 suivant ou à la fin du message.",
+            "en": "Incorrect answer. No. 1 is a proper prefix of 10 and 100. The code is still uniquely decodable: each 1 starts a codeword, up to the next 1 or the message end."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Non. 1 est un préfixe strict de 10 et de 100. Le code reste à décodage unique : chaque 1 marque le début d'un mot code, jusqu'au 1 suivant ou à la fin du message.",
+        "en": "No. 1 is a proper prefix of 10 and 100. The code is still uniquely decodable: each 1 starts a codeword, up to the next 1 or the message end."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E13",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O01",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→10, z→11 est-il à décodage unique ?",
+        "en": "Is code x→0, y→10, z→11 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+        "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E14",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O02",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→00, y→01, z→1 est-il préfixe ?",
+        "en": "Is code x→00, y→01, z→1 prefix-free?"
+      },
+      "hint": {
+        "fr": "Comparez le début de chaque mot code aux autres mots codes.",
+        "en": "Compare the beginning of each codeword with the other codewords."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Incorrect answer. Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+            "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Oui. Aucun mot code n'est préfixe d'un autre : le code est préfixe et à décodage unique.",
+        "en": "Yes. No codeword is a prefix of another; this prefix-free code is uniquely decodable."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L45-E15",
+      "lessonId": "L45",
+      "version": 3,
+      "objectiveId": "L45-O03",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le code x→0, y→00, z→1 est-il à décodage unique ?",
+        "en": "Is code x→0, y→00, z→1 uniquely decodable?"
+      },
+      "hint": {
+        "fr": "Cherchez un argument valable pour tous les messages ou deux messages distincts donnant les mêmes bits.",
+        "en": "Look for an argument covering all messages or two distinct messages producing the same bits."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Information insuffisante",
+            "en": "Not enough information"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. y ≠ xx, mais c(y)=00=c(xx).",
+            "en": "Incorrect answer. No. y differs from xx, but c(y)=00=c(xx)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Non",
+            "en": "No"
+          },
+          "feedback": {
+            "fr": "Non. y ≠ xx, mais c(y)=00=c(xx).",
+            "en": "No. y differs from xx, but c(y)=00=c(xx)."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui",
+            "en": "Yes"
+          },
+          "feedback": {
+            "fr": "Réponse incorrecte. Non. y ≠ xx, mais c(y)=00=c(xx).",
+            "en": "Incorrect answer. No. y differs from xx, but c(y)=00=c(xx)."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Non. y ≠ xx, mais c(y)=00=c(xx).",
+        "en": "No. y differs from xx, but c(y)=00=c(xx)."
+      },
+      "prerequisites": [
+        "L44"
+      ],
+      "misconceptions": [
+        "c04-t03-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          9,
+          10,
+          14,
+          15
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project work; mathematical and bilingual author self-check recorded in docs/content/L45_RELEASE_REVIEW_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    }
+  ]
+}
