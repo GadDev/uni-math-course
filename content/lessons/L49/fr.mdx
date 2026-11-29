@@ -1,7 +1,7 @@
 ---
 lessonId: L49
 locale: fr
-version: 3
+version: 4
 status: extended
 title: "L’algorithme de Huffman : compresser avec un arbre"
 summary: "Introduction pas à pas aux arbres et aux codes de Huffman."
@@ -156,14 +156,30 @@ Une table possible est A→`0`, B→`100`, R→`101`, C→`110`, D→`111`. Une 
 
 **Page 20 : portée exacte.** Huffman est optimal parmi les codes binaires à décodage unique pour une source et un codage symbole par symbole fixés. Notre argument d'échange démontre le cas préfixe ; [L51](/fr/lessons/L51/) explique le passage à tous les codes à décodage unique grâce à McMillan et à la réciproque de Kraft. [L54](/fr/lessons/L54/) change l'alphabet en regroupant les symboles : cela peut améliorer le coût par symbole sans contredire cette optimalité.
 
-## 06 · Mini-évaluation corrigée
+## 06 · Mini-évaluation — d'abord sans correction
 
-1. Quels poids fusionnent d'abord ? **Réponse :** 2 et 2, pour obtenir 4.
-2. Pourquoi le nouveau nœud pèse-t-il 4 ? **Réponse :** ses feuilles ont au total deux plus deux occurrences.
-3. Quel mot code reçoit C dans **notre arbre** ? **Réponse :** 110, trois bits.
-4. Encoder AAAB. **Réponse :** 0 + 0 + 0 + 10 = 00010 (5 bits).
-5. Peut-on ajouter le code 01 à une nouvelle lettre en conservant A=0 ? **Réponse :** non ; 0 serait son préfixe.
-6. Les bits d'un arbre avec des égalités peuvent-ils être différents ? **Réponse :** oui, mais les longueurs moyennes optimales sont égales.
+Rédigez vos calculs et justifications sur papier avant de consulter les corrections. Vérifiez le résultat, les étapes et les hypothèses demandées ; cette activité est une autoévaluation, sans note automatique.
+
+1. Pour les effectifs de notre exemple A:8, B:4, C:2, D:2, quels poids fusionnent d'abord ?
+2. Construisez sur papier un nouvel arbre de Huffman pour A:6, B:3, C:2, D:1. Indiquez toutes les fusions, les mots codes et la moyenne. Justifiez le choix des deux minima à chaque étape.
+3. Quel mot code reçoit C dans **notre arbre** ?
+4. Encoder AAAB.
+5. Peut-on ajouter le code 01 à une nouvelle lettre en conservant A=0 ?
+6. Les bits d'un arbre avec des égalités peuvent-ils être différents ? Le gain face à un code fixe est-il toujours strict ?
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. 2 et 2, pour obtenir 4.
+2. Fusions 1+2=3, 3+3=6, 6+6=12. Un arbre valide donne A=0, B=10, D=110, C=111. Coût total 3+6+12=21 bits, moyenne 21/12=7/4 bits par symbole. Pour vous autoévaluer, vérifiez les minima et leur réinsertion, les chemins cohérents avec votre arbre et le coût pondéré. Toute orientation ou tout départage valide est accepté.
+3. 110, trois bits.
+4. 0 + 0 + 0 + 10 = 00010 (5 bits).
+5. non ; 0 serait son préfixe.
+6. oui, mais les longueurs moyennes optimales sont égales. Non : quatre effectifs égaux donnent quatre mots de deux bits, exactement comme un code fixe minimal, avant les frais de transmission de l'arbre.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Référence complémentaire (en dehors du PDF fourni)** : cours de Stanford sur le codage de Huffman, [Lire la fiche Huffman](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1252/lectures/24-huffman/huffman_background.html).
 
