@@ -12,9 +12,8 @@ import type { AttemptRow } from '../../src/lib/exercises/submit.ts';
 
 type Item = SingleChoiceExercise & { objectiveId: string };
 const readBank = (lesson: string, version: number): Item[] =>
-  JSON.parse(
-    readFileSync(`exercises/${lesson}/v${version}.json`, 'utf8'),
-  ).exercises;
+  JSON.parse(readFileSync(`exercises/${lesson}/v${version}.json`, 'utf8'))
+    .exercises;
 
 const objectives = {
   L44: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 1, 2, 3, 4, 6],
@@ -57,7 +56,9 @@ test('four aligned C04 banks retain identities and grading contracts', () => {
       assert.ok(!Object.hasOwn(projected, 'answer'));
       assert.ok(!Object.hasOwn(projected, 'explanation'));
       if (projected.type === 'single-choice') {
-        assert.ok(projected.options.every((o) => !Object.hasOwn(o, 'feedback')));
+        assert.ok(
+          projected.options.every((o) => !Object.hasOwn(o, 'feedback')),
+        );
       }
     }
   }

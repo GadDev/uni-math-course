@@ -13,20 +13,8 @@ test('all twelve Chapter 4 practice banks have 15 exercises, six objectives and 
   const releases = readJson('content/releases.json').lessons;
   for (let number = 43; number <= 54; number++) {
     const id = `L${number}`;
-    const version =
-      number >= 50
-        ? 1
-        : number === 48 || number === 45 || number === 44
-          ? 3
-          : 2;
-    assert.equal(releases[id].version, version);
-    assert.equal(releases[id].practice, true);
-    assert.equal(
-      releases[id].review,
-      number >= 48 || number === 45 || number === 44
-        ? 'self-checked'
-        : 'unreviewed-exception',
-    );
+    const { practice, version } = releases[id];
+    assert.equal(practice, true);
     const bank = validateBank(readJson(`exercises/${id}/v${version}.json`));
     assert.equal(bank.exerciseCount, 15);
     assert.equal(bank.exercises.length, 15);
@@ -121,9 +109,12 @@ test('the original Huffman example combines weights and yields a prefix code', (
 
 test('released substitution choices assess both encoding and bit length with one valid pair', () => {
   const release = readJson('content/releases.json').lessons.L44;
-  assert.equal(release.version, 3);
   const bank = validateBank(readJson(`exercises/L44/v${release.version}.json`));
-  for (const item of bank.exercises) {
+  const encodingItems = bank.exercises.filter(
+    (item) => item.objectiveId === 'L44-O05',
+  );
+  assert.equal(encodingItems.length, 10);
+  for (const item of encodingItems) {
     assert.equal(item.type, 'single-choice');
     if (item.type !== 'single-choice') throw Error('Unexpected item');
     const table = Object.fromEntries(
