@@ -1,0 +1,829 @@
+{
+  "version": 1,
+  "status": "draft",
+  "language": "fr",
+  "conventions": "Source finie, au moins deux symboles, probabilités strictement positives et normalisées sauf contre-exemple explicite ; logarithmes en base 2 pour les bits. Oui = 1, non = 0. Pour les blocs, tirages i.i.d., blocs complets, hors métadonnées. F/M/D : 1 point, 0,5 par critère ; N : 2 points, 1 par critère. Toute réponse mathématiquement équivalente et tout arbre de Huffman valide en cas d'ex æquo sont acceptés ; le maximum doit correspondre à l'arbre choisi. Travaux originaux non officiels. Les réciproques de Kraft, preuves du cas préfixe et bornes quantitatives de Shannon sont des compléments pédagogiques explicites.",
+  "provenance": "Original project work; coding.pdf physical pp. 33–60; Revision.pdf pp. 32–35; active L50–L54.",
+  "questions": [
+    {
+      "id": "L50-P-F01",
+      "lesson": "L50",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Lisez l'arbre donné. Probabilités de A, B, C : (5/8, 1/4, 1/8). Donnez les mots codes, profondeurs, moyenne et maximum.",
+      "sourcePages": "33–44",
+      "figure": "L50-F1-tree"
+    },
+    {
+      "id": "L50-P-F02",
+      "lesson": "L50",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Lisez l'arbre donné. Probabilités de A, B, C, D : (3/8, 1/4, 1/8, 1/4). Calculez la moyenne et le maximum. Expliquez si les probabilités changent la moyenne ici.",
+      "sourcePages": "33–44",
+      "figure": "L50-F2-tree"
+    },
+    {
+      "id": "L50-P-F03",
+      "lesson": "L50",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Lisez l'arbre donné. Probabilités de A, B, C, D : (1/2, 1/4, 3/16, 1/16). Donnez le chemin vers C, puis la moyenne et le maximum.",
+      "sourcePages": "33–44",
+      "figure": "L50-F3-tree"
+    },
+    {
+      "id": "L50-P-F04",
+      "lesson": "L50",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Lisez l'arbre donné. Probabilités de A, B, C, D, E : (1/4, 1/4, 1/6, 1/12, 1/4). Relevez les profondeurs et calculez le coût moyen.",
+      "sourcePages": "33–44",
+      "figure": "L50-F4-tree"
+    },
+    {
+      "id": "L50-P-F05",
+      "lesson": "L50",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Lisez l'arbre donné. Probabilités de A, B, C, D : (7/16, 1/8, 1/16, 3/8). Comparez le coût du symbole le plus probable et celui du moins probable, puis calculez la moyenne.",
+      "sourcePages": "33–44",
+      "figure": "L50-F5-tree"
+    },
+    {
+      "id": "L50-P-M01",
+      "lesson": "L50",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source A,B,C de probabilités (3/5, 3/10, 1/10). Dessinez deux arbres : l'un isole A à la racine, l'autre C. Donnez les codes, comparez moyenne et maximum, puis choisissez.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-M02",
+      "lesson": "L50",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source A,B,C de probabilités (9/16, 1/4, 3/16). Dessinez deux arbres : l'un isole A à la racine, l'autre C. Donnez les codes, comparez moyenne et maximum, puis choisissez.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-M03",
+      "lesson": "L50",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source A,B,C de probabilités (7/16, 5/16, 1/4). Dessinez deux arbres : l'un isole A à la racine, l'autre C. Donnez les codes, comparez moyenne et maximum, puis choisissez.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-M04",
+      "lesson": "L50",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source A,B,C de probabilités (3/5, 7/20, 1/20). Dessinez deux arbres : l'un isole A à la racine, l'autre C. Donnez les codes, comparez moyenne et maximum, puis choisissez.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-M05",
+      "lesson": "L50",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source A,B,C de probabilités (5/12, 1/3, 1/4). Dessinez deux arbres : l'un isole A à la racine, l'autre C. Donnez les codes, comparez moyenne et maximum, puis choisissez.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-D01",
+      "lesson": "L50",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Source A, B, C, D avec poids (8, 4, 2, 2) (normalisez). Construisez un arbre optimal par Huffman ; indiquez les questions en termes de groupes de feuilles, codes, moyenne et maximum. Justifiez l'optimalité moyenne.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-D02",
+      "lesson": "L50",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Source A, B, C, D avec poids (9, 5, 3, 3) (normalisez). Construisez un arbre optimal par Huffman ; indiquez les questions en termes de groupes de feuilles, codes, moyenne et maximum. Justifiez l'optimalité moyenne.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-D03",
+      "lesson": "L50",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Source A, B, C, D, E avec poids (6, 4, 4, 2, 2) (normalisez). Construisez un arbre optimal par Huffman ; indiquez les questions en termes de groupes de feuilles, codes, moyenne et maximum. Justifiez l'optimalité moyenne.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-D04",
+      "lesson": "L50",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Source A, B, C, D, E avec poids (10, 7, 3, 2, 2) (normalisez). Construisez un arbre optimal par Huffman ; indiquez les questions en termes de groupes de feuilles, codes, moyenne et maximum. Justifiez l'optimalité moyenne.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-D05",
+      "lesson": "L50",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Source A, B, C, D, E, F, G avec poids (1, 1, 1, 1, 1, 1, 1) (normalisez). Construisez un arbre optimal par Huffman ; indiquez les questions en termes de groupes de feuilles, codes, moyenne et maximum. Justifiez l'optimalité moyenne.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-N01",
+      "lesson": "L50",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Sept tickets équiprobables. Montrez que deux questions ne suffisent pas, construisez un arbre optimal, comparez à la stratégie qui teste un ticket à la fois et expliquez pourquoi la moyenne peut être fractionnaire.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-N02",
+      "lesson": "L50",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Un arbre a les profondeurs (1,2,3,3). Les poids de A,B,C,D sont (1,2,4,9). Sans changer la forme, trouvez le meilleur placement. Prouvez par échange pourquoi un poids élevé ne doit pas être à une profondeur plus grande qu'un poids faible.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L50-P-N03",
+      "lesson": "L50",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Cinq symboles de poids (8,4,2,1,1). Comparez un arbre équilibré de profondeurs (2,2,2,3,3) à un arbre de Huffman. Calculez le coût moyen, le maximum et l'entropie. Expliquez le compromis.",
+      "sourcePages": "33–44"
+    },
+    {
+      "id": "L51-P-F01",
+      "lesson": "L51",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Longueurs binaires (2, 2, 2). Calculez K, puis concluez ce que McMillan permet d'affirmer.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-F02",
+      "lesson": "L51",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Longueurs binaires (1, 1, 3). Calculez K, puis concluez ce que McMillan permet d'affirmer.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-F03",
+      "lesson": "L51",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Longueurs binaires (2, 3, 3, 3). Calculez K, puis concluez ce que McMillan permet d'affirmer.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-F04",
+      "lesson": "L51",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Longueurs binaires (1, 3, 3, 3, 3). Calculez K, puis concluez ce que McMillan permet d'affirmer.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-F05",
+      "lesson": "L51",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Longueurs binaires (2, 2, 3, 4). Calculez K, puis concluez ce que McMillan permet d'affirmer.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-M01",
+      "lesson": "L51",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Les mots sont 00, 01, 10. Dessinez l'arbre de profondeur 2, marquez les positions réservées par chaque mot et celles qui restent. Calculez K et justifiez le caractère préfixe.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-M02",
+      "lesson": "L51",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Les mots sont 0, 100, 101. Dessinez l'arbre de profondeur 3, marquez les positions réservées par chaque mot et celles qui restent. Calculez K et justifiez le caractère préfixe.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-M03",
+      "lesson": "L51",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Les mots sont 00, 01, 110, 111. Dessinez l'arbre de profondeur 3, marquez les positions réservées par chaque mot et celles qui restent. Calculez K et justifiez le caractère préfixe.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-M04",
+      "lesson": "L51",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Les mots sont 01, 10, 110. Dessinez l'arbre de profondeur 3, marquez les positions réservées par chaque mot et celles qui restent. Calculez K et justifiez le caractère préfixe.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-M05",
+      "lesson": "L51",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Les mots sont 000, 001, 01, 1. Dessinez l'arbre de profondeur 3, marquez les positions réservées par chaque mot et celles qui restent. Calculez K et justifiez le caractère préfixe.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-D01",
+      "lesson": "L51",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Construisez un code préfixe ayant les longueurs (1, 3, 4, 4) par intervalles binaires ou par réservation de feuilles. Justifiez l'alignement et calculez la place restante.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-D02",
+      "lesson": "L51",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Construisez un code préfixe ayant les longueurs (2, 2, 3, 3, 3) par intervalles binaires ou par réservation de feuilles. Justifiez l'alignement et calculez la place restante.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-D03",
+      "lesson": "L51",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Construisez un code préfixe ayant les longueurs (2, 3, 3, 4, 4, 4) par intervalles binaires ou par réservation de feuilles. Justifiez l'alignement et calculez la place restante.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-D04",
+      "lesson": "L51",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Construisez un code préfixe ayant les longueurs (1, 2, 4, 4, 4, 4) par intervalles binaires ou par réservation de feuilles. Justifiez l'alignement et calculez la place restante.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-D05",
+      "lesson": "L51",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Construisez un code préfixe ayant les longueurs (3, 3, 3, 3, 3, 3) par intervalles binaires ou par réservation de feuilles. Justifiez l'alignement et calculez la place restante.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-N01",
+      "lesson": "L51",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Les codes A=1, B=10, C=01 ont des longueurs admissibles. Calculez K, trouvez une collision entre messages distincts et construisez une autre attribution de mêmes longueurs qui soit préfixe. Expliquez les deux théorèmes.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-N02",
+      "lesson": "L51",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Prouvez K≤1 pour un code préfixe fini de mots non vides, en comptant les descendants au niveau M=max ℓᵢ. Pourquoi ne s'agit-il pas d'une preuve de McMillan pour tous les codes à décodage unique ?",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L51-P-N03",
+      "lesson": "L51",
+      "tier": "N",
+      "points": 2,
+      "prompt": "On possède quatre mots préfixes de longueurs (2,2,3,3). Combien de mots de longueur 4 peut-on encore ajouter au maximum ? Construisez une table qui atteint cette limite et prouvez qu'un mot de plus rendrait tout code à décodage unique impossible.",
+      "sourcePages": "44–45"
+    },
+    {
+      "id": "L52-P-F01",
+      "lesson": "L52",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Calculez g(1) et g'(x) pour g(x)=x−1−ln x, x>0. Où est le minimum ?",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-F02",
+      "lesson": "L52",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Comparez ln(2) à 2−1, puis ln(1/2) à 1/2−1. Les égalités sont-elles possibles ?",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-F03",
+      "lesson": "L52",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Pour p=(1/4,3/4), q=(1/2,1/2), calculez qᵢ/pᵢ et Σ(qᵢ−pᵢ).",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-F04",
+      "lesson": "L52",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Vérifiez les hypothèses de Gibbs pour p=(1/3,2/3) et q=(1/4,3/4). Le cas d'égalité est-il possible ?",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-F05",
+      "lesson": "L52",
+      "tier": "F",
+      "points": 1,
+      "prompt": "De Σ pᵢ ln(qᵢ/pᵢ)≤0, isolez −Σ pᵢ ln qᵢ. Passez en base 2 et expliquez les signes.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-M01",
+      "lesson": "L52",
+      "tier": "M",
+      "points": 1,
+      "prompt": "p=(1/2, 1/4, 1/4), q=(1/4, 1/4, 1/2). Calculez H(p), l'entropie croisée C(p,q)=−Σ pᵢ log₂(qᵢ) et l'écart (arrondir à 5 décimales si besoin). Vérifiez Gibbs et expliquez le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-M02",
+      "lesson": "L52",
+      "tier": "M",
+      "points": 1,
+      "prompt": "p=(1/4, 1/4, 1/2), q=(1/4, 1/2, 1/4). Calculez H(p), l'entropie croisée C(p,q)=−Σ pᵢ log₂(qᵢ) et l'écart (arrondir à 5 décimales si besoin). Vérifiez Gibbs et expliquez le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-M03",
+      "lesson": "L52",
+      "tier": "M",
+      "points": 1,
+      "prompt": "p=(1/2, 1/4, 1/8, 1/8), q=(1/4, 1/2, 1/8, 1/8). Calculez H(p), l'entropie croisée C(p,q)=−Σ pᵢ log₂(qᵢ) et l'écart (arrondir à 5 décimales si besoin). Vérifiez Gibbs et expliquez le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-M04",
+      "lesson": "L52",
+      "tier": "M",
+      "points": 1,
+      "prompt": "p=(1/2, 1/4, 1/4), q=(1/3, 1/3, 1/3). Calculez H(p), l'entropie croisée C(p,q)=−Σ pᵢ log₂(qᵢ) et l'écart (arrondir à 5 décimales si besoin). Vérifiez Gibbs et expliquez le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-M05",
+      "lesson": "L52",
+      "tier": "M",
+      "points": 1,
+      "prompt": "p=(3/4, 1/4), q=(1/4, 3/4). Calculez H(p), l'entropie croisée C(p,q)=−Σ pᵢ log₂(qᵢ) et l'écart (arrondir à 5 décimales si besoin). Vérifiez Gibbs et expliquez le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-D01",
+      "lesson": "L52",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Démontrez ln x≤x−1 par étude de g(x)=x−1−ln x. Faites un tableau de signes et indiquez le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-D02",
+      "lesson": "L52",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Démontrez Gibbs en logarithme naturel, en partant de ln t≤t−1. Écrivez chaque opération et son hypothèse.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-D03",
+      "lesson": "L52",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Un étudiant multiplie par −pᵢ et garde ≤, puis obtient C≤H. Réparez sa preuve depuis l'inégalité logarithmique.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-D04",
+      "lesson": "L52",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Prouvez que l'égalité dans Gibbs impose p=q, et pas seulement Σpᵢ=Σqᵢ.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-D05",
+      "lesson": "L52",
+      "tier": "D",
+      "points": 1,
+      "prompt": "On propose p=(1/2,1/2), q=(1/8,1/8). Pourquoi Gibbs ne s'applique-t-il pas directement ? Normalisez q, puis refaites la comparaison.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-N01",
+      "lesson": "L52",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Deux modèles p=(1/2,1/4,1/4) et q=(1/4,1/2,1/4). Sans calculatrice, établissez la comparaison dans les deux sens : C(p,q)−H(p), puis C(q,p)−H(q). Démontrez aussi pourquoi une différence strictement positive apparaît.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-N02",
+      "lesson": "L52",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Prouvez Gibbs en base 2 pour deux distributions positives normalisées. Écrivez séparément la substitution, le produit, la somme, le développement, le changement de signe, le changement de base et le cas d'égalité.",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L52-P-N03",
+      "lesson": "L52",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Un modèle q=(1/3,1/3,1/3) suggère une longueur idéale log₂3 pour chacun des trois symboles. Pour p=(1/2,1/4,1/4), calculez le surcoût idéal et comparez à un code entier préfixe optimal. Pourquoi Gibbs ne fournit-il pas un code ?",
+      "sourcePages": "46–48"
+    },
+    {
+      "id": "L53-P-F01",
+      "lesson": "L53",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Source p=(1/2, 1/2), code préfixe A=0, B=10. Calculez les poids 2^(−ℓᵢ), K, qᵢ et L(c). Indiquez si Gibbs est applicable.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-F02",
+      "lesson": "L53",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Source p=(1/2, 1/4, 1/4), code préfixe A=00, B=01, C=100. Calculez les poids 2^(−ℓᵢ), K, qᵢ et L(c). Indiquez si Gibbs est applicable.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-F03",
+      "lesson": "L53",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Source p=(1/4, 1/4, 1/2), code préfixe A=10, B=11, C=0. Calculez les poids 2^(−ℓᵢ), K, qᵢ et L(c). Indiquez si Gibbs est applicable.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-F04",
+      "lesson": "L53",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Source p=(1/4, 1/2, 1/4), code préfixe A=010, B=00, C=011. Calculez les poids 2^(−ℓᵢ), K, qᵢ et L(c). Indiquez si Gibbs est applicable.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-F05",
+      "lesson": "L53",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Source p=(3/4, 1/4), code préfixe A=0, B=1. Calculez les poids 2^(−ℓᵢ), K, qᵢ et L(c). Indiquez si Gibbs est applicable.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-M01",
+      "lesson": "L53",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source p=(1/2, 1/4, 1/8, 1/8), code préfixe A=0, B=10, C=110, D=111. Calculez K, q, H, L et L+log₂K (arrondis si nécessaire). Indiquez précisément quelles inégalités sont strictes ou égales.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-M02",
+      "lesson": "L53",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source p=(1/4, 1/4, 1/2), code préfixe A=0, B=10, C=11. Calculez K, q, H, L et L+log₂K (arrondis si nécessaire). Indiquez précisément quelles inégalités sont strictes ou égales.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-M03",
+      "lesson": "L53",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source p=(1/4, 1/4, 1/4, 1/4), code préfixe A=000, B=001, C=010, D=011. Calculez K, q, H, L et L+log₂K (arrondis si nécessaire). Indiquez précisément quelles inégalités sont strictes ou égales.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-M04",
+      "lesson": "L53",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source p=(3/8, 1/8, 1/4, 1/4), code préfixe A=00, B=01, C=100, D=101. Calculez K, q, H, L et L+log₂K (arrondis si nécessaire). Indiquez précisément quelles inégalités sont strictes ou égales.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-M05",
+      "lesson": "L53",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source p=(1/4, 1/4, 1/2), code préfixe A=010, B=011, C=00. Calculez K, q, H, L et L+log₂K (arrondis si nécessaire). Indiquez précisément quelles inégalités sont strictes ou égales.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-D01",
+      "lesson": "L53",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Énoncez précisément le théorème L≥H. Identifiez les deux hypothèses qui permettent McMillan et Gibbs.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-D02",
+      "lesson": "L53",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Justifiez la normalisation qᵢ=2^(−ℓᵢ)/K. Pourquoi K n'est-il pas forcément 1 ?",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-D03",
+      "lesson": "L53",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Développez −Σpᵢ log₂(2^(−ℓᵢ)/K) sans sauter de ligne. Un étudiant écrit L−log₂K : corrigez-le.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-D04",
+      "lesson": "L53",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Démontrez que L=H si et seulement si pᵢ=2^(−ℓᵢ) pour tout i, dans le cadre du théorème.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-D05",
+      "lesson": "L53",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Trois symboles équiprobables sont codés par Huffman. Prouvez que H ne peut pas être atteint par aucun code binaire à décodage unique symbole par symbole, puis donnez un code optimal.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-N01",
+      "lesson": "L53",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Sans notes, prouvez H(S)≤L(c) dans son cadre général. Faites apparaître K, la distribution q, le lemme utilisé, le développement du logarithme et la conclusion. Précisez l'égalité.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-N02",
+      "lesson": "L53",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Construisez deux exemples à quatre symboles : (a) Gibbs est une égalité mais K<1 ; (b) K=1 mais Gibbs est strict. Donnez p, le code et calculez les trois termes de la chaîne.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L53-P-N03",
+      "lesson": "L53",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Une source a quatre symboles équiprobables. Un prétendu code donne à chacun le même mot 0. Calculez L, H et K, trouvez une collision, puis identifiez exactement l'hypothèse absente de la preuve. Réparez le code pour atteindre la borne.",
+      "sourcePages": "49–54"
+    },
+    {
+      "id": "L54-P-F01",
+      "lesson": "L54",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Une source à 3 symboles est groupée en blocs de 2 puis de 4. Donnez les tailles des alphabets de blocs et expliquez leur croissance.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-F02",
+      "lesson": "L54",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Source binaire i.i.d. p(A)=4/5, p(B)=1/5. Calculez les probabilités de AAB, BAA et BBB.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-F03",
+      "lesson": "L54",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Un code de blocs de taille 3 a une moyenne de 11/4 bits par bloc. Convertissez en bits par symbole initial ; comparez à 1 bit par symbole.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-F04",
+      "lesson": "L54",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Une source i.i.d. a H(S)=7/5 bits/symbole. Calculez H(S⁴) et donnez son unité.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-F05",
+      "lesson": "L54",
+      "tier": "F",
+      "points": 1,
+      "prompt": "Une source de 4 symboles, par blocs de 3, utilise une table complète. Combien d'entrées ? Que faire si le message a 10 symboles ?",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-M01",
+      "lesson": "L54",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source i.i.d. p(A)=4/5, p(B)=1/5. Complétez la grille des quatre paires, construisez Huffman pour les blocs et comparez le coût par bloc et par symbole au code à 1 bit par symbole.",
+      "sourcePages": "55–60",
+      "table": {
+        "columns": [
+          "",
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "A",
+            "…",
+            "…"
+          ],
+          [
+            "B",
+            "…",
+            "…"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L54-P-M02",
+      "lesson": "L54",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source i.i.d. p(A)=5/8, p(B)=3/8. Complétez la grille des quatre paires, construisez Huffman pour les blocs et comparez le coût par bloc et par symbole au code à 1 bit par symbole.",
+      "sourcePages": "55–60",
+      "table": {
+        "columns": [
+          "",
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "A",
+            "…",
+            "…"
+          ],
+          [
+            "B",
+            "…",
+            "…"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L54-P-M03",
+      "lesson": "L54",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source i.i.d. p(A)=7/8, p(B)=1/8. Complétez la grille des quatre paires, construisez Huffman pour les blocs et comparez le coût par bloc et par symbole au code à 1 bit par symbole.",
+      "sourcePages": "55–60",
+      "table": {
+        "columns": [
+          "",
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "A",
+            "…",
+            "…"
+          ],
+          [
+            "B",
+            "…",
+            "…"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L54-P-M04",
+      "lesson": "L54",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source i.i.d. p(A)=3/8, p(B)=5/8. Complétez la grille des quatre paires, construisez Huffman pour les blocs et comparez le coût par bloc et par symbole au code à 1 bit par symbole.",
+      "sourcePages": "55–60",
+      "table": {
+        "columns": [
+          "",
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "A",
+            "…",
+            "…"
+          ],
+          [
+            "B",
+            "…",
+            "…"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L54-P-M05",
+      "lesson": "L54",
+      "tier": "M",
+      "points": 1,
+      "prompt": "Source i.i.d. p(A)=5/7, p(B)=2/7. Complétez la grille des quatre paires, construisez Huffman pour les blocs et comparez le coût par bloc et par symbole au code à 1 bit par symbole.",
+      "sourcePages": "55–60",
+      "table": {
+        "columns": [
+          "",
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "A",
+            "…",
+            "…"
+          ],
+          [
+            "B",
+            "…",
+            "…"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L54-P-D01",
+      "lesson": "L54",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Développez H(S²) pour une source binaire i.i.d. de probabilités p et 1−p, 0<p<1. Regroupez les contributions des deux positions et prouvez H(S²)=2H(S).",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-D02",
+      "lesson": "L54",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Prouvez l'additivité pour n tirages i.i.d. d'une source finie positive. Justifiez l'échange des sommes.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-D03",
+      "lesson": "L54",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Deux tirages ont chacun des marginales uniformes A/B, mais le second est toujours identique au premier. Écrivez la distribution des paires et comparez leur entropie à 2H(S).",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-D04",
+      "lesson": "L54",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Démontrez la borne supérieure de Shannon pour un bloc par les longueurs entières ℓ(w)=⌈−log₂P(w)⌉. Détaillez Kraft et l'espérance.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-D05",
+      "lesson": "L54",
+      "tier": "D",
+      "points": 1,
+      "prompt": "Pour une source i.i.d. de 3 symboles, garantissez un écart strictement inférieur à 0,02 bit/symbole par la borne 1/n. Choisissez le plus petit n garanti par cette borne stricte et donnez la taille de table.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-N01",
+      "lesson": "L54",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Source i.i.d. p(A)=7/8, p(B)=1/8. Construisez le code de Huffman des paires, calculez son coût exact par symbole, comparez à 1 et à H(S). Pour le message AAAABAAB, donnez le code par blocs et son coût réel avec votre table.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-N02",
+      "lesson": "L54",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Démontrez le théorème de Shannon pour les extensions i.i.d. : partez des deux bornes du coût de Huffman d'un bloc de n lettres, prouvez l'additivité (en une ligne justifiée par indépendance et somme des autres positions), divisez par n, puis démontrez la convergence.",
+      "sourcePages": "55–60"
+    },
+    {
+      "id": "L54-P-N03",
+      "lesson": "L54",
+      "tier": "N",
+      "points": 2,
+      "prompt": "Source i.i.d. de 4 symboles de probabilités (1/2,1/4,1/8,1/8). Comparez le code préfixe optimal symbole par symbole à un code des blocs de taille 5. Prouvez que le bloc ne peut pas améliorer la moyenne par symbole dans ce cas ; indiquez la taille de table et un code optimal des blocs.",
+      "sourcePages": "55–60"
+    }
+  ]
+}

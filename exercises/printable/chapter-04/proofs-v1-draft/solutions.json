@@ -1,0 +1,1284 @@
+{
+  "version": 1,
+  "status": "draft",
+  "language": "fr",
+  "conventions": "Source finie, au moins deux symboles, probabilités strictement positives et normalisées sauf contre-exemple explicite ; logarithmes en base 2 pour les bits. Oui = 1, non = 0. Pour les blocs, tirages i.i.d., blocs complets, hors métadonnées. F/M/D : 1 point, 0,5 par critère ; N : 2 points, 1 par critère. Toute réponse mathématiquement équivalente et tout arbre de Huffman valide en cas d'ex æquo sont acceptés ; le maximum doit correspondre à l'arbre choisi. Travaux originaux non officiels. Les réciproques de Kraft, preuves du cas préfixe et bornes quantitatives de Shannon sont des compléments pédagogiques explicites.",
+  "provenance": "Original project work; coding.pdf physical pp. 33–60; Revision.pdf pp. 32–35; active L50–L54.",
+  "solutions": [
+    {
+      "id": "L50-P-F01",
+      "answer": "Chemins (oui=1, non=0) : A=1, B=01, C=00 ; profondeurs (1, 2, 2).\nE(Q) = (5×1 + 2×2 + 1×2)/8 = 11/8 questions en moyenne ; maximum 2.\nChaque feuille identifie exactement un symbole.",
+      "steps": [
+        "Chemins (oui=1, non=0) : A=1, B=01, C=00 ; profondeurs (1, 2, 2).",
+        "E(Q) = (5×1 + 2×2 + 1×2)/8 = 11/8 questions en moyenne ; maximum 2.",
+        "Chaque feuille identifie exactement un symbole."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ],
+      "tree": "?\n1 (oui) ─ A\n0 (non) ─ ?\n          1 (oui) ─ B\n          0 (non) ─ C"
+    },
+    {
+      "id": "L50-P-F02",
+      "answer": "Chemins (oui=1, non=0) : A=11, B=10, C=01, D=00 ; profondeurs (2, 2, 2, 2).\nE(Q) = (3×2 + 2×2 + 1×2 + 2×2)/8 = 2 questions en moyenne ; maximum 2.\nToutes les profondeurs valent 2, donc toute distribution normalisée donne 2.",
+      "steps": [
+        "Chemins (oui=1, non=0) : A=11, B=10, C=01, D=00 ; profondeurs (2, 2, 2, 2).",
+        "E(Q) = (3×2 + 2×2 + 1×2 + 2×2)/8 = 2 questions en moyenne ; maximum 2.",
+        "Toutes les profondeurs valent 2, donc toute distribution normalisée donne 2."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ],
+      "tree": "?\n1 (oui) ─ ?\n          1 (oui) ─ A\n          0 (non) ─ B\n0 (non) ─ ?\n          1 (oui) ─ C\n          0 (non) ─ D"
+    },
+    {
+      "id": "L50-P-F03",
+      "answer": "Chemins (oui=1, non=0) : A=1, B=01, C=001, D=000 ; profondeurs (1, 2, 3, 3).\nE(Q) = (8×1 + 4×2 + 3×3 + 1×3)/16 = 7/4 questions en moyenne ; maximum 3.\nC suit 0,0,1 : non, non, oui.",
+      "steps": [
+        "Chemins (oui=1, non=0) : A=1, B=01, C=001, D=000 ; profondeurs (1, 2, 3, 3).",
+        "E(Q) = (8×1 + 4×2 + 3×3 + 1×3)/16 = 7/4 questions en moyenne ; maximum 3.",
+        "C suit 0,0,1 : non, non, oui."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ],
+      "tree": "?\n1 (oui) ─ A\n0 (non) ─ ?\n          1 (oui) ─ B\n          0 (non) ─ ?\n                    1 (oui) ─ C\n                    0 (non) ─ D"
+    },
+    {
+      "id": "L50-P-F04",
+      "answer": "Chemins (oui=1, non=0) : A=11, B=10, C=011, D=010, E=00 ; profondeurs (2, 2, 3, 3, 2).\nE(Q) = (3×2 + 3×2 + 2×3 + 1×3 + 3×2)/12 = 9/4 questions en moyenne ; maximum 3.\nChaque feuille identifie exactement un symbole.",
+      "steps": [
+        "Chemins (oui=1, non=0) : A=11, B=10, C=011, D=010, E=00 ; profondeurs (2, 2, 3, 3, 2).",
+        "E(Q) = (3×2 + 3×2 + 2×3 + 1×3 + 3×2)/12 = 9/4 questions en moyenne ; maximum 3.",
+        "Chaque feuille identifie exactement un symbole."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ],
+      "tree": "?\n1 (oui) ─ ?\n          1 (oui) ─ A\n          0 (non) ─ B\n0 (non) ─ ?\n          1 (oui) ─ ?\n                    1 (oui) ─ C\n                    0 (non) ─ D\n          0 (non) ─ E"
+    },
+    {
+      "id": "L50-P-F05",
+      "answer": "Chemins (oui=1, non=0) : A=1, B=011, C=010, D=00 ; profondeurs (1, 3, 3, 2).\nE(Q) = (7×1 + 2×3 + 1×3 + 6×2)/16 = 7/4 questions en moyenne ; maximum 3.\nA (7/16) coûte 1 question ; C (1/16) en coûte 3.",
+      "steps": [
+        "Chemins (oui=1, non=0) : A=1, B=011, C=010, D=00 ; profondeurs (1, 3, 3, 2).",
+        "E(Q) = (7×1 + 2×3 + 1×3 + 6×2)/16 = 7/4 questions en moyenne ; maximum 3.",
+        "A (7/16) coûte 1 question ; C (1/16) en coûte 3."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ],
+      "tree": "?\n1 (oui) ─ A\n0 (non) ─ ?\n          1 (oui) ─ ?\n                    1 (oui) ─ B\n                    0 (non) ─ C\n          0 (non) ─ D"
+    },
+    {
+      "id": "L50-P-M01",
+      "answer": "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 7/5.\nArbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 19/10.\nLes deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord.",
+      "steps": [
+        "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 7/5.",
+        "Arbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 19/10.",
+        "Les deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord."
+      ],
+      "criteria": [
+        "Deux arbres cohérents avec les réponses.",
+        "Deux moyennes et comparaison justifiée."
+      ],
+      "figures": [
+        "L50-M1-A",
+        "L50-M1-C"
+      ]
+    },
+    {
+      "id": "L50-P-M02",
+      "answer": "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 23/16.\nArbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 29/16.\nLes deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord.",
+      "steps": [
+        "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 23/16.",
+        "Arbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 29/16.",
+        "Les deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord."
+      ],
+      "criteria": [
+        "Deux arbres cohérents avec les réponses.",
+        "Deux moyennes et comparaison justifiée."
+      ],
+      "figures": [
+        "L50-M2-A",
+        "L50-M2-C"
+      ]
+    },
+    {
+      "id": "L50-P-M03",
+      "answer": "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 25/16.\nArbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 7/4.\nLes deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord.",
+      "steps": [
+        "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 25/16.",
+        "Arbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 7/4.",
+        "Les deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord."
+      ],
+      "criteria": [
+        "Deux arbres cohérents avec les réponses.",
+        "Deux moyennes et comparaison justifiée."
+      ],
+      "figures": [
+        "L50-M3-A",
+        "L50-M3-C"
+      ]
+    },
+    {
+      "id": "L50-P-M04",
+      "answer": "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 7/5.\nArbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 39/20.\nLes deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord.",
+      "steps": [
+        "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 7/5.",
+        "Arbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 39/20.",
+        "Les deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord."
+      ],
+      "criteria": [
+        "Deux arbres cohérents avec les réponses.",
+        "Deux moyennes et comparaison justifiée."
+      ],
+      "figures": [
+        "L50-M4-A",
+        "L50-M4-C"
+      ]
+    },
+    {
+      "id": "L50-P-M05",
+      "answer": "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 19/12.\nArbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 7/4.\nLes deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord.",
+      "steps": [
+        "Arbre A d'abord : A=1, B=01, C=00 ; profondeurs (1,2,2). E₁ = 19/12.",
+        "Arbre C d'abord : A=01, B=00, C=1 ; profondeurs (2,2,1). E₂ = 7/4.",
+        "Les deux maxima valent 2. A est plus probable que C, donc E₁ < E₂ : choisir A d'abord."
+      ],
+      "criteria": [
+        "Deux arbres cohérents avec les réponses.",
+        "Deux moyennes et comparaison justifiée."
+      ],
+      "figures": [
+        "L50-M5-A",
+        "L50-M5-C"
+      ]
+    },
+    {
+      "id": "L50-P-D01",
+      "answer": "Fusions des deux poids minimaux : 2+2=4 ; 4+4=8 ; 8+8=16. Une orientation possible donne A=0, B=10, C=110, D=111.\nPour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».\nCoût total pondéré 28, moyenne 7/4 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer).",
+      "steps": [
+        "Fusions des deux poids minimaux : 2+2=4 ; 4+4=8 ; 8+8=16. Une orientation possible donne A=0, B=10, C=110, D=111.",
+        "Pour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».",
+        "Coût total pondéré 28, moyenne 7/4 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer)."
+      ],
+      "criteria": [
+        "Fusions minimales et arbre/questionnement valides.",
+        "Coût pondéré, maximum de son arbre et justification."
+      ],
+      "figures": [
+        "L50-D1"
+      ]
+    },
+    {
+      "id": "L50-P-D02",
+      "answer": "Fusions des deux poids minimaux : 3+3=6 ; 5+6=11 ; 9+11=20. Une orientation possible donne A=0, B=10, C=110, D=111.\nPour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».\nCoût total pondéré 37, moyenne 37/20 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer).",
+      "steps": [
+        "Fusions des deux poids minimaux : 3+3=6 ; 5+6=11 ; 9+11=20. Une orientation possible donne A=0, B=10, C=110, D=111.",
+        "Pour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».",
+        "Coût total pondéré 37, moyenne 37/20 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer)."
+      ],
+      "criteria": [
+        "Fusions minimales et arbre/questionnement valides.",
+        "Coût pondéré, maximum de son arbre et justification."
+      ],
+      "figures": [
+        "L50-D2"
+      ]
+    },
+    {
+      "id": "L50-P-D03",
+      "answer": "Fusions des deux poids minimaux : 2+2=4 ; 4+4=8 ; 4+6=10 ; 8+10=18. Une orientation possible donne A=11, B=00, C=01, D=100, E=101.\nPour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».\nCoût total pondéré 40, moyenne 20/9 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer).",
+      "steps": [
+        "Fusions des deux poids minimaux : 2+2=4 ; 4+4=8 ; 4+6=10 ; 8+10=18. Une orientation possible donne A=11, B=00, C=01, D=100, E=101.",
+        "Pour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».",
+        "Coût total pondéré 40, moyenne 20/9 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer)."
+      ],
+      "criteria": [
+        "Fusions minimales et arbre/questionnement valides.",
+        "Coût pondéré, maximum de son arbre et justification."
+      ],
+      "figures": [
+        "L50-D3"
+      ]
+    },
+    {
+      "id": "L50-P-D04",
+      "answer": "Fusions des deux poids minimaux : 2+2=4 ; 3+4=7 ; 7+7=14 ; 10+14=24. Une orientation possible donne A=0, B=10, C=110, D=1110, E=1111.\nPour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».\nCoût total pondéré 49, moyenne 49/24 questions, maximum 4 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer).",
+      "steps": [
+        "Fusions des deux poids minimaux : 2+2=4 ; 3+4=7 ; 7+7=14 ; 10+14=24. Une orientation possible donne A=0, B=10, C=110, D=1110, E=1111.",
+        "Pour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».",
+        "Coût total pondéré 49, moyenne 49/24 questions, maximum 4 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer)."
+      ],
+      "criteria": [
+        "Fusions minimales et arbre/questionnement valides.",
+        "Coût pondéré, maximum de son arbre et justification."
+      ],
+      "figures": [
+        "L50-D4"
+      ]
+    },
+    {
+      "id": "L50-P-D05",
+      "answer": "Fusions des deux poids minimaux : 1+1=2 ; 1+1=2 ; 1+1=2 ; 1+2=3 ; 2+2=4 ; 3+4=7. Une orientation possible donne A=010, B=011, C=100, D=101, E=110, F=111, G=00.\nPour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».\nCoût total pondéré 20, moyenne 20/7 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer).",
+      "steps": [
+        "Fusions des deux poids minimaux : 1+1=2 ; 1+1=2 ; 1+1=2 ; 1+2=3 ; 2+2=4 ; 3+4=7. Une orientation possible donne A=010, B=011, C=100, D=101, E=110, F=111, G=00.",
+        "Pour chaque nœud, demander « le symbole appartient-il aux feuilles de la branche 1 ? ».",
+        "Coût total pondéré 20, moyenne 20/7 questions, maximum 3 pour cet arbre. Optimalité par Huffman ; autres choix de poids égaux et orientations acceptés (leur maximum peut différer)."
+      ],
+      "criteria": [
+        "Fusions minimales et arbre/questionnement valides.",
+        "Coût pondéré, maximum de son arbre et justification."
+      ],
+      "figures": [
+        "L50-D5"
+      ]
+    },
+    {
+      "id": "L50-P-N01",
+      "answer": "Deux questions donnent au plus 4 feuilles ; il faut au moins 3 au pire.\nUn arbre préfixe : 00, 010, 011, 100, 101, 110, 111. Fusions Huffman de sept poids 1 : 1+1=2 (trois fois), 1+2=3, 2+2=4, 3+4=7.\nCoût (2+6×3)/7=20/7 ; stratégie séquentielle : (1+2+3+4+5+6+6)/7=27/7. Chaque trajet est entier, mais son espérance n'a pas à l'être.",
+      "steps": [
+        "Deux questions donnent au plus 4 feuilles ; il faut au moins 3 au pire.",
+        "Un arbre préfixe : 00, 010, 011, 100, 101, 110, 111. Fusions Huffman de sept poids 1 : 1+1=2 (trois fois), 1+2=3, 2+2=4, 3+4=7.",
+        "Coût (2+6×3)/7=20/7 ; stratégie séquentielle : (1+2+3+4+5+6+6)/7=27/7. Chaque trajet est entier, mais son espérance n'a pas à l'être."
+      ],
+      "criteria": [
+        "1 pt : borne et arbre optimal avec justification.",
+        "1 pt : comparaison exacte et distinction moyenne/individuel."
+      ],
+      "figures": [
+        "L50-N1"
+      ]
+    },
+    {
+      "id": "L50-P-N02",
+      "answer": "Si p>q et a>b, l'ancien coût p×a+q×b moins le coût échangé p×b+q×a vaut (p−q)(a−b)>0.\nDonc D reçoit 1, C reçoit 2, A et B reçoivent 3. Un code possible D=1, C=01, A=001, B=000.\nMoyenne optimale pour cette forme : (9+8+3+6)/16=26/16=13/8.",
+      "steps": [
+        "Si p>q et a>b, l'ancien coût p×a+q×b moins le coût échangé p×b+q×a vaut (p−q)(a−b)>0.",
+        "Donc D reçoit 1, C reçoit 2, A et B reçoivent 3. Un code possible D=1, C=01, A=001, B=000.",
+        "Moyenne optimale pour cette forme : (9+8+3+6)/16=26/16=13/8."
+      ],
+      "criteria": [
+        "1 pt : preuve d'échange et placement.",
+        "1 pt : code et moyenne exacte."
+      ],
+      "figures": [
+        "L50-N2"
+      ]
+    },
+    {
+      "id": "L50-P-N03",
+      "answer": "Arbre équilibré : A=00, B=01, C=10, D=110, E=111 ; coût (16+8+4+3+3)/16=17/8, maximum 3.\nHuffman fusionne 1+1=2, 2+2=4, 4+4=8, 8+8=16 ; coût 30/16=15/8, maximum 4. Code A=1, B=01, C=001, D=0001, E=0000.\nLes probabilités sont 1/2,1/4,1/8,1/16,1/16 : H=15/8 bits/symbole. Huffman minimise la moyenne, pas nécessairement le maximum.",
+      "steps": [
+        "Arbre équilibré : A=00, B=01, C=10, D=110, E=111 ; coût (16+8+4+3+3)/16=17/8, maximum 3.",
+        "Huffman fusionne 1+1=2, 2+2=4, 4+4=8, 8+8=16 ; coût 30/16=15/8, maximum 4. Code A=1, B=01, C=001, D=0001, E=0000.",
+        "Les probabilités sont 1/2,1/4,1/8,1/16,1/16 : H=15/8 bits/symbole. Huffman minimise la moyenne, pas nécessairement le maximum."
+      ],
+      "criteria": [
+        "1 pt : deux arbres et coûts corrects.",
+        "1 pt : entropie et compromis justifiés."
+      ],
+      "figures": [
+        "L50-N3-balanced",
+        "L50-N3-huffman"
+      ]
+    },
+    {
+      "id": "L51-P-F01",
+      "answer": "M=2. K = (1+1+1)/4 = 3/4.\nK≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque.",
+      "steps": [
+        "M=2. K = (1+1+1)/4 = 3/4.",
+        "K≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L51-P-F02",
+      "answer": "M=3. K = (4+4+1)/8 = 9/8.\nK>1 : aucun code à décodage unique de ces longueurs.",
+      "steps": [
+        "M=3. K = (4+4+1)/8 = 9/8.",
+        "K>1 : aucun code à décodage unique de ces longueurs."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L51-P-F03",
+      "answer": "M=3. K = (2+1+1+1)/8 = 5/8.\nK≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque.",
+      "steps": [
+        "M=3. K = (2+1+1+1)/8 = 5/8.",
+        "K≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L51-P-F04",
+      "answer": "M=3. K = (4+1+1+1+1)/8 = 1.\nK≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque.",
+      "steps": [
+        "M=3. K = (4+1+1+1+1)/8 = 1.",
+        "K≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L51-P-F05",
+      "answer": "M=4. K = (4+4+2+1)/16 = 11/16.\nK≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque.",
+      "steps": [
+        "M=4. K = (4+4+2+1)/16 = 11/16.",
+        "K≤1 : McMillan n'exclut pas ces longueurs ; par la réciproque de Kraft (complément), un code préfixe existe. Cela ne garantit pas une attribution quelconque."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L51-P-M01",
+      "answer": "00 → 00\n01 → 01\n10 → 10\nPositions libres : 11. K=3/4=3/4 ; fraction libre 1/4.\nLes groupes sont disjoints et aucun mot n'est préfixe d'un autre.",
+      "steps": [
+        "00 → 00",
+        "01 → 01",
+        "10 → 10",
+        "Positions libres : 11. K=3/4=3/4 ; fraction libre 1/4.",
+        "Les groupes sont disjoints et aucun mot n'est préfixe d'un autre."
+      ],
+      "criteria": [
+        "Réservations disjointes correctement représentées.",
+        "Somme et justification préfixe."
+      ],
+      "figures": [
+        "L51-M1"
+      ]
+    },
+    {
+      "id": "L51-P-M02",
+      "answer": "0 → 000, 001, 010, 011\n100 → 100\n101 → 101\nPositions libres : 110, 111. K=6/8=3/4 ; fraction libre 1/4.\nLes groupes sont disjoints et aucun mot n'est préfixe d'un autre.",
+      "steps": [
+        "0 → 000, 001, 010, 011",
+        "100 → 100",
+        "101 → 101",
+        "Positions libres : 110, 111. K=6/8=3/4 ; fraction libre 1/4.",
+        "Les groupes sont disjoints et aucun mot n'est préfixe d'un autre."
+      ],
+      "criteria": [
+        "Réservations disjointes correctement représentées.",
+        "Somme et justification préfixe."
+      ],
+      "figures": [
+        "L51-M2"
+      ]
+    },
+    {
+      "id": "L51-P-M03",
+      "answer": "00 → 000, 001\n01 → 010, 011\n110 → 110\n111 → 111\nPositions libres : 100, 101. K=6/8=3/4 ; fraction libre 1/4.\nLes groupes sont disjoints et aucun mot n'est préfixe d'un autre.",
+      "steps": [
+        "00 → 000, 001",
+        "01 → 010, 011",
+        "110 → 110",
+        "111 → 111",
+        "Positions libres : 100, 101. K=6/8=3/4 ; fraction libre 1/4.",
+        "Les groupes sont disjoints et aucun mot n'est préfixe d'un autre."
+      ],
+      "criteria": [
+        "Réservations disjointes correctement représentées.",
+        "Somme et justification préfixe."
+      ],
+      "figures": [
+        "L51-M3"
+      ]
+    },
+    {
+      "id": "L51-P-M04",
+      "answer": "01 → 010, 011\n10 → 100, 101\n110 → 110\nPositions libres : 000, 001, 111. K=5/8=5/8 ; fraction libre 3/8.\nLes groupes sont disjoints et aucun mot n'est préfixe d'un autre.",
+      "steps": [
+        "01 → 010, 011",
+        "10 → 100, 101",
+        "110 → 110",
+        "Positions libres : 000, 001, 111. K=5/8=5/8 ; fraction libre 3/8.",
+        "Les groupes sont disjoints et aucun mot n'est préfixe d'un autre."
+      ],
+      "criteria": [
+        "Réservations disjointes correctement représentées.",
+        "Somme et justification préfixe."
+      ],
+      "figures": [
+        "L51-M4"
+      ]
+    },
+    {
+      "id": "L51-P-M05",
+      "answer": "000 → 000\n001 → 001\n01 → 010, 011\n1 → 100, 101, 110, 111\nPositions libres : aucune. K=8/8=1 ; fraction libre 0.\nLes groupes sont disjoints et aucun mot n'est préfixe d'un autre.",
+      "steps": [
+        "000 → 000",
+        "001 → 001",
+        "01 → 010, 011",
+        "1 → 100, 101, 110, 111",
+        "Positions libres : aucune. K=8/8=1 ; fraction libre 0.",
+        "Les groupes sont disjoints et aucun mot n'est préfixe d'un autre."
+      ],
+      "criteria": [
+        "Réservations disjointes correctement représentées.",
+        "Somme et justification préfixe."
+      ],
+      "figures": [
+        "L51-M5"
+      ]
+    },
+    {
+      "id": "L51-P-D01",
+      "answer": "M=4, K=3/4≤1 ; les blocs occupent 12 positions sur 16.\nEn classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=0, B=100, C=1010, D=1011.\nLes intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 1/4. Autre attribution préfixe de mêmes longueurs acceptée.",
+      "steps": [
+        "M=4, K=3/4≤1 ; les blocs occupent 12 positions sur 16.",
+        "En classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=0, B=100, C=1010, D=1011.",
+        "Les intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 1/4. Autre attribution préfixe de mêmes longueurs acceptée."
+      ],
+      "criteria": [
+        "Construction valide avec longueurs exactes.",
+        "Justification des réservations et place libre."
+      ],
+      "figures": [
+        "L51-D1"
+      ]
+    },
+    {
+      "id": "L51-P-D02",
+      "answer": "M=3, K=7/8≤1 ; les blocs occupent 7 positions sur 8.\nEn classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=00, B=01, C=100, D=101, E=110.\nLes intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 1/8. Autre attribution préfixe de mêmes longueurs acceptée.",
+      "steps": [
+        "M=3, K=7/8≤1 ; les blocs occupent 7 positions sur 8.",
+        "En classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=00, B=01, C=100, D=101, E=110.",
+        "Les intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 1/8. Autre attribution préfixe de mêmes longueurs acceptée."
+      ],
+      "criteria": [
+        "Construction valide avec longueurs exactes.",
+        "Justification des réservations et place libre."
+      ],
+      "figures": [
+        "L51-D2"
+      ]
+    },
+    {
+      "id": "L51-P-D03",
+      "answer": "M=4, K=11/16≤1 ; les blocs occupent 11 positions sur 16.\nEn classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=00, B=010, C=011, D=1000, E=1001, F=1010.\nLes intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 5/16. Autre attribution préfixe de mêmes longueurs acceptée.",
+      "steps": [
+        "M=4, K=11/16≤1 ; les blocs occupent 11 positions sur 16.",
+        "En classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=00, B=010, C=011, D=1000, E=1001, F=1010.",
+        "Les intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 5/16. Autre attribution préfixe de mêmes longueurs acceptée."
+      ],
+      "criteria": [
+        "Construction valide avec longueurs exactes.",
+        "Justification des réservations et place libre."
+      ],
+      "figures": [
+        "L51-D3"
+      ]
+    },
+    {
+      "id": "L51-P-D04",
+      "answer": "M=4, K=1≤1 ; les blocs occupent 16 positions sur 16.\nEn classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=0, B=10, C=1100, D=1101, E=1110, F=1111.\nLes intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 0. Autre attribution préfixe de mêmes longueurs acceptée.",
+      "steps": [
+        "M=4, K=1≤1 ; les blocs occupent 16 positions sur 16.",
+        "En classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=0, B=10, C=1100, D=1101, E=1110, F=1111.",
+        "Les intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 0. Autre attribution préfixe de mêmes longueurs acceptée."
+      ],
+      "criteria": [
+        "Construction valide avec longueurs exactes.",
+        "Justification des réservations et place libre."
+      ],
+      "figures": [
+        "L51-D4"
+      ]
+    },
+    {
+      "id": "L51-P-D05",
+      "answer": "M=3, K=3/4≤1 ; les blocs occupent 6 positions sur 8.\nEn classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=000, B=001, C=010, D=011, E=100, F=101.\nLes intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 1/4. Autre attribution préfixe de mêmes longueurs acceptée.",
+      "steps": [
+        "M=3, K=3/4≤1 ; les blocs occupent 6 positions sur 8.",
+        "En classant les longueurs, chaque début est multiple de la taille suivante. Un choix dans l'ordre demandé : A=000, B=001, C=010, D=011, E=100, F=101.",
+        "Les intervalles ne se recouvrent pas, donc le code est préfixe. Place libre 1/4. Autre attribution préfixe de mêmes longueurs acceptée."
+      ],
+      "criteria": [
+        "Construction valide avec longueurs exactes.",
+        "Justification des réservations et place libre."
+      ],
+      "figures": [
+        "L51-D5"
+      ]
+    },
+    {
+      "id": "L51-P-N01",
+      "answer": "K=1/2+1/4+1/4=1.\nAB donne 110, mais une collision plus directe est AC=101=BA : A puis C donne 1|01, B puis A donne 10|1.\nUn code préfixe de mêmes longueurs : A=1, B=00, C=01. McMillan donne la nécessité pour le décodage unique ; Kraft garantit l'existence d'une attribution préfixe, pas l'attribution initiale.",
+      "steps": [
+        "K=1/2+1/4+1/4=1.",
+        "AB donne 110, mais une collision plus directe est AC=101=BA : A puis C donne 1|01, B puis A donne 10|1.",
+        "Un code préfixe de mêmes longueurs : A=1, B=00, C=01. McMillan donne la nécessité pour le décodage unique ; Kraft garantit l'existence d'une attribution préfixe, pas l'attribution initiale."
+      ],
+      "criteria": [
+        "1 pt : somme et collision exacte.",
+        "1 pt : code réparé et portée des théorèmes."
+      ],
+      "figures": [
+        "L51-N1"
+      ]
+    },
+    {
+      "id": "L51-P-N02",
+      "answer": "Un mot de longueur ℓᵢ possède exactement 2^(M−ℓᵢ) prolongements de longueur M.\nSi deux groupes se recouvrent, les deux mots sont préfixes d'un même mot : le plus court serait préfixe de l'autre. Contradiction.\nDonc Σ 2^(M−ℓᵢ)≤2^M. Diviser par 2^M>0 donne K≤1.\nUn code à décodage unique peut ne pas être préfixe : l'argument de disjonction ne s'applique pas à tous ces codes. McMillan général est admis dans le cours.",
+      "steps": [
+        "Un mot de longueur ℓᵢ possède exactement 2^(M−ℓᵢ) prolongements de longueur M.",
+        "Si deux groupes se recouvrent, les deux mots sont préfixes d'un même mot : le plus court serait préfixe de l'autre. Contradiction.",
+        "Donc Σ 2^(M−ℓᵢ)≤2^M. Diviser par 2^M>0 donne K≤1.",
+        "Un code à décodage unique peut ne pas être préfixe : l'argument de disjonction ne s'applique pas à tous ces codes. McMillan général est admis dans le cours."
+      ],
+      "criteria": [
+        "1 pt : comptage et disjonction prouvés.",
+        "1 pt : division et portée correcte."
+      ]
+    },
+    {
+      "id": "L51-P-N03",
+      "answer": "K=1/4+1/4+1/8+1/8=3/4. Reste 1/4, soit quatre positions de longueur 4.\nChoix : 00,01,100,101 ; ajouter 1100,1101,1110,1111. Les huit mots sont préfixes.\nUn cinquième mot de longueur 4 donne K=3/4+5/16=17/16>1, interdit par McMillan.",
+      "steps": [
+        "K=1/4+1/4+1/8+1/8=3/4. Reste 1/4, soit quatre positions de longueur 4.",
+        "Choix : 00,01,100,101 ; ajouter 1100,1101,1110,1111. Les huit mots sont préfixes.",
+        "Un cinquième mot de longueur 4 donne K=3/4+5/16=17/16>1, interdit par McMillan."
+      ],
+      "criteria": [
+        "1 pt : capacité exacte et table préfixe.",
+        "1 pt : preuve d'impossibilité par McMillan."
+      ],
+      "figures": [
+        "L51-N3"
+      ]
+    },
+    {
+      "id": "L52-P-F01",
+      "answer": "g(1)=0. g'(x)=1−1/x=(x−1)/x.\nx>0 : signe négatif avant 1, nul en 1, positif après. Minimum global 0 en 1.",
+      "steps": [
+        "g(1)=0. g'(x)=1−1/x=(x−1)/x.",
+        "x>0 : signe négatif avant 1, nul en 1, positif après. Minimum global 0 en 1."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L52-P-F02",
+      "answer": "ln 2<1 et ln(1/2)=−ln 2<−1/2, par le lemme logarithmique.\nLes deux inégalités sont strictes car ni 2 ni 1/2 ne valent 1.",
+      "steps": [
+        "ln 2<1 et ln(1/2)=−ln 2<−1/2, par le lemme logarithmique.",
+        "Les deux inégalités sont strictes car ni 2 ni 1/2 ne valent 1."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L52-P-F03",
+      "answer": "Ratios : 2 et 2/3, tous positifs.\nDifférences : 1/4 et −1/4 ; somme 0.",
+      "steps": [
+        "Ratios : 2 et 2/3, tous positifs.",
+        "Différences : 1/4 et −1/4 ; somme 0."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L52-P-F04",
+      "answer": "Chaque terme est strictement positif ; les deux sommes valent 1.\nLes distributions diffèrent : la borne de Gibbs est stricte.",
+      "steps": [
+        "Chaque terme est strictement positif ; les deux sommes valent 1.",
+        "Les distributions diffèrent : la borne de Gibbs est stricte."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L52-P-F05",
+      "answer": "Développer : Σ pᵢ ln qᵢ−Σ pᵢ ln pᵢ≤0.\nMultiplier par −1 inverse : −Σ pᵢ ln qᵢ≥−Σ pᵢ ln pᵢ. Diviser par ln 2>0 conserve le sens.",
+      "steps": [
+        "Développer : Σ pᵢ ln qᵢ−Σ pᵢ ln pᵢ≤0.",
+        "Multiplier par −1 inverse : −Σ pᵢ ln qᵢ≥−Σ pᵢ ln pᵢ. Diviser par ln 2>0 conserve le sens."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L52-P-M01",
+      "answer": "Les distributions sont positives et normalisées. H(p)=−(1/2×log₂(1/2) + 1/4×log₂(1/4) + 1/4×log₂(1/4)) ≈ 1,5 bits/symbole.\nC(p,q)=−(1/2×log₂(1/4) + 1/4×log₂(1/4) + 1/4×log₂(1/2)) ≈ 1,75 bits/symbole.\nÉcart C−H ≈ 0,25>0 ; p≠q. Les poids restent p dans les deux sommes.",
+      "steps": [
+        "Les distributions sont positives et normalisées. H(p)=−(1/2×log₂(1/2) + 1/4×log₂(1/4) + 1/4×log₂(1/4)) ≈ 1,5 bits/symbole.",
+        "C(p,q)=−(1/2×log₂(1/4) + 1/4×log₂(1/4) + 1/4×log₂(1/2)) ≈ 1,75 bits/symbole.",
+        "Écart C−H ≈ 0,25>0 ; p≠q. Les poids restent p dans les deux sommes."
+      ],
+      "criteria": [
+        "Deux sommes avec pondérations correctes.",
+        "Écart, unités et égalité/stricte justifiés."
+      ]
+    },
+    {
+      "id": "L52-P-M02",
+      "answer": "Les distributions sont positives et normalisées. H(p)=−(1/4×log₂(1/4) + 1/4×log₂(1/4) + 1/2×log₂(1/2)) ≈ 1,5 bits/symbole.\nC(p,q)=−(1/4×log₂(1/4) + 1/4×log₂(1/2) + 1/2×log₂(1/4)) ≈ 1,75 bits/symbole.\nÉcart C−H ≈ 0,25>0 ; p≠q. Les poids restent p dans les deux sommes.",
+      "steps": [
+        "Les distributions sont positives et normalisées. H(p)=−(1/4×log₂(1/4) + 1/4×log₂(1/4) + 1/2×log₂(1/2)) ≈ 1,5 bits/symbole.",
+        "C(p,q)=−(1/4×log₂(1/4) + 1/4×log₂(1/2) + 1/2×log₂(1/4)) ≈ 1,75 bits/symbole.",
+        "Écart C−H ≈ 0,25>0 ; p≠q. Les poids restent p dans les deux sommes."
+      ],
+      "criteria": [
+        "Deux sommes avec pondérations correctes.",
+        "Écart, unités et égalité/stricte justifiés."
+      ]
+    },
+    {
+      "id": "L52-P-M03",
+      "answer": "Les distributions sont positives et normalisées. H(p)=−(1/2×log₂(1/2) + 1/4×log₂(1/4) + 1/8×log₂(1/8) + 1/8×log₂(1/8)) ≈ 1,75 bits/symbole.\nC(p,q)=−(1/2×log₂(1/4) + 1/4×log₂(1/2) + 1/8×log₂(1/8) + 1/8×log₂(1/8)) ≈ 2 bits/symbole.\nÉcart C−H ≈ 0,25>0 ; p≠q. Les poids restent p dans les deux sommes.",
+      "steps": [
+        "Les distributions sont positives et normalisées. H(p)=−(1/2×log₂(1/2) + 1/4×log₂(1/4) + 1/8×log₂(1/8) + 1/8×log₂(1/8)) ≈ 1,75 bits/symbole.",
+        "C(p,q)=−(1/2×log₂(1/4) + 1/4×log₂(1/2) + 1/8×log₂(1/8) + 1/8×log₂(1/8)) ≈ 2 bits/symbole.",
+        "Écart C−H ≈ 0,25>0 ; p≠q. Les poids restent p dans les deux sommes."
+      ],
+      "criteria": [
+        "Deux sommes avec pondérations correctes.",
+        "Écart, unités et égalité/stricte justifiés."
+      ]
+    },
+    {
+      "id": "L52-P-M04",
+      "answer": "Les distributions sont positives et normalisées. H(p)=−(1/2×log₂(1/2) + 1/4×log₂(1/4) + 1/4×log₂(1/4)) ≈ 1,5 bits/symbole.\nC(p,q)=−(1/2×log₂(1/3) + 1/4×log₂(1/3) + 1/4×log₂(1/3)) ≈ 1,58496 bits/symbole.\nÉcart C−H ≈ 0,08496>0 ; p≠q. Les poids restent p dans les deux sommes.",
+      "steps": [
+        "Les distributions sont positives et normalisées. H(p)=−(1/2×log₂(1/2) + 1/4×log₂(1/4) + 1/4×log₂(1/4)) ≈ 1,5 bits/symbole.",
+        "C(p,q)=−(1/2×log₂(1/3) + 1/4×log₂(1/3) + 1/4×log₂(1/3)) ≈ 1,58496 bits/symbole.",
+        "Écart C−H ≈ 0,08496>0 ; p≠q. Les poids restent p dans les deux sommes."
+      ],
+      "criteria": [
+        "Deux sommes avec pondérations correctes.",
+        "Écart, unités et égalité/stricte justifiés."
+      ]
+    },
+    {
+      "id": "L52-P-M05",
+      "answer": "Les distributions sont positives et normalisées. H(p)=−(3/4×log₂(3/4) + 1/4×log₂(1/4)) ≈ 0,81128 bits/symbole.\nC(p,q)=−(3/4×log₂(1/4) + 1/4×log₂(3/4)) ≈ 1,60376 bits/symbole.\nÉcart C−H ≈ 0,79248>0 ; p≠q. Les poids restent p dans les deux sommes.",
+      "steps": [
+        "Les distributions sont positives et normalisées. H(p)=−(3/4×log₂(3/4) + 1/4×log₂(1/4)) ≈ 0,81128 bits/symbole.",
+        "C(p,q)=−(3/4×log₂(1/4) + 1/4×log₂(3/4)) ≈ 1,60376 bits/symbole.",
+        "Écart C−H ≈ 0,79248>0 ; p≠q. Les poids restent p dans les deux sommes."
+      ],
+      "criteria": [
+        "Deux sommes avec pondérations correctes.",
+        "Écart, unités et égalité/stricte justifiés."
+      ]
+    },
+    {
+      "id": "L52-P-D01",
+      "answer": "Sur ]0,+∞[, g'(x)=(x−1)/x. Signe − sur ]0,1[, 0 en 1, + sur ]1,+∞[.\ng décroît jusqu'à 0 puis croît. Donc g(x)≥0, égalité seulement en 1.\nRéarranger donne ln x≤x−1.",
+      "steps": [
+        "Sur ]0,+∞[, g'(x)=(x−1)/x. Signe − sur ]0,1[, 0 en 1, + sur ]1,+∞[.",
+        "g décroît jusqu'à 0 puis croît. Donc g(x)≥0, égalité seulement en 1.",
+        "Réarranger donne ln x≤x−1."
+      ],
+      "criteria": [
+        "Hypothèses et transformations correctement justifiées.",
+        "Conclusion, signe et condition d'égalité lorsque demandée."
+      ]
+    },
+    {
+      "id": "L52-P-D02",
+      "answer": "Poser t=qᵢ/pᵢ>0. ln(qᵢ/pᵢ)≤qᵢ/pᵢ−1.\nMultiplier par pᵢ>0 : pᵢ ln(qᵢ/pᵢ)≤qᵢ−pᵢ.\nSommer : Σ pᵢ ln(qᵢ/pᵢ)≤1−1=0. Développer le quotient, changer de signe : −Σ pᵢ ln qᵢ≥−Σ pᵢ ln pᵢ.",
+      "steps": [
+        "Poser t=qᵢ/pᵢ>0. ln(qᵢ/pᵢ)≤qᵢ/pᵢ−1.",
+        "Multiplier par pᵢ>0 : pᵢ ln(qᵢ/pᵢ)≤qᵢ−pᵢ.",
+        "Sommer : Σ pᵢ ln(qᵢ/pᵢ)≤1−1=0. Développer le quotient, changer de signe : −Σ pᵢ ln qᵢ≥−Σ pᵢ ln pᵢ."
+      ],
+      "criteria": [
+        "Hypothèses et transformations correctement justifiées.",
+        "Conclusion, signe et condition d'égalité lorsque demandée."
+      ]
+    },
+    {
+      "id": "L52-P-D03",
+      "answer": "−pᵢ<0, donc −pᵢ ln(qᵢ/pᵢ)≥pᵢ−qᵢ.\nSommer : −Σ pᵢ ln(qᵢ/pᵢ)≥0.\nDévelopper et diviser par ln 2>0 : C−H≥0.",
+      "steps": [
+        "−pᵢ<0, donc −pᵢ ln(qᵢ/pᵢ)≥pᵢ−qᵢ.",
+        "Sommer : −Σ pᵢ ln(qᵢ/pᵢ)≥0.",
+        "Développer et diviser par ln 2>0 : C−H≥0."
+      ],
+      "criteria": [
+        "Hypothèses et transformations correctement justifiées.",
+        "Conclusion, signe et condition d'égalité lorsque demandée."
+      ]
+    },
+    {
+      "id": "L52-P-D04",
+      "answer": "Les écarts eᵢ=pᵢ[(qᵢ/pᵢ−1)−ln(qᵢ/pᵢ)] sont non négatifs.\nΣ eᵢ=0 implique eᵢ=0 pour tout i. pᵢ>0, donc qᵢ/pᵢ=1 par le lemme logarithmique.\nRéciproquement p=q donne tous les écarts nuls.",
+      "steps": [
+        "Les écarts eᵢ=pᵢ[(qᵢ/pᵢ−1)−ln(qᵢ/pᵢ)] sont non négatifs.",
+        "Σ eᵢ=0 implique eᵢ=0 pour tout i. pᵢ>0, donc qᵢ/pᵢ=1 par le lemme logarithmique.",
+        "Réciproquement p=q donne tous les écarts nuls."
+      ],
+      "criteria": [
+        "Hypothèses et transformations correctement justifiées.",
+        "Conclusion, signe et condition d'égalité lorsque demandée."
+      ]
+    },
+    {
+      "id": "L52-P-D05",
+      "answer": "q somme à 1/4, pas à 1. q'=(1/2,1/2).\nC(p,q')=1 et H(p)=1 bit/symbole.\nLe modèle normalisé est p : égalité. Ne pas traiter les poids bruts comme une distribution.",
+      "steps": [
+        "q somme à 1/4, pas à 1. q'=(1/2,1/2).",
+        "C(p,q')=1 et H(p)=1 bit/symbole.",
+        "Le modèle normalisé est p : égalité. Ne pas traiter les poids bruts comme une distribution."
+      ],
+      "criteria": [
+        "Hypothèses et transformations correctement justifiées.",
+        "Conclusion, signe et condition d'égalité lorsque demandée."
+      ]
+    },
+    {
+      "id": "L52-P-N01",
+      "answer": "H(p)=H(q)=3/2. C(p,q)=2/2+1/4+2/4=7/4. C(q,p)=1/4+2/2+2/4=7/4.\nChaque écart vaut 1/4 bit/symbole. Ils coïncident ici, sans que la symétrie soit générale.\nGibbs est strict dès qu'au moins un ratio qᵢ/pᵢ diffère de 1 ; pondérations strictement positives.",
+      "steps": [
+        "H(p)=H(q)=3/2. C(p,q)=2/2+1/4+2/4=7/4. C(q,p)=1/4+2/2+2/4=7/4.",
+        "Chaque écart vaut 1/4 bit/symbole. Ils coïncident ici, sans que la symétrie soit générale.",
+        "Gibbs est strict dès qu'au moins un ratio qᵢ/pᵢ diffère de 1 ; pondérations strictement positives."
+      ],
+      "criteria": [
+        "1 pt : deux calculs.",
+        "1 pt : preuve de stricte inégalité."
+      ]
+    },
+    {
+      "id": "L52-P-N02",
+      "answer": "t=qᵢ/pᵢ>0 ; ln t≤t−1.\npᵢ>0 : pᵢ ln(qᵢ/pᵢ)≤qᵢ−pᵢ.\nΣ(qᵢ−pᵢ)=0, donc Σ pᵢ ln(qᵢ/pᵢ)≤0.\nDévelopper ln qᵢ−ln pᵢ. Multiplier par −1 (inverse le sens) puis diviser par ln 2>0.\n−Σ pᵢ log₂ qᵢ≥−Σ pᵢ log₂ pᵢ. Égalité iff tous les écarts non négatifs sont nuls, donc p=q.",
+      "steps": [
+        "t=qᵢ/pᵢ>0 ; ln t≤t−1.",
+        "pᵢ>0 : pᵢ ln(qᵢ/pᵢ)≤qᵢ−pᵢ.",
+        "Σ(qᵢ−pᵢ)=0, donc Σ pᵢ ln(qᵢ/pᵢ)≤0.",
+        "Développer ln qᵢ−ln pᵢ. Multiplier par −1 (inverse le sens) puis diviser par ln 2>0.",
+        "−Σ pᵢ log₂ qᵢ≥−Σ pᵢ log₂ pᵢ. Égalité iff tous les écarts non négatifs sont nuls, donc p=q."
+      ],
+      "criteria": [
+        "1 pt : substitution, multiplication, somme.",
+        "1 pt : signes, base et égalité."
+      ]
+    },
+    {
+      "id": "L52-P-N03",
+      "answer": "C(p,q)=log₂3≈1,58496 ; H(p)=3/2 ; écart log₂3−3/2≈0,08496 bit/symbole.\nLe code 0,10,11 a L=3/2 et atteint H, donc optimal.\nLes longueurs idéales −log₂qᵢ ne sont pas entières ici ; Gibbs compare des distributions, pas des mots binaires.",
+      "steps": [
+        "C(p,q)=log₂3≈1,58496 ; H(p)=3/2 ; écart log₂3−3/2≈0,08496 bit/symbole.",
+        "Le code 0,10,11 a L=3/2 et atteint H, donc optimal.",
+        "Les longueurs idéales −log₂qᵢ ne sont pas entières ici ; Gibbs compare des distributions, pas des mots binaires."
+      ],
+      "criteria": [
+        "1 pt : entropie croisée et écart.",
+        "1 pt : code entier, optimalité et interprétation."
+      ]
+    },
+    {
+      "id": "L53-P-F01",
+      "answer": "Poids (1/2, 1/4) ; K=3/4. q=(2/3, 1/3) est positif et normalisé.\nL=3/2 bits/symbole. Gibbs s'applique à p et q.",
+      "steps": [
+        "Poids (1/2, 1/4) ; K=3/4. q=(2/3, 1/3) est positif et normalisé.",
+        "L=3/2 bits/symbole. Gibbs s'applique à p et q."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-F02",
+      "answer": "Poids (1/4, 1/4, 1/8) ; K=5/8. q=(2/5, 2/5, 1/5) est positif et normalisé.\nL=9/4 bits/symbole. Gibbs s'applique à p et q.",
+      "steps": [
+        "Poids (1/4, 1/4, 1/8) ; K=5/8. q=(2/5, 2/5, 1/5) est positif et normalisé.",
+        "L=9/4 bits/symbole. Gibbs s'applique à p et q."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-F03",
+      "answer": "Poids (1/4, 1/4, 1/2) ; K=1. q=(1/4, 1/4, 1/2) est positif et normalisé.\nL=3/2 bits/symbole. Gibbs s'applique à p et q.",
+      "steps": [
+        "Poids (1/4, 1/4, 1/2) ; K=1. q=(1/4, 1/4, 1/2) est positif et normalisé.",
+        "L=3/2 bits/symbole. Gibbs s'applique à p et q."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-F04",
+      "answer": "Poids (1/8, 1/4, 1/8) ; K=1/2. q=(1/4, 1/2, 1/4) est positif et normalisé.\nL=5/2 bits/symbole. Gibbs s'applique à p et q.",
+      "steps": [
+        "Poids (1/8, 1/4, 1/8) ; K=1/2. q=(1/4, 1/2, 1/4) est positif et normalisé.",
+        "L=5/2 bits/symbole. Gibbs s'applique à p et q."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-F05",
+      "answer": "Poids (1/2, 1/2) ; K=1. q=(1/2, 1/2) est positif et normalisé.\nL=1 bits/symbole. Gibbs s'applique à p et q.",
+      "steps": [
+        "Poids (1/2, 1/2) ; K=1. q=(1/2, 1/2) est positif et normalisé.",
+        "L=1 bits/symbole. Gibbs s'applique à p et q."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-M01",
+      "answer": "Poids (1/2, 1/4, 1/8, 1/8) ; K=1. q=(1/2, 1/4, 1/8, 1/8) est positif et normalisé.\nL=7/4 bits/symbole. Gibbs s'applique à p et q.\nH≈1,75, L+log₂K≈1,75, L≈1,75 bits/symbole.\nPremière inégalité égale (p=q) ; seconde égale (K=1).",
+      "steps": [
+        "Poids (1/2, 1/4, 1/8, 1/8) ; K=1. q=(1/2, 1/4, 1/8, 1/8) est positif et normalisé.",
+        "L=7/4 bits/symbole. Gibbs s'applique à p et q.",
+        "H≈1,75, L+log₂K≈1,75, L≈1,75 bits/symbole.",
+        "Première inégalité égale (p=q) ; seconde égale (K=1)."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-M02",
+      "answer": "Poids (1/2, 1/4, 1/4) ; K=1. q=(1/2, 1/4, 1/4) est positif et normalisé.\nL=7/4 bits/symbole. Gibbs s'applique à p et q.\nH≈1,5, L+log₂K≈1,75, L≈1,75 bits/symbole.\nPremière inégalité stricte (p≠q) ; seconde égale (K=1).",
+      "steps": [
+        "Poids (1/2, 1/4, 1/4) ; K=1. q=(1/2, 1/4, 1/4) est positif et normalisé.",
+        "L=7/4 bits/symbole. Gibbs s'applique à p et q.",
+        "H≈1,5, L+log₂K≈1,75, L≈1,75 bits/symbole.",
+        "Première inégalité stricte (p≠q) ; seconde égale (K=1)."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-M03",
+      "answer": "Poids (1/8, 1/8, 1/8, 1/8) ; K=1/2. q=(1/4, 1/4, 1/4, 1/4) est positif et normalisé.\nL=3 bits/symbole. Gibbs s'applique à p et q.\nH≈2, L+log₂K≈2, L≈3 bits/symbole.\nPremière inégalité égale (p=q) ; seconde stricte (K<1).",
+      "steps": [
+        "Poids (1/8, 1/8, 1/8, 1/8) ; K=1/2. q=(1/4, 1/4, 1/4, 1/4) est positif et normalisé.",
+        "L=3 bits/symbole. Gibbs s'applique à p et q.",
+        "H≈2, L+log₂K≈2, L≈3 bits/symbole.",
+        "Première inégalité égale (p=q) ; seconde stricte (K<1)."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-M04",
+      "answer": "Poids (1/4, 1/4, 1/8, 1/8) ; K=3/4. q=(1/3, 1/3, 1/6, 1/6) est positif et normalisé.\nL=5/2 bits/symbole. Gibbs s'applique à p et q.\nH≈1,90564, L+log₂K≈2,08496, L≈2,5 bits/symbole.\nPremière inégalité stricte (p≠q) ; seconde stricte (K<1).",
+      "steps": [
+        "Poids (1/4, 1/4, 1/8, 1/8) ; K=3/4. q=(1/3, 1/3, 1/6, 1/6) est positif et normalisé.",
+        "L=5/2 bits/symbole. Gibbs s'applique à p et q.",
+        "H≈1,90564, L+log₂K≈2,08496, L≈2,5 bits/symbole.",
+        "Première inégalité stricte (p≠q) ; seconde stricte (K<1)."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-M05",
+      "answer": "Poids (1/8, 1/8, 1/4) ; K=1/2. q=(1/4, 1/4, 1/2) est positif et normalisé.\nL=5/2 bits/symbole. Gibbs s'applique à p et q.\nH≈1,5, L+log₂K≈1,5, L≈2,5 bits/symbole.\nPremière inégalité égale (p=q) ; seconde stricte (K<1).",
+      "steps": [
+        "Poids (1/8, 1/8, 1/4) ; K=1/2. q=(1/4, 1/4, 1/2) est positif et normalisé.",
+        "L=5/2 bits/symbole. Gibbs s'applique à p et q.",
+        "H≈1,5, L+log₂K≈1,5, L≈2,5 bits/symbole.",
+        "Première inégalité égale (p=q) ; seconde stricte (K<1)."
+      ],
+      "criteria": [
+        "Poids, normalisation et calculs corrects.",
+        "Hypothèses et conclusion de la comparaison demandée."
+      ]
+    },
+    {
+      "id": "L53-P-D01",
+      "answer": "Alphabet fini d'au moins deux symboles, pᵢ>0 et Σpᵢ=1 ; code binaire à décodage unique de mots non vides.\nMcMillan : 0<K=Σ2^(−ℓᵢ)≤1. Gibbs : p et q=2^(−ℓᵢ)/K sont des distributions positives normalisées.\nConclusion H(S)≤L(c), en bits par symbole.",
+      "steps": [
+        "Alphabet fini d'au moins deux symboles, pᵢ>0 et Σpᵢ=1 ; code binaire à décodage unique de mots non vides.",
+        "McMillan : 0<K=Σ2^(−ℓᵢ)≤1. Gibbs : p et q=2^(−ℓᵢ)/K sont des distributions positives normalisées.",
+        "Conclusion H(S)≤L(c), en bits par symbole."
+      ],
+      "criteria": [
+        "Hypothèses et étapes correctes.",
+        "Conclusion ou contre-exemple justifiés."
+      ]
+    },
+    {
+      "id": "L53-P-D02",
+      "answer": "Les poids 2^(−ℓᵢ)>0 et K est leur somme positive.\nΣqᵢ=(1/K)Σ2^(−ℓᵢ)=1, chaque qᵢ>0.\nUn code préfixe incomplet peut laisser de la capacité (ex. 00,01 : K=1/2).",
+      "steps": [
+        "Les poids 2^(−ℓᵢ)>0 et K est leur somme positive.",
+        "Σqᵢ=(1/K)Σ2^(−ℓᵢ)=1, chaque qᵢ>0.",
+        "Un code préfixe incomplet peut laisser de la capacité (ex. 00,01 : K=1/2)."
+      ],
+      "criteria": [
+        "Hypothèses et étapes correctes.",
+        "Conclusion ou contre-exemple justifiés."
+      ]
+    },
+    {
+      "id": "L53-P-D03",
+      "answer": "log₂(2^(−ℓᵢ)/K)=−ℓᵢ−log₂K.\n−Σpᵢ(−ℓᵢ−log₂K)=Σpᵢℓᵢ+log₂K Σpᵢ.\nΣpᵢ=1 : L+log₂K. Le plus est indispensable.",
+      "steps": [
+        "log₂(2^(−ℓᵢ)/K)=−ℓᵢ−log₂K.",
+        "−Σpᵢ(−ℓᵢ−log₂K)=Σpᵢℓᵢ+log₂K Σpᵢ.",
+        "Σpᵢ=1 : L+log₂K. Le plus est indispensable."
+      ],
+      "criteria": [
+        "Hypothèses et étapes correctes.",
+        "Conclusion ou contre-exemple justifiés."
+      ]
+    },
+    {
+      "id": "L53-P-D04",
+      "answer": "H≤L+log₂K≤L. L=H implique égalité des deux étapes.\nGibbs impose p=q ; log₂K=0 impose K=1. Alors pᵢ=2^(−ℓᵢ).\nRéciproquement, si pᵢ=2^(−ℓᵢ), H=−Σpᵢ(−ℓᵢ)=L.",
+      "steps": [
+        "H≤L+log₂K≤L. L=H implique égalité des deux étapes.",
+        "Gibbs impose p=q ; log₂K=0 impose K=1. Alors pᵢ=2^(−ℓᵢ).",
+        "Réciproquement, si pᵢ=2^(−ℓᵢ), H=−Σpᵢ(−ℓᵢ)=L."
+      ],
+      "criteria": [
+        "Hypothèses et étapes correctes.",
+        "Conclusion ou contre-exemple justifiés."
+      ]
+    },
+    {
+      "id": "L53-P-D05",
+      "answer": "Atteindre H imposerait 1/3=2^(−ℓ) pour un entier positif ℓ, impossible car 3 n'est pas une puissance de 2.\nHuffman : 0,10,11 ; L=5/3 et H=log₂3≈1,58496. La moyenne est strictement plus grande.\nLe code de Huffman est optimal par son théorème, pas parce qu'il atteint H.",
+      "steps": [
+        "Atteindre H imposerait 1/3=2^(−ℓ) pour un entier positif ℓ, impossible car 3 n'est pas une puissance de 2.",
+        "Huffman : 0,10,11 ; L=5/3 et H=log₂3≈1,58496. La moyenne est strictement plus grande.",
+        "Le code de Huffman est optimal par son théorème, pas parce qu'il atteint H."
+      ],
+      "criteria": [
+        "Hypothèses et étapes correctes.",
+        "Conclusion ou contre-exemple justifiés."
+      ]
+    },
+    {
+      "id": "L53-P-N01",
+      "answer": "Hypothèses : pᵢ>0, Σpᵢ=1, code binaire à décodage unique, longueurs positives. McMillan : 0<K=Σ2^(−ℓᵢ)≤1.\nPoser qᵢ=2^(−ℓᵢ)/K ; qᵢ>0 et Σqᵢ=1.\nGibbs : H≤−Σpᵢlog₂qᵢ.\nDévelopper : −Σpᵢ(−ℓᵢ−log₂K)=L+log₂K car Σpᵢ=1.\nK≤1 donne log₂K≤0, donc H≤L+log₂K≤L. Égalité iff p=q et K=1, c'est-à-dire pᵢ=2^(−ℓᵢ).",
+      "steps": [
+        "Hypothèses : pᵢ>0, Σpᵢ=1, code binaire à décodage unique, longueurs positives. McMillan : 0<K=Σ2^(−ℓᵢ)≤1.",
+        "Poser qᵢ=2^(−ℓᵢ)/K ; qᵢ>0 et Σqᵢ=1.",
+        "Gibbs : H≤−Σpᵢlog₂qᵢ.",
+        "Développer : −Σpᵢ(−ℓᵢ−log₂K)=L+log₂K car Σpᵢ=1.",
+        "K≤1 donne log₂K≤0, donc H≤L+log₂K≤L. Égalité iff p=q et K=1, c'est-à-dire pᵢ=2^(−ℓᵢ)."
+      ],
+      "criteria": [
+        "1 pt : hypothèses, McMillan, normalisation et Gibbs.",
+        "1 pt : développement, signe, conclusion et égalité."
+      ]
+    },
+    {
+      "id": "L53-P-N02",
+      "answer": "(a) p uniforme et code 000,001,010,011. K=1/2, q uniforme, H=2, L=3, L+log₂K=2. Chaîne 2=2<3.\n(b) p=(1/2,1/4,1/8,1/8), code 00,01,10,11. K=1, q uniforme, H=7/4, L=2. Chaîne 7/4<2=2.\nLes deux conditions d'égalité sont indépendantes.",
+      "steps": [
+        "(a) p uniforme et code 000,001,010,011. K=1/2, q uniforme, H=2, L=3, L+log₂K=2. Chaîne 2=2<3.",
+        "(b) p=(1/2,1/4,1/8,1/8), code 00,01,10,11. K=1, q uniforme, H=7/4, L=2. Chaîne 7/4<2=2.",
+        "Les deux conditions d'égalité sont indépendantes."
+      ],
+      "criteria": [
+        "1 pt : exemple (a) et calculs.",
+        "1 pt : exemple (b) et calculs."
+      ]
+    },
+    {
+      "id": "L53-P-N03",
+      "answer": "L=1, H=2 et K=4×1/2=2. A et B distincts donnent tous deux 0.\nLe code n'est pas à décodage unique ; McMillan ne permet pas de déduire K≤1, donc le dernier maillon de la preuve échoue.\nRéparation : 00,01,10,11 ; K=1, L=2=H, les mots sont préfixes.",
+      "steps": [
+        "L=1, H=2 et K=4×1/2=2. A et B distincts donnent tous deux 0.",
+        "Le code n'est pas à décodage unique ; McMillan ne permet pas de déduire K≤1, donc le dernier maillon de la preuve échoue.",
+        "Réparation : 00,01,10,11 ; K=1, L=2=H, les mots sont préfixes."
+      ],
+      "criteria": [
+        "1 pt : calculs, collision et hypothèse.",
+        "1 pt : réparation et égalité."
+      ]
+    },
+    {
+      "id": "L54-P-F01",
+      "answer": "3²=9 blocs de 2 ; 3⁴=81 blocs de 4.\nChaque position a 3 choix. En général mⁿ mots de longueur n.",
+      "steps": [
+        "3²=9 blocs de 2 ; 3⁴=81 blocs de 4.",
+        "Chaque position a 3 choix. En général mⁿ mots de longueur n."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L54-P-F02",
+      "answer": "Indépendance : P(AAB)=4/5×4/5×1/5=16/125 ; P(BAA)=16/125.\nP(BBB)=(1/5)³=1/125.",
+      "steps": [
+        "Indépendance : P(AAB)=4/5×4/5×1/5=16/125 ; P(BAA)=16/125.",
+        "P(BBB)=(1/5)³=1/125."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L54-P-F03",
+      "answer": "L₃/3=11/12 bit/symbole.\nGain moyen 1−11/12=1/12 bit/symbole, hors métadonnées et reste.",
+      "steps": [
+        "L₃/3=11/12 bit/symbole.",
+        "Gain moyen 1−11/12=1/12 bit/symbole, hors métadonnées et reste."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L54-P-F04",
+      "answer": "H(S⁴)=4H(S)=28/5 bits/bloc.\nChaque bloc représente quatre symboles.",
+      "steps": [
+        "H(S⁴)=4H(S)=28/5 bits/bloc.",
+        "Chaque bloc représente quatre symboles."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L54-P-F05",
+      "answer": "4³=64 entrées.\n3 blocs complets et 1 symbole restant ; convenir d'un traitement du reste et informer le décodeur. La formule moyenne ne compte pas ce coût.",
+      "steps": [
+        "4³=64 entrées.",
+        "3 blocs complets et 1 symbole restant ; convenir d'un traitement du reste et informer le décodeur. La formule moyenne ne compte pas ce coût."
+      ],
+      "criteria": [
+        "Méthode : démarche et hypothèses correctes.",
+        "Résultat : calcul ou conclusion justifiés, avec unités si nécessaire."
+      ]
+    },
+    {
+      "id": "L54-P-M01",
+      "answer": "Grille AA,AB,BA,BB : (16/25, 4/25, 4/25, 1/25). Les produits sont indépendants et somment à 1.\nFusions : 1+4=5 ; 4+5=9 ; 9+16=25. Code possible AA=1, AB=011, BA=00, BB=010.\nL₂=39/25 bits/bloc ; L₂/2=39/50 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,72193. Accepter les ex æquo et orientations valides.",
+      "steps": [
+        "Grille AA,AB,BA,BB : (16/25, 4/25, 4/25, 1/25). Les produits sont indépendants et somment à 1.",
+        "Fusions : 1+4=5 ; 4+5=9 ; 9+16=25. Code possible AA=1, AB=011, BA=00, BB=010.",
+        "L₂=39/25 bits/bloc ; L₂/2=39/50 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,72193. Accepter les ex æquo et orientations valides."
+      ],
+      "criteria": [
+        "Grille et arbre de Huffman corrects.",
+        "Moyennes avec unités, comparaison."
+      ],
+      "figures": [
+        "L54-M1"
+      ]
+    },
+    {
+      "id": "L54-P-M02",
+      "answer": "Grille AA,AB,BA,BB : (25/64, 15/64, 15/64, 9/64). Les produits sont indépendants et somment à 1.\nFusions : 9+15=24 ; 15+24=39 ; 25+39=64. Code possible AA=0, AB=111, BA=10, BB=110.\nL₂=127/64 bits/bloc ; L₂/2=127/128 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,95443. Accepter les ex æquo et orientations valides.",
+      "steps": [
+        "Grille AA,AB,BA,BB : (25/64, 15/64, 15/64, 9/64). Les produits sont indépendants et somment à 1.",
+        "Fusions : 9+15=24 ; 15+24=39 ; 25+39=64. Code possible AA=0, AB=111, BA=10, BB=110.",
+        "L₂=127/64 bits/bloc ; L₂/2=127/128 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,95443. Accepter les ex æquo et orientations valides."
+      ],
+      "criteria": [
+        "Grille et arbre de Huffman corrects.",
+        "Moyennes avec unités, comparaison."
+      ],
+      "figures": [
+        "L54-M2"
+      ]
+    },
+    {
+      "id": "L54-P-M03",
+      "answer": "Grille AA,AB,BA,BB : (49/64, 7/64, 7/64, 1/64). Les produits sont indépendants et somment à 1.\nFusions : 1+7=8 ; 7+8=15 ; 15+49=64. Code possible AA=1, AB=011, BA=00, BB=010.\nL₂=87/64 bits/bloc ; L₂/2=87/128 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,54356. Accepter les ex æquo et orientations valides.",
+      "steps": [
+        "Grille AA,AB,BA,BB : (49/64, 7/64, 7/64, 1/64). Les produits sont indépendants et somment à 1.",
+        "Fusions : 1+7=8 ; 7+8=15 ; 15+49=64. Code possible AA=1, AB=011, BA=00, BB=010.",
+        "L₂=87/64 bits/bloc ; L₂/2=87/128 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,54356. Accepter les ex æquo et orientations valides."
+      ],
+      "criteria": [
+        "Grille et arbre de Huffman corrects.",
+        "Moyennes avec unités, comparaison."
+      ],
+      "figures": [
+        "L54-M3"
+      ]
+    },
+    {
+      "id": "L54-P-M04",
+      "answer": "Grille AA,AB,BA,BB : (9/64, 15/64, 15/64, 25/64). Les produits sont indépendants et somment à 1.\nFusions : 9+15=24 ; 15+24=39 ; 25+39=64. Code possible AA=110, AB=111, BA=10, BB=0.\nL₂=127/64 bits/bloc ; L₂/2=127/128 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,95443. Accepter les ex æquo et orientations valides.",
+      "steps": [
+        "Grille AA,AB,BA,BB : (9/64, 15/64, 15/64, 25/64). Les produits sont indépendants et somment à 1.",
+        "Fusions : 9+15=24 ; 15+24=39 ; 25+39=64. Code possible AA=110, AB=111, BA=10, BB=0.",
+        "L₂=127/64 bits/bloc ; L₂/2=127/128 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,95443. Accepter les ex æquo et orientations valides."
+      ],
+      "criteria": [
+        "Grille et arbre de Huffman corrects.",
+        "Moyennes avec unités, comparaison."
+      ],
+      "figures": [
+        "L54-M4"
+      ]
+    },
+    {
+      "id": "L54-P-M05",
+      "answer": "Grille AA,AB,BA,BB : (25/49, 10/49, 10/49, 4/49). Les produits sont indépendants et somment à 1.\nFusions : 4+10=14 ; 10+14=24 ; 24+25=49. Code possible AA=1, AB=011, BA=00, BB=010.\nL₂=87/49 bits/bloc ; L₂/2=87/98 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,86312. Accepter les ex æquo et orientations valides.",
+      "steps": [
+        "Grille AA,AB,BA,BB : (25/49, 10/49, 10/49, 4/49). Les produits sont indépendants et somment à 1.",
+        "Fusions : 4+10=14 ; 10+14=24 ; 24+25=49. Code possible AA=1, AB=011, BA=00, BB=010.",
+        "L₂=87/49 bits/bloc ; L₂/2=87/98 bits/symbole. Gain face à 1 bit/symbole. H(S)≈0,86312. Accepter les ex æquo et orientations valides."
+      ],
+      "criteria": [
+        "Grille et arbre de Huffman corrects.",
+        "Moyennes avec unités, comparaison."
+      ],
+      "figures": [
+        "L54-M5"
+      ]
+    },
+    {
+      "id": "L54-P-D01",
+      "answer": "Écrire −Σᵤ,ᵥ p(u)p(v)log₂[p(u)p(v)].\nLe logarithme du produit est la somme des deux logarithmes. Regrouper le premier terme : −Σᵤ p(u)log₂p(u) Σᵥp(v)=H(S).\nMême calcul pour le second : H(S²)=2H(S).",
+      "steps": [
+        "Écrire −Σᵤ,ᵥ p(u)p(v)log₂[p(u)p(v)].",
+        "Le logarithme du produit est la somme des deux logarithmes. Regrouper le premier terme : −Σᵤ p(u)log₂p(u) Σᵥp(v)=H(S).",
+        "Même calcul pour le second : H(S²)=2H(S)."
+      ],
+      "criteria": [
+        "Hypothèses, développement ou calcul correct.",
+        "Conclusion justifiée et unités/portée."
+      ]
+    },
+    {
+      "id": "L54-P-D02",
+      "answer": "Pour un bloc w, P(w)=Πⱼp(wⱼ). H(Sⁿ)=−Σ_w P(w)Σⱼlog₂p(wⱼ).\nLes sommes sont finies, donc échangeables. Pour j fixé, sommer toutes les autres positions donne Π_{k≠j}Σ_s p(s)=1.\nChaque position apporte H(S) ; n positions donnent nH(S).",
+      "steps": [
+        "Pour un bloc w, P(w)=Πⱼp(wⱼ). H(Sⁿ)=−Σ_w P(w)Σⱼlog₂p(wⱼ).",
+        "Les sommes sont finies, donc échangeables. Pour j fixé, sommer toutes les autres positions donne Π_{k≠j}Σ_s p(s)=1.",
+        "Chaque position apporte H(S) ; n positions donnent nH(S)."
+      ],
+      "criteria": [
+        "Hypothèses, développement ou calcul correct.",
+        "Conclusion justifiée et unités/portée."
+      ]
+    },
+    {
+      "id": "L54-P-D03",
+      "answer": "AA et BB ont chacun 1/2 ; AB et BA sont impossibles.\nSur le support positif des paires, H=1 bit/bloc ; H(S)=1 bit/symbole donc 2H(S)=2.\nLes tirages sont dépendants, donc la factorisation et l'additivité i.i.d. ne s'appliquent pas.",
+      "steps": [
+        "AA et BB ont chacun 1/2 ; AB et BA sont impossibles.",
+        "Sur le support positif des paires, H=1 bit/bloc ; H(S)=1 bit/symbole donc 2H(S)=2.",
+        "Les tirages sont dépendants, donc la factorisation et l'additivité i.i.d. ne s'appliquent pas."
+      ],
+      "criteria": [
+        "Hypothèses, développement ou calcul correct.",
+        "Conclusion justifiée et unités/portée."
+      ]
+    },
+    {
+      "id": "L54-P-D04",
+      "answer": "Pour chaque bloc positif, −log₂P(w)≤ℓ(w)<−log₂P(w)+1. Donc 2^(−ℓ(w))≤P(w).\nΣ_w2^(−ℓ(w))≤1 ; par la réciproque de Kraft, un code préfixe existe avec ces longueurs.\nMoyenner la borne stricte donne L< H(Sⁿ)+1. Huffman optimal ne coûte pas plus. Borne inférieure : H(Sⁿ)≤Lₙ.",
+      "steps": [
+        "Pour chaque bloc positif, −log₂P(w)≤ℓ(w)<−log₂P(w)+1. Donc 2^(−ℓ(w))≤P(w).",
+        "Σ_w2^(−ℓ(w))≤1 ; par la réciproque de Kraft, un code préfixe existe avec ces longueurs.",
+        "Moyenner la borne stricte donne L< H(Sⁿ)+1. Huffman optimal ne coûte pas plus. Borne inférieure : H(Sⁿ)≤Lₙ."
+      ],
+      "criteria": [
+        "Hypothèses, développement ou calcul correct.",
+        "Conclusion justifiée et unités/portée."
+      ]
+    },
+    {
+      "id": "L54-P-D05",
+      "answer": "H≤Lₙ/n<H+1/n. Pour garantir écart <0,02, il suffit de 1/n≤0,02, soit n≥50.\nn=50 ; 3⁵⁰ entrées dans une table complète. Ce choix est une garantie, pas nécessairement le plus petit n qui fonctionne réellement.",
+      "steps": [
+        "H≤Lₙ/n<H+1/n. Pour garantir écart <0,02, il suffit de 1/n≤0,02, soit n≥50.",
+        "n=50 ; 3⁵⁰ entrées dans une table complète. Ce choix est une garantie, pas nécessairement le plus petit n qui fonctionne réellement."
+      ],
+      "criteria": [
+        "Hypothèses, développement ou calcul correct.",
+        "Conclusion justifiée et unités/portée."
+      ]
+    },
+    {
+      "id": "L54-P-N01",
+      "answer": "Probabilités (49/64, 7/64, 7/64, 1/64). Fusions : 1+7=8 ; 7+8=15 ; 15+49=64 ; code AA=1, AB=011, BA=00, BB=010.\nL₂=87/64 bits/bloc, L₂/2=87/128 bit/symbole. H(S)≈0,54356≤L₂/2<1.\nAAAABAAB = AA|AA|BA|AB ; code 1|1|00|011, 7 bits pour cette attribution. Accepter une autre table de Huffman valide avec coût réel recalculé.",
+      "steps": [
+        "Probabilités (49/64, 7/64, 7/64, 1/64). Fusions : 1+7=8 ; 7+8=15 ; 15+49=64 ; code AA=1, AB=011, BA=00, BB=010.",
+        "L₂=87/64 bits/bloc, L₂/2=87/128 bit/symbole. H(S)≈0,54356≤L₂/2<1.",
+        "AAAABAAB = AA|AA|BA|AB ; code 1|1|00|011, 7 bits pour cette attribution. Accepter une autre table de Huffman valide avec coût réel recalculé."
+      ],
+      "criteria": [
+        "1 pt : probabilités et arbre optimal, coûts moyens.",
+        "1 pt : encodage réel, comparaison et unités."
+      ],
+      "figures": [
+        "L54-N1"
+      ]
+    },
+    {
+      "id": "L54-P-N02",
+      "answer": "Par indépendance, P(w)=Πⱼp(wⱼ) ; log du produit = somme. Dans H(Sⁿ), sommer les autres positions donne 1 ; chaque position apporte H(S). Donc H(Sⁿ)=nH(S).\nPour un bloc, H(Sⁿ)≤Lₙ par McMillan/Gibbs. Pour la borne supérieure (complément pédagogique), prendre ℓ(w)=⌈−log₂P(w)⌉, d'où Σ2^(−ℓ)≤ΣP=1 et L d'un code préfixe <H(Sⁿ)+1 ; Huffman est optimal.\nDiviser par n>0 : H(S)≤Lₙ/n<H(S)+1/n. Puis 1/n→0 ; par encadrement Lₙ/n→H(S). Table complète de mⁿ mots : coût de stockage croissant.",
+      "steps": [
+        "Par indépendance, P(w)=Πⱼp(wⱼ) ; log du produit = somme. Dans H(Sⁿ), sommer les autres positions donne 1 ; chaque position apporte H(S). Donc H(Sⁿ)=nH(S).",
+        "Pour un bloc, H(Sⁿ)≤Lₙ par McMillan/Gibbs. Pour la borne supérieure (complément pédagogique), prendre ℓ(w)=⌈−log₂P(w)⌉, d'où Σ2^(−ℓ)≤ΣP=1 et L d'un code préfixe <H(Sⁿ)+1 ; Huffman est optimal.",
+        "Diviser par n>0 : H(S)≤Lₙ/n<H(S)+1/n. Puis 1/n→0 ; par encadrement Lₙ/n→H(S). Table complète de mⁿ mots : coût de stockage croissant."
+      ],
+      "criteria": [
+        "1 pt : additivité et deux bornes justifiées.",
+        "1 pt : division, convergence et compromis."
+      ]
+    },
+    {
+      "id": "L54-P-N03",
+      "answer": "H(S)=1/2+2/4+3/8+3/8=7/4. Code 0,10,110,111 : L=H.\nPour les blocs i.i.d., H(S⁵)=5H=35/4. Concaténer cinq mots du code préfixe donne un code préfixe des blocs (décoder les cinq symboles), coût moyen 35/4 bits/bloc.\nLa borne inférieure interdit de faire mieux ; Huffman atteint la même moyenne 7/4 bits/symbole. Table complète 4⁵=1024 entrées. Aucun gain moyen, hors coûts annexes.",
+      "steps": [
+        "H(S)=1/2+2/4+3/8+3/8=7/4. Code 0,10,110,111 : L=H.",
+        "Pour les blocs i.i.d., H(S⁵)=5H=35/4. Concaténer cinq mots du code préfixe donne un code préfixe des blocs (décoder les cinq symboles), coût moyen 35/4 bits/bloc.",
+        "La borne inférieure interdit de faire mieux ; Huffman atteint la même moyenne 7/4 bits/symbole. Table complète 4⁵=1024 entrées. Aucun gain moyen, hors coûts annexes."
+      ],
+      "criteria": [
+        "1 pt : entropie, code et borne.",
+        "1 pt : construction de blocs, optimalité et coût de table."
+      ]
+    }
+  ]
+}
