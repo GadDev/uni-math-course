@@ -13,6 +13,7 @@ import {
   type HuffmanNode,
 } from '../lib/information-labs';
 import '../styles/information-labs.css';
+import EntropyDiagnostic from './EntropyDiagnostic';
 
 type Locale = 'fr' | 'en';
 type Lesson = 43 | 44 | 45 | 46 | 47 | 48 | 49;
@@ -1155,7 +1156,7 @@ const activities = {
   49: Huffman,
 };
 
-export default function InformationExplorer({
+function InformationModel({
   lesson,
   locale,
 }: {
@@ -1204,5 +1205,22 @@ export default function InformationExplorer({
         )}
       </p>
     </section>
+  );
+}
+
+export default function InformationExplorer({
+  lesson,
+  locale,
+}: {
+  lesson: Lesson;
+  locale: Locale;
+}) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return (
+    <>
+      <InformationModel lesson={lesson} locale={locale} />
+      {lesson === 48 && ready && <EntropyDiagnostic locale={locale} />}
+    </>
   );
 }
