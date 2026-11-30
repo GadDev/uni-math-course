@@ -1,7 +1,7 @@
 ---
 lessonId: L55
 locale: fr
-version: 1
+version: 2
 status: extended
 title: "LZW : construire un dictionnaire et encoder"
 summary: "Lire le plus long morceau connu, émettre son code et apprendre une nouvelle chaîne."
@@ -70,16 +70,18 @@ Avant d’avancer, demandez-vous : « wc existe-t-il déjà ? » Essayez aussi `
 
 ## Exercices progressifs et corrigés
 
-1. **Démarrage.** Avec `A=1, B=2`, encoder `AB`. Donnez aussi l’ajout.
-2. **Application.** Avec `A=1, N=2, S=3`, encoder `ANANAS` en montrant chaque décision.
-3. **Défi.** Avec `A=1`, encoder `AAAAAA`. Expliquer pourquoi certaines lectures n’émettent rien.
+**Travail sans aide.** Rédigez d'abord sur papier, puis ouvrez les corrections. Dans l'atelier, choisissez Entraînement examen avant de révéler la trace ; le résultat seul est vérifié automatiquement, pas votre raisonnement ni votre dictionnaire. Pour un nouveau défi, changez la graine ou le message.
+
+1. **Démarrage.** Avec `A=1, B=2`, encoder `AB`. Donnez le code émis, l'ajout, puis la sortie finale sans ajout.
+2. **Application.** Avec `A=1, B=2`, encoder `ABAABABA` sans consulter l'atelier. Tracez w, c, la présence de wc, le code émis et l'ajout ; indiquez les morceaux et la sortie finale.
+3. **Défi.** Avec `A=1`, encoder `AAAAAA`. Justifiez les lectures sans sortie et vérifiez le nombre d'ajouts par rapport au nombre de codes.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. `AB` est absent : émettre 1 et ajouter `AB=3`. À la fin, émettre 2. Résultat `1 2` ; aucun ajout après la fin.
-2. `AN` absent : 1, ajout `AN=4` ; `NA` absent : 2, ajout `NA=5` ; `AN` connu : aucune sortie ; `ANA` absent : 4, ajout `ANA=6` ; `AS` absent : 1, ajout `AS=7` ; fin : 3. Résultat `1 2 4 1 3`.
-3. Résultat `1 2 3`, morceaux `A · AA · AAA`. Les seuls ajouts sont `AA=2` et `AAA=3`. Quand la chaîne prolongée est connue, on continue sa lecture au lieu d’émettre trop tôt.
+1. `AB` absent : émettre 1, ajouter `AB=3`, repartir de B. À la fin émettre 2 sans ajout. Codes `1 2`.
+2. Codes : `1 2 1 3 6`. Trace (w, c ; sortie ; ajout) : `A, B ; 1 ; AB=3` → `B, A ; 2 ; BA=4` → `A, A ; 1 ; AA=5` → `A, B ; — ; —` → `AB, A ; 3 ; ABA=6` → `A, B ; — ; —` → `AB, A ; — ; —` → `ABA, fin ; 6 ; —`. Les morceaux émis sont A · B · A · AB · ABA. Vérifiez chaque prolongement sans sortie, l'ordre des numéros et la dernière émission sans ajout.
+3. Codes `1 2 3` ; morceaux `A · AA · AAA` ; ajouts `AA=2` et `AAA=3`. Une chaîne connue est prolongée sans émission ni ajout ; la vidange finale ne crée rien. Pour un message non vide dans ce modèle sans saturation, chaque émission sauf la dernière crée une entrée : deux ajouts pour trois codes.
 
 </details>
 
