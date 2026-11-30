@@ -146,7 +146,7 @@ export const pixelCopy = {
     algorithmLabel: 'Pseudo-code (sans flottants, additions dans la boucle)',
     traceTitle: 'Exemple guidé de (0, 0) à (5, 3)',
     traceIntro:
-      'Δx = 5, Δy = 3, D = 1 au départ. En cas d’égalité D = 0, cette convention choisit NE.',
+      'Δx = 5, Δy = 3, D = 1 au départ. Comme dans L33, D = 0 choisit E : de (0, 0) à (2, 1), le pixel intermédiaire est (1, 0).',
     traceX: 'Pixel tracé',
     traceD: 'D avant choix',
     traceChoice: 'Pas suivant',
@@ -191,7 +191,7 @@ export const pixelCopy = {
     algorithmLabel: 'Pseudocode (no floating-point; additions inside the loop)',
     traceTitle: 'Worked example from (0, 0) to (5, 3)',
     traceIntro:
-      'Δx = 5, Δy = 3 and the initial decision D = 1. This convention chooses NE when D = 0.',
+      'Δx = 5, Δy = 3 and the initial decision D = 1. As in L33, D = 0 selects E: from (0, 0) to (2, 1), the middle pixel is (1, 0).',
     traceX: 'Plotted pixel',
     traceD: 'D before choice',
     traceChoice: 'Next step',
@@ -277,7 +277,7 @@ export function bresenhamGentle(
       trace.push({ x, y, decision, move: 'END', nextDecision: null });
       break;
     }
-    const move = decision < 0 ? 'E' : 'NE';
+    const move = decision <= 0 ? 'E' : 'NE';
     const nextDecision = decision + (move === 'E' ? eastDelta : northEastDelta);
     trace.push({ x, y, decision, move, nextDecision });
     if (move === 'NE') y += 1;
