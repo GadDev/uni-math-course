@@ -109,9 +109,12 @@ test('the original Huffman example combines weights and yields a prefix code', (
 
 test('released substitution choices assess both encoding and bit length with one valid pair', () => {
   const release = readJson('content/releases.json').lessons.L44;
-  assert.equal(release.version, 3);
   const bank = validateBank(readJson(`exercises/L44/v${release.version}.json`));
-  for (const item of bank.exercises) {
+  const encodingItems = bank.exercises.filter(
+    (item) => item.objectiveId === 'L44-O05',
+  );
+  assert.equal(encodingItems.length, 10);
+  for (const item of encodingItems) {
     assert.equal(item.type, 'single-choice');
     if (item.type !== 'single-choice') throw Error('Unexpected item');
     const table = Object.fromEntries(

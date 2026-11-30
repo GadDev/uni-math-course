@@ -1,7 +1,7 @@
 ---
 lessonId: L44
 locale: en
-version: 2
+version: 3
 status: extended
 title: "Alphabets and substitution coding"
 summary: "Understand source coding with guided examples."
@@ -120,12 +120,26 @@ A validly defined function $c:S\to T^*$ does not automatically let us recover ev
 
 [L45](/en/lessons/L45/) explores this **decoding ambiguity**. Do not confuse “a function is well-defined” with “its inputs can be recovered without ambiguity”.
 
-## Check your understanding — with answers
+## Check your understanding — before revealing solutions
 
-1. **Question.** Does the word $xy$ belong to $S$ or $S^*$? **Answer.** $S^*$; $S$ contains individual symbols.
-2. **Question.** Compute $c(zz)$ using the PDF code. **Answer.** $011011$.
-3. **Question.** Find the length of $c(yxx)$. **Answer.** $2+1+1=4$ bits.
-4. **Question.** What is the difference between $c(x)$ and $c(xy)$? **Answer.** The first encodes one symbol; the second encodes a two-symbol word through concatenation.
+Write your calculations and justifications on paper before consulting the solutions. Check the result, steps and requested assumptions; this is self-assessment, not automatic marking.
+
+1. For the PDF code, give alphabets S and T and the signature of the basic encoding. Does $xy$ belong to $S$ or $S^*$?
+2. Compute $c(zz)$ using the PDF code. Write the two blocks before concatenating them, then give the encoding of the empty word.
+3. Find the length of $c(yxx)$.
+4. What is the difference between $c(x)$ and $c(xy)$?
+
+<details className="info-answer">
+<summary>Show solutions and criteria</summary>
+
+1. S contains x, y, z; T contains 0 and 1. The function is $c:S\to T^*$. The word $xy$ belongs to $S^*$, not S.
+2. $011011$: the two blocks are 011 | 011. The empty word encodes to the empty word.
+3. $2+1+1=4$ bits.
+4. The first encodes one symbol; the second encodes a two-symbol word through concatenation.
+
+</details>
+
+For further paper practice: [Chapter 4 workbook and solutions](/en/exercises/#chapter-04) (L43–L49, bilingual).
 
 **Next.** [L45](/en/lessons/L45/): decoding messages without ambiguity.
 

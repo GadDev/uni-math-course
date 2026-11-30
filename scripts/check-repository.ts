@@ -2,6 +2,7 @@
 import { readdir, readFile, stat, realpath } from 'node:fs/promises';
 import { resolve, dirname, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { printableChapters } from '../src/lib/printable-exercises.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ignored = new Set([
   '.git',
@@ -43,6 +44,14 @@ const inlineLink =
 const referenceLink = /!?\[([^\]\n]+)\]\[([^\]\n]*)\]/g;
 const labelKey = (text: string) =>
   text.trim().replace(/\s+/g, ' ').toLowerCase();
+const printableExerciseAnchors = new Set([
+  'main',
+  'revision-pdfs',
+  'revision-pdfs-title',
+  'how-to-use',
+  'printable-how-title',
+  ...printableChapters.flatMap(({ id }) => [id, `${id}-title`]),
+]);
 async function walk(path: string): Promise<string[]> {
   const files = [];
   for (const entry of await readdir(path, { withFileTypes: true })) {
@@ -216,6 +225,15 @@ export async function validateRepository(
         present = info;
       }
     }
+    const printableExerciseRoute = /^\/(fr|en)\/exercises\/$/.test(urlPath);
+    if (!present && printableExerciseRoute) {
+      const source = resolve(directory, 'src/pages/[locale]/exercises.astro');
+      const info = await exists(source);
+      if (info?.isFile()) {
+        dest = source;
+        present = info;
+      }
+    }
     if (!present && /^\/(fr|en)\/logic-workshop\/$/.test(urlPath)) {
       const source = resolve(
         directory,
@@ -247,8 +265,9 @@ export async function validateRepository(
     else if (!present) errors.push(location + 'missing link target: ' + target);
     else if (
       anchor &&
-      /^\.mdx?$/.test(extname(dest).toLowerCase()) &&
-      !documents.get(dest)?.anchors.has(anchor)
+      ((printableExerciseRoute && !printableExerciseAnchors.has(anchor)) ||
+        (/^\.mdx?$/.test(extname(dest).toLowerCase()) &&
+          !documents.get(dest)?.anchors.has(anchor)))
     )
       errors.push(location + 'missing heading anchor: ' + target);
   }
