@@ -26,7 +26,7 @@ const algorithm = [
   'for x from x0 to x1:',
   '    plot(x, y)',
   '    if x == x1: stop',
-  '    if D < 0:',
+  '    if D <= 0:',
   '        D = D + stepE       // E',
   '    else:',
   '        y = y + 1',
@@ -140,7 +140,7 @@ const algorithm = [
       <div
         class="advanced-formula"
         set:html={math(
-          'D<0:\\quad E=(x+1,y),\\quad D\\gets D+2\\Delta y',
+          'D\\le0:\\quad E=(x+1,y),\\quad D\\gets D+2\\Delta y',
           true,
         )}
       />
@@ -149,7 +149,7 @@ const algorithm = [
       <div
         class="advanced-formula"
         set:html={math(
-          'D\\ge0:\\quad NE=(x+1,y+1),\\quad D\\gets D+2(\\Delta y-\\Delta x)',
+          'D>0:\\quad NE=(x+1,y+1),\\quad D\\gets D+2(\\Delta y-\\Delta x)',
           true,
         )}
       />
