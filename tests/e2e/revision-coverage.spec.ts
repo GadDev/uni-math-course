@@ -15,7 +15,10 @@ for (const locale of ['fr', 'en']) {
       await expect(reference.getByRole('heading', { level: 2 })).toContainText(
         locale === 'fr' ? 'Information et codage' : 'Information and coding',
       );
-      await expect(reference.locator('.katex-mathml math')).toHaveCount(7);
+      await expect(reference.locator('.katex-mathml math')).toHaveCount(16);
+      await expect(
+        reference.getByRole('link', { name: /final/i }).first(),
+      ).toHaveAttribute('href', `/${locale}/training-exams/`);
       for (const link of await reference.locator('a').all()) {
         expect(
           (await request.get((await link.getAttribute('href'))!)).ok(),
