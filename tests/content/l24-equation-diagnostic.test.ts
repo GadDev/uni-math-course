@@ -61,7 +61,16 @@ test('zero coefficient, identities, contradictions and malformed syntax', () => 
   assert.equal(checkSolutionSet('2x+3=2x+3', 'all'), true);
   assert.equal(checkSolutionSet('2x+3=2x+4', 'none'), true);
   assert.equal(checkSolutionSet('2x+3=2x+4', 'all'), false);
-  for (const value of ['x=1/0', 'x/x=1', 'x^2=1', 'x==2', 'x=1+-2', 'x=Infinity', 'x=1e2', 'x=']) {
+  for (const value of [
+    'x=1/0',
+    'x/x=1',
+    'x^2=1',
+    'x==2',
+    'x=1+-2',
+    'x=Infinity',
+    'x=1e2',
+    'x=',
+  ]) {
     assert.equal(parseCondition(value), null);
   }
 });

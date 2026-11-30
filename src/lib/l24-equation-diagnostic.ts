@@ -66,9 +66,7 @@ export function parseCondition(raw: string): Condition | null {
   if (!match) return null;
   const left = affine(match[1]!);
   const right = affine(match[3]!);
-  return left && right
-    ? { left, right, relation: match[2] as Relation }
-    : null;
+  return left && right ? { left, right, relation: match[2] as Relation } : null;
 }
 
 type Solution =
@@ -92,8 +90,7 @@ function solution(condition: Condition): Solution {
   const sign = a.n < 0n ? -1n : 1n;
   return {
     kind: 'root',
-    relation:
-      sign < 0n ? reverse[condition.relation] : condition.relation,
+    relation: sign < 0n ? reverse[condition.relation] : condition.relation,
     bound: { n: sign * b.n * a.d, d: sign * b.d * a.n },
   };
 }
@@ -114,10 +111,7 @@ export type Verdict =
 
 /** Check the first submitted change in solution set, not the student's
  * unobserved operation. All conditions have the fixed domain R. */
-export function checkEquationStep(
-  previous: string,
-  proposed: string,
-): Verdict {
+export function checkEquationStep(previous: string, proposed: string): Verdict {
   const before = parseCondition(previous);
   const after = parseCondition(proposed);
   if (!before || !after) return { correct: false, reason: 'format' };
@@ -153,8 +147,7 @@ export function checkEquationStep(
     equal(side.a, one) && side.b.n === 0n && other.a.n === 0n;
   const finished =
     next.kind === 'root'
-      ? isolated(after.left, after.right) ||
-        isolated(after.right, after.left)
+      ? isolated(after.left, after.right) || isolated(after.right, after.left)
       : after.left.a.n === 0n && after.right.a.n === 0n;
   return { correct: true, finished };
 }

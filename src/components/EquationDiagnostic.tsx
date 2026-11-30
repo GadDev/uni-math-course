@@ -101,7 +101,10 @@ export default function EquationDiagnostic({ locale }: { locale: Locale }) {
       aria-labelledby={id}
     >
       <h3 id={id}>
-        {t('Atelier : transformer sans perdre de solutions', 'Workshop: transform without losing solutions')}
+        {t(
+          'Atelier : transformer sans perdre de solutions',
+          'Workshop: transform without losing solutions',
+        )}
       </h3>
       <p>
         {t(
@@ -164,7 +167,10 @@ export default function EquationDiagnostic({ locale }: { locale: Locale }) {
               }}
             />
             <div className="method-actions">
-              <button type="submit" disabled={!answer.trim() || steps.length >= 20}>
+              <button
+                type="submit"
+                disabled={!answer.trim() || steps.length >= 20}
+              >
                 {t('Vérifier cette ligne', 'Check this line')}
               </button>
               <button
@@ -186,12 +192,22 @@ export default function EquationDiagnostic({ locale }: { locale: Locale }) {
               )}
             </p>
             {steps.length >= 20 && (
-              <p>{t('Limite de 20 lignes : recommencez.', '20-line limit: restart.')}</p>
+              <p>
+                {t(
+                  'Limite de 20 lignes : recommencez.',
+                  '20-line limit: restart.',
+                )}
+              </p>
             )}
           </form>
         )}
         {finished && constantCase && !complete && (
-          <form onSubmit={(event) => { event.preventDefault(); finishSet(); }}>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              finishSet();
+            }}
+          >
             <label htmlFor={id + '-set'}>
               {t('Ensemble de solutions', 'Solution set')}
             </label>
@@ -200,7 +216,9 @@ export default function EquationDiagnostic({ locale }: { locale: Locale }) {
               value={setAnswerKind}
               onChange={(event) => {
                 const value = event.currentTarget.value;
-                setSetAnswerKind(value === 'all' || value === 'none' ? value : '');
+                setSetAnswerKind(
+                  value === 'all' || value === 'none' ? value : '',
+                );
               }}
             >
               <option value="">{t('Choisir…', 'Choose…')}</option>
@@ -225,8 +243,14 @@ export default function EquationDiagnostic({ locale }: { locale: Locale }) {
             </p>
             <p>
               {assisted
-                ? t('Parcours avec aide ou nouvelle tentative.', 'Path with help or a retry.')
-                : t('Parcours sans indice ni erreur soumise.', 'Path without hints or submitted errors.')}
+                ? t(
+                    'Parcours avec aide ou nouvelle tentative.',
+                    'Path with help or a retry.',
+                  )
+                : t(
+                    'Parcours sans indice ni erreur soumise.',
+                    'Path without hints or submitted errors.',
+                  )}
             </p>
           </div>
         )}

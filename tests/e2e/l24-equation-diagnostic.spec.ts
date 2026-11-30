@@ -32,7 +32,11 @@ for (const locale of ['fr', 'en'] as const) {
     await input.fill('x<-2');
     await input.press('Enter');
     await expect(status).toContainText(fr ? 'borne' : 'boundary');
-    await lab.getByRole('button', { name: fr ? 'Indice de transformation' : 'Transformation hint' }).click();
+    await lab
+      .getByRole('button', {
+        name: fr ? 'Indice de transformation' : 'Transformation hint',
+      })
+      .click();
     await expect(lab.locator('[data-equation-complete]')).toHaveCount(0);
     await input.fill('x<=-2');
     await input.press('Enter');
@@ -41,9 +45,13 @@ for (const locale of ['fr', 'en'] as const) {
     await input.fill('0=1');
     await input.press('Enter');
     await lab.getByRole('combobox').nth(1).selectOption('none');
-    await lab.getByRole('button', { name: fr ? 'Vérifier S' : 'Check S' }).click();
+    await lab
+      .getByRole('button', { name: fr ? 'Vérifier S' : 'Check S' })
+      .click();
     await expect(lab.locator('[data-equation-complete]')).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
     await page.emulateMedia({ media: 'print' });
     await expect(lab).toBeHidden();
   });
