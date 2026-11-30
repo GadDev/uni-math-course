@@ -176,7 +176,7 @@ test('new banks cover all six objectives, preserve bilingual feedback, and keep 
       'Un numéro associé à la chaîne BA',
       '2',
       'w devient AB ; aucune sortie ni ajout',
-      'ABA=5',
+      'Émettre 3 ; ajouter ABA=5',
       'Sortie 2 ; aucun ajout',
       '1 2 1 ; ajouts AB=3 et BA=4',
     ],
@@ -185,13 +185,13 @@ test('new banks cover all six objectives, preserve bilingual feedback, and keep 
       'A puis B, donnant AB',
       'A?=3',
       'NA=6',
-      'AB=3 complète ; B?=4 en attente',
+      'AB=3, BA=4, AA=5 ; AB?=6',
       'La laisser incomplète, hors des entrées complètes',
     ],
     [
       '5 uniquement',
       'AB + A = ABA',
-      'ABABABA',
+      'BBBBBB',
       'Non : aucun morceau précédent',
       'Décoder puis réencoder avec le même dictionnaire initial',
       'LZW coûte 32 bits, soit 8 bits de plus',
@@ -243,4 +243,71 @@ test('released ABA question matches final-flush behavior and preserves its archi
       e.answer,
     ]),
   );
+});
+
+test('independent practice traces match the existing LZW engine', () => {
+  const encoded = encodeLzw('ABAABABA', 'AB');
+  assert.deepEqual(encoded.codes, [1, 2, 1, 3, 6]);
+  assert.deepEqual(
+    encoded.steps.flatMap((s) => (s.added ? [s.added] : [])),
+    [
+      { code: 3, word: 'AB' },
+      { code: 4, word: 'BA' },
+      { code: 5, word: 'AA' },
+      { code: 6, word: 'ABA' },
+    ],
+  );
+  assert.equal(encoded.steps.at(-1)!.added, null);
+  assert.equal(decodeLzw(encoded.codes, 'AB').message, 'ABAABABA');
+  const ordinary = decodeLzw([1, 2, 1, 3], 'AB');
+  assert.equal(ordinary.message, 'ABAAB');
+  assert.deepEqual(ordinary.steps.at(-1)!.added, { code: 5, word: 'AA' });
+  assert.deepEqual(ordinary.steps.at(-1)!.pending, { code: 6, word: 'AB?' });
+  assert.deepEqual(encodeLzw(ordinary.message, 'AB').codes, [1, 2, 1, 3]);
+  const special = decodeLzw([2, 3, 4], 'AB');
+  assert.equal(special.message, 'BBBBBB');
+  assert.equal(special.steps.filter((s) => s.special).length, 2);
+  assert.deepEqual(special.steps.at(-1)!.pending, { code: 5, word: 'BBB?' });
+  assert.deepEqual(encodeLzw(special.message, 'AB').codes, [2, 3, 4]);
+  assert.throws(() => decodeLzw([1, 4], 'AB'));
+  // Successful reconstruction alone does not establish a greedy encoding.
+  const noncanonical = decodeLzw([1, 1, 1], 'AB');
+  assert.equal(noncanonical.message, 'AAA');
+  assert.deepEqual(encodeLzw(noncanonical.message, 'AB').codes, [1, 3]);
+  assert.notDeepEqual(
+    encodeLzw(noncanonical.message, 'AB').codes,
+    noncanonical.codes,
+  );
+});
+
+test('revised LZW banks preserve historical identities and use all six objectives', () => {
+  for (const [id, oldVersion, newVersion] of [
+    ['L55', 2, 3],
+    ['L56', 1, 2],
+    ['L57', 2, 3],
+  ] as const) {
+    const old = JSON.parse(
+      readFileSync(`exercises/${id}/v${oldVersion}.json`, 'utf8'),
+    );
+    const revised = JSON.parse(
+      readFileSync(`exercises/${id}/v${newVersion}.json`, 'utf8'),
+    );
+    assert.equal(revised.exercises.length, 6);
+    assert.deepEqual(
+      revised.exercises.map((e: { id: string; answer: string }) => [
+        e.id,
+        e.answer,
+      ]),
+      old.exercises.map((e: { id: string; answer: string }) => [
+        e.id,
+        e.answer,
+      ]),
+    );
+    assert.equal(
+      new Set(
+        revised.exercises.map((e: { objectiveId: string }) => e.objectiveId),
+      ).size,
+      6,
+    );
+  }
 });
