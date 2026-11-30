@@ -304,7 +304,7 @@ export const cheatSheetCopy = {
     title: 'Fiche mémo : notations et méthodes',
     kicker: 'À GARDER SOUS LA MAIN',
     intro:
-      'Logique, ensembles, notation sigma, droites, pixels, régression, fonctions et dérivées : méthodes bilingues avec exemples.',
+      'Logique, ensembles, notation sigma, droites, pixels, régression, fonctions, dérivées et information : méthodes bilingues avec exemples.',
     contents: 'Accès rapide',
     symbol: 'Symbole',
     english: 'Anglais',
@@ -357,7 +357,7 @@ export const cheatSheetCopy = {
     title: 'Math cheat sheet: symbols and methods',
     kicker: 'KEEP THIS HANDY',
     intro:
-      'Logic, sets, Sigma, lines, pixels, regression, functions and derivatives: bilingual formulas, methods and examples.',
+      'Logic, sets, Sigma, lines, pixels, regression, functions, derivatives and information: bilingual formulas, methods and examples.',
     contents: 'Jump to a section',
     symbol: 'Symbol',
     english: 'English',
