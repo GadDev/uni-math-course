@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { centredSums, observations, residualTable } from '../lib/geometry-labs';
 import type { Locale } from '../lib/i18n';
+import RegressionDiagnostic from './RegressionDiagnostic';
 import { format, NumberControl, Plot } from './GeometryLabPrimitives';
 import '../styles/geometry-labs.css';
 
@@ -164,7 +165,7 @@ function View({
   );
 }
 
-export default function RegressionExplorer({ locale }: { locale: Locale }) {
+function RegressionModel({ locale }: { locale: Locale }) {
   const fr = locale === 'fr';
   const id = useId();
   const [ready, setReady] = useState(false);
@@ -267,5 +268,14 @@ export default function RegressionExplorer({ locale }: { locale: Locale }) {
         <View m={bestM} p={bestP} anchored fr={fr} id={`${id}-print`} />
       </div>
     </section>
+  );
+}
+
+export default function RegressionExplorer({ locale }: { locale: Locale }) {
+  return (
+    <>
+      <RegressionModel locale={locale} />
+      <RegressionDiagnostic locale={locale} />
+    </>
   );
 }
