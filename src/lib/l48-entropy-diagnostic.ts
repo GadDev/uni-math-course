@@ -68,6 +68,14 @@ export const entropyChallenges: Challenge[] = [
     denominator: 4,
     allowZero: false,
   },
+  {
+    id: 'L48-DIAG-06',
+    numerators: [1, 1, 1],
+    denominator: 3,
+    allowZero: false,
+    code: { x: '00', y: '01', z: '10' },
+    message: 'xyzx',
+  },
 ];
 
 export const symbols = 'xyzwv';
@@ -197,6 +205,13 @@ export function entropySteps(challenge: Challenge): Step[] {
     );
   }
 
+  choice(
+    'info-unit',
+    copy('Unité de I(s) pour p(s) > 0', 'Unit of I(s) for p(s) > 0'),
+    'bits',
+    units,
+    copy('I(s) mesure la surprise d’un événement individuel.', 'I(s) measures the surprise of an individual event.'),
+  );
   number(
     'entropy',
     copy('Entropie H(S)', 'Entropy H(S)'),
@@ -217,6 +232,13 @@ export function entropySteps(challenge: Challenge): Step[] {
       copy('Longueur moyenne L(c)', 'Mean code length L(c)'),
       averageLength(ps, Object.values(code).map((w) => w.length)),
       copy('Pondérez les longueurs des mots codes, pas les logarithmes.', 'Weight the codeword lengths, not the logarithms.'),
+    );
+    choice(
+      'length-unit',
+      copy('Unité de L(c)', 'Unit of L(c)'),
+      'per-symbol',
+      units,
+      copy('L est une moyenne pondérée par symbole source.', 'L is a weighted mean per source symbol.'),
     );
     number(
       'message-length',

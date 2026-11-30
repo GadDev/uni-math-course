@@ -23,7 +23,9 @@ test('dyadic contributions, entropy, mean length and total length', () => {
     ['entropy', '15/8'],
     ['length', '17/8'],
     ['message-length', '16'],
+    ['info-unit', 'bits'],
     ['entropy-unit', 'per-symbol'],
+    ['length-unit', 'per-symbol'],
     ['message-unit', 'bits'],
   ])
     assert.equal(checkEntropyStep(stage(0, id!), answer!), 'correct', id);
@@ -41,6 +43,11 @@ test('rounding policy and distinction between H and L', () => {
   assert.equal(checkEntropyStep(stage(1, 'entropy'), '0.92'), 'different');
   assert.equal(checkEntropyStep(stage(1, 'length'), '1'), 'correct');
   assert.equal(checkEntropyStep(stage(1, 'message-length'), '4'), 'correct');
+  assert.equal(checkEntropyStep(stage(5, 'weighted-x'), '0,5283'), 'correct');
+  assert.equal(checkEntropyStep(stage(5, 'entropy'), '1,5849'), 'different');
+  assert.equal(checkEntropyStep(stage(5, 'entropy'), '1,5850'), 'correct');
+  assert.equal(checkEntropyStep(stage(5, 'length'), '2'), 'correct');
+  assert.equal(checkEntropyStep(stage(5, 'message-length'), '8'), 'correct');
 });
 
 test('zero extension and invalid distributions', () => {

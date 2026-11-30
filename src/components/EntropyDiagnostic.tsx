@@ -211,6 +211,9 @@ export default function EntropyDiagnostic({ locale }: { locale: Locale }) {
                 ? t('Distribution invalide : on ne calcule pas H.', 'Invalid distribution: do not calculate H.')
                 : t('H dépend des probabilités, L dépend aussi du code, et la longueur totale dépend du message.', 'H depends on probabilities, L also depends on the code, and total length depends on the message.')}
             </p>
+            {index === 5 && (
+              <p>{t('Trois contributions affichées à 0,5283 donnent 1,5849 ; la somme non arrondie vaut environ 1,5850.', 'Three contributions displayed as 0.5283 sum to 1.5849; the unrounded sum is approximately 1.5850.')}</p>
+            )}
             <p>{t('Justifiez chaque calcul sur papier. Les réponses seules ne prouvent pas la méthode.', 'Justify each calculation on paper. Answers alone do not prove the method.')}</p>
             <p>
               {assisted
