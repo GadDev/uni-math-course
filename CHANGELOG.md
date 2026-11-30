@@ -2,6 +2,15 @@
 
 Application release notes are maintained by Release Please. The [pre-automation history](docs/releases/PRE_AUTOMATION.md) preserves the original manual notes; those notes were not versioned application releases.
 
+## [0.24.1](https://github.com/GadDev/uni-math-course/compare/v0.24.0...v0.24.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **content:** align L43 L46 L47 exercises with learning objectives ([#236](https://github.com/GadDev/uni-math-course/issues/236)) ([55e1f32](https://github.com/GadDev/uni-math-course/commit/55e1f322cf85243f5a6517b558e0fc01fce90448))
+* **content:** align substitution decoding entropy and Huffman objectives ([#237](https://github.com/GadDev/uni-math-course/issues/237)) ([e9c5555](https://github.com/GadDev/uni-math-course/commit/e9c5555a78d529d4553603bfbd8386c2bf69e437))
+* **content:** strengthen L50–L54 independent proof practice ([#238](https://github.com/GadDev/uni-math-course/issues/238)) ([88472da](https://github.com/GadDev/uni-math-course/commit/88472da8d8e9ae35174c4bfa4185a1be556f4359))
+
 ## [0.24.0](https://github.com/GadDev/uni-math-course/compare/v0.23.0...v0.24.0) (2026-11-30)
 
 
