@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { bresenham } from '../../src/lib/geometry-labs.ts';
 import {
   bresenhamExample,
   bresenhamGentle,
@@ -42,7 +43,7 @@ test('screen pixel conversion flips vertical axis and scales both coordinates', 
   assert.match(pixelCopy.en.bresScope, /0 ≤ Δy ≤ Δx/);
 });
 
-test('Bresenham integer decision trace follows the requested E/NE convention', () => {
+test('Bresenham integer decision trace follows the lesson and workshop midpoint convention', () => {
   assert.deepEqual(
     bresenhamExample.map(({ x, y }) => [x, y]),
     [
@@ -67,10 +68,18 @@ test('Bresenham integer decision trace follows the requested E/NE convention', (
     bresenhamGentle(0, 0, 2, 1).map(({ x, y }) => [x, y]),
     [
       [0, 0],
-      [1, 1],
+      [1, 0],
       [2, 1],
     ],
   );
+  for (let dx = 1; dx <= 12; dx += 1) {
+    for (let dy = 0; dy <= dx; dy += 1) {
+      assert.deepEqual(
+        bresenhamGentle(0, 0, dx, dy).map(({ x, y }) => [x, y]),
+        bresenham(dx, dy)!.map(({ x, y }) => [x, y]),
+      );
+    }
+  }
   assert.throws(() => bresenhamGentle(0, 0, 1, 3), RangeError);
   assert.throws(() => bresenhamGentle(0.5, 0, 2, 1), RangeError);
   assert.throws(() => bresenhamGentle(1, 1, 1, 1), RangeError);

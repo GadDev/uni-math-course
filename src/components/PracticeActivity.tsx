@@ -1236,9 +1236,20 @@ export default function PracticeActivity({
                   <Tex text={result.explanation[locale] ?? ''} />
                 </p>
                 {!result.correct && (
-                  <p className="pp-retry-hint">
-                    <Tex text={exercise.hint[locale] ?? ''} />
-                  </p>
+                  <>
+                    <p className="pp-note">
+                      {exercise.type === 'truth-table'
+                        ? locale === 'fr'
+                          ? 'Les lignes incorrectes sont repérées, mais les calculs intermédiaires ne sont pas fournis : la première erreur de raisonnement ne peut pas être déterminée.'
+                          : 'Incorrect rows are identified, but intermediate calculations are not provided: the first reasoning error cannot be determined.'
+                        : locale === 'fr'
+                          ? 'Votre choix seul ne permet pas de déterminer la première erreur de raisonnement.'
+                          : 'Your choice alone cannot establish the first reasoning error.'}
+                    </p>
+                    <p className="pp-retry-hint">
+                      <Tex text={exercise.hint[locale] ?? ''} />
+                    </p>
+                  </>
                 )}
                 {nextCore && exercises.indexOf(nextCore) < current && (
                   <p className="pp-note">{t.remaining(coreRemaining.length)}</p>
