@@ -247,7 +247,9 @@ export default function TrainingExam({
               : 'Assessed lessons (selected topics): '}
             {[
               ...new Set(
-                exam.questions.flatMap((q) => q.assessedLessons ?? [q.lessonId]),
+                exam.questions.flatMap(
+                  (q) => q.assessedLessons ?? [q.lessonId],
+                ),
               ),
             ]
               .sort()
@@ -329,7 +331,8 @@ export default function TrainingExam({
                 {progressCopy[locale].activitySessionOnly}
               </p>
               <h3>{t.reviewPlan}</h3>
-              {result.score === result.total && (!constructed || (assessed && manualScore === manualMaximum)) ? (
+              {result.score === result.total &&
+              (!constructed || (assessed && manualScore === manualMaximum)) ? (
                 <p>{t.mastered}</p>
               ) : (
                 <ul>
@@ -572,7 +575,9 @@ export default function TrainingExam({
                                 >
                                   <option value="">{paper.choose}</option>
                                   <option value="yes">{paper.achieved}</option>
-                                  <option value="no">{paper.notAchieved}</option>
+                                  <option value="no">
+                                    {paper.notAchieved}
+                                  </option>
                                 </select>
                               </label>
                             );

@@ -355,7 +355,6 @@ test('Chapter 3 numerical keys agree with finite differences and tangent inciden
     );
 });
 
-
 test('C04: fixed paper covers all fifteen lessons without selected responses', () => {
   const exam = JSON.parse(
     readFileSync('exercises/exams/C04/v1.json', 'utf8'),
@@ -399,7 +398,9 @@ test('C04: fixed paper covers all fifteen lessons without selected responses', (
   assert.equal(gradeExam(exam, {}).score, 0);
   assert.equal(parseExamResponses(projection, { 'C04-M01-Q01': ['a'] }), null);
   assert.equal(
-    parseExamResponses(projection, { 'C04-M01-Q01': { width: '3', manual: '1' } }),
+    parseExamResponses(projection, {
+      'C04-M01-Q01': { width: '3', manual: '1' },
+    }),
     null,
   );
   const field = (n: number, id: string) => {
@@ -420,8 +421,13 @@ test('C04: fixed paper covers all fifteen lessons without selected responses', (
   };
   assert.equal(Number(field(4, 'cost')), huffman([6, 4, 3, 3]));
   assert.ok(equivalentNumber(field(8, 'block'), huffman([9, 3, 3, 1]) + '/16'));
-  assert.ok(equivalentNumber(field(8, 'symbol'), huffman([9, 3, 3, 1]) + '/32'));
-  const dictionary = new Map([['A', 1], ['B', 2]]);
+  assert.ok(
+    equivalentNumber(field(8, 'symbol'), huffman([9, 3, 3, 1]) + '/32'),
+  );
+  const dictionary = new Map([
+    ['A', 1],
+    ['B', 2],
+  ]);
   let phrase = '';
   const codes: number[] = [];
   for (const symbol of 'ABBAABBA') {

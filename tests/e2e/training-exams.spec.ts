@@ -338,7 +338,6 @@ test('grading rejects cross-origin, foreign owner, stale version, extra fields a
   expect(result.headers()['cache-control']).toBe('private, no-store');
 });
 
-
 for (const locale of ['fr', 'en']) {
   test(`C04 constructed paper, deferred rubric and separate marks (${locale})`, async ({
     page,
@@ -365,7 +364,9 @@ for (const locale of ['fr', 'en']) {
         await page.locator(`input[name="${q.id}-${f.id}"]`).fill(f.answer);
     }
     await page.reload();
-    await expect(page.locator('input[name="C04-M01-Q01-width"]')).toHaveValue('3');
+    await expect(page.locator('input[name="C04-M01-Q01-width"]')).toHaveValue(
+      '3',
+    );
     await page
       .getByRole('button', { name: /Terminer et corriger|Finish and mark/ })
       .click();
