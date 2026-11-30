@@ -21,13 +21,13 @@ const text = {
         title: 'Aide-mémoire pas à pas',
         badge: 'Commencer ici',
         description:
-          'Pour reprendre les bases : lire les symboles et les sommes Σ, développer, factoriser, calculer une dérivée et trouver une tangente. Avec des exemples détaillés et des schémas.',
+          'Pour reprendre les bases : lire les symboles et les sommes Σ, développer, factoriser, calculer une dérivée et trouver une tangente. Avec des exemples guidés, des schémas et une première trace LZW.',
       },
       companion: {
         title: 'Compagnon d’examen',
         badge: 'Retrouver une méthode',
         description:
-          'Un document de référence pour les quatre chapitres : logique et ensembles, droites, fonctions et théorie de l’information. Formules, méthodes et exemples corrigés.',
+          'Un document de référence pour les quatre chapitres : logique et ensembles, droites, fonctions et théorie de l’information. Index par tâche, exemples corrigés et traces LZW (pp. 44–45).',
       },
     },
   },
@@ -45,23 +45,23 @@ const text = {
         title: 'Step-by-step revision guide',
         badge: 'Start here',
         description:
-          'Revisit the basics: reading symbols and sums Σ, expanding, factorising, calculating a derivative and finding a tangent. Includes detailed examples and diagrams.',
+          'Revisit the basics: reading symbols and sums Σ, expanding, factorising, calculating a derivative and finding a tangent. Includes worked examples, diagrams and a first LZW trace.',
       },
       companion: {
         title: 'Exam companion',
         badge: 'Look up a method',
         description:
-          'A reference covering the four chapters: logic and sets, lines, functions and information theory. Formulas, methods and worked examples.',
+          'A reference covering the four chapters: logic and sets, lines, functions and information theory. Includes a task index, worked examples and LZW traces (pp. 44–45).',
       },
     },
   },
 }[locale];
 const documents = [
-  { id: 'guide' as const, filename: 'aide_memoire_maths_fr.pdf', pages: 22 },
+  { id: 'guide' as const, filename: 'aide_memoire_maths_fr.pdf', pages: 23 },
   {
     id: 'companion' as const,
     filename: 'compagnon_examen_maths_fr.pdf',
-    pages: 43,
+    pages: 45,
   },
 ].map((document) => ({
   ...document,

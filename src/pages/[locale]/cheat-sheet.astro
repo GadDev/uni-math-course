@@ -244,6 +244,33 @@ const math = (value: string, displayMode = false) =>
           </div>
         </div>
         <p class="cheat-sheet-equivalence-note">{text.equivalenceNote}</p>
+        <h4>
+          {locale === 'fr'
+            ? 'Reconstruire une formule'
+            : 'Reconstruct a formula'}
+        </h4>
+        <p>
+          {locale === 'fr'
+            ? 'Pour chaque ligne vraie, écrivez un ET des variables, en niant celles qui valent 0. Réunissez les lignes par OU. Avec seulement OU et NON, remplacez U ∧ V par ¬(¬U ∨ ¬V). Si aucune ligne n’est vraie, utilisez ¬(A ∨ ¬A).'
+            : 'For each true row, AND the variables, negating those set to 0. Join the rows with OR. With only OR and NOT, replace U ∧ V with ¬(¬U ∨ ¬V). If no row is true, use ¬(A ∨ ¬A).'}
+        </p>
+        <p>
+          <a href={`/${locale}/logic-workshop/`}>
+            {locale === 'fr' ? 'Atelier de logique' : 'Logic workshop'}
+          </a>
+          ·
+          <a href={`/${locale}/lessons/L16/`}>
+            {locale === 'fr'
+              ? 'Quantificateurs bornés (L16)'
+              : 'Bounded quantifiers (L16)'}
+          </a>
+          ·
+          <a href={`/${locale}/lessons/L17/`}>
+            {locale === 'fr'
+              ? 'Ordre des quantificateurs (L17)'
+              : 'Quantifier order (L17)'}
+          </a>
+        </p>
       </div>
     </section>
 
@@ -669,6 +696,19 @@ const math = (value: string, displayMode = false) =>
       </div>
 
       <LineExtras locale={locale} />
+      <p>
+        <a href={`/${locale}/lessons/L24/`}>
+          {locale === 'fr'
+            ? 'Équations et inéquations (L24)'
+            : 'Equations and inequalities (L24)'}
+        </a>
+        ·
+        <a href={`/${locale}/lessons/L25/`}>
+          {locale === 'fr'
+            ? 'Systèmes de deux équations (L25)'
+            : 'Systems of two equations (L25)'}
+        </a>
+      </p>
     </section>
 
     <PixelLines locale={locale} />

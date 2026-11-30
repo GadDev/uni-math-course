@@ -1,9 +1,11 @@
 ---
 import type { Locale } from '../../lib/i18n';
 import katex from 'katex';
+
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
 const fr = locale === 'fr';
 const title = fr
@@ -12,45 +14,91 @@ const title = fr
 const rows = [
   {
     lessons: ['L43', 'L44', 'L45'],
-    formula: 'c(uv)=c(u)c(v)',
-    fr: 'Pour deux mots u et v, c encode par concaténation. Des mots distincts par symbole ne garantissent pas le décodage des messages. Un code préfixe permet un décodage unique.',
-    en: 'For two words u and v, c encodes by concatenation. Distinct symbol words do not guarantee message decodability. A prefix code is uniquely decodable.',
+    title: {
+      fr: 'Coder et vérifier le décodage',
+      en: 'Encode and check decodability',
+    },
+    formulas: ['2^b\\ge m', 'c(uv)=c(u)c(v)'],
+    fr: 'Pour m symboles, b bits de largeur fixe offrent 2ᵇ mots. Pour coder un message par substitution, concaténez les mots codes. Un code préfixe est uniquement décodable. Le code {0, 01, 011} l’est aussi, car chaque 0 marque un début de mot, même si 0 est un préfixe des deux autres mots.',
+    en: 'For m symbols, a fixed width of b bits gives 2ᵇ words. To encode a message by substitution, concatenate its codewords. A prefix code is uniquely decodable. The code {0, 01, 011} is also uniquely decodable because each 0 starts a word, even though 0 prefixes the other two words.',
   },
   {
     lessons: ['L46', 'L47', 'L48'],
-    formula: 'L=\\sum_i p_i\\ell_i,\\qquad H(p)=-\\sum_i p_i\\log_2 p_i',
-    fr: 'Source finie de probabilités positives, de somme 1. ℓᵢ est la longueur du mot code binaire du symbole i ; L est le coût moyen en bits par symbole ; H est l’entropie, pas la surprise de chaque symbole.',
-    en: 'Finite source with positive probabilities summing to 1. ℓᵢ is the binary codeword length for symbol i; L is mean cost in bits per symbol; H is entropy, not each symbol’s surprise.',
+    title: {
+      fr: 'Calculer le coût et l’entropie',
+      en: 'Calculate cost and entropy',
+    },
+    formulas: [
+      'L=\\sum_i p_i\\ell_i',
+      'I(s_i)=-\\log_2 p_i',
+      'H(S)=\\sum_i p_i I(s_i)',
+    ],
+    fr: 'Divisez chaque effectif par le total, puis vérifiez que les probabilités de la source finie sont positives et de somme 1. ℓᵢ est la longueur du mot binaire. I(sᵢ) mesure la surprise d’une occurrence en bits. L et H s’expriment en bits par symbole. Pour p = (1/2, 1/4, 1/4), H = 3/2.',
+    en: 'Divide each count by the total, then check that the finite source has positive probabilities summing to 1. The binary codeword length is ℓᵢ. I(sᵢ) is the information of one occurrence, in bits. L and H are in bits per symbol. For p = (1/2, 1/4, 1/4), H = 3/2.',
   },
   {
     lessons: ['L49', 'L50'],
-    formula: '\\mathbb{E}(Q)=\\sum_i p_i d_i',
-    fr: 'Huffman : fusionner les deux plus petits poids et réinsérer leur somme. Les chemins de l’arbre de questions donnent un code préfixe ; dᵢ est la profondeur de la feuille i, donc son nombre de questions. La profondeur moyenne diffère du maximum.',
-    en: 'Huffman: merge the two smallest weights and reinsert their sum. Question-tree paths give a prefix code; dᵢ is the depth of leaf i, hence its question count. Mean depth differs from maximum depth.',
+    title: {
+      fr: 'Construire un arbre de Huffman ou de questions',
+      en: 'Build a Huffman or decision tree',
+    },
+    formulas: ['\\mathbb E[Q]=\\sum_i p_i d_i'],
+    fr: 'Fusionnez les deux plus petits poids, réinsérez leur somme, puis recommencez. Les égalités permettent plusieurs arbres optimaux. Les réponses d’un arbre oui/non donnent un code préfixe. Calculez la moyenne des profondeurs dᵢ séparément du maximum.',
+    en: 'Merge the two smallest weights, reinsert their sum and repeat. Ties allow several optimal trees. The answers along a yes/no decision tree form a prefix code. Calculate the weighted mean of leaf depths dᵢ and the maximum separately.',
   },
   {
     lessons: ['L51'],
-    formula: 'K=\\sum_i 2^{-\\ell_i}\\leq 1',
-    fr: 'Nécessaire pour un code binaire uniquement décodable. La réciproque assure l’existence d’un code préfixe de ces longueurs, pas la validité d’une attribution donnée.',
-    en: 'Necessary for a uniquely decodable binary code. The converse guarantees a prefix code with these lengths, not the validity of a particular assignment.',
+    title: {
+      fr: 'Tester des longueurs avec Kraft–McMillan',
+      en: 'Test lengths with Kraft–McMillan',
+    },
+    formulas: ['K=\\sum_i 2^{-\\ell_i}\\le 1'],
+    fr: 'Tout code binaire uniquement décodable satisfait cette condition. Pour des longueurs entières positives, K ≤ 1 garantit qu’un code préfixe existe. Pour des mots imposés, cherchez une collision ou justifiez le décodage unique.',
+    en: 'Every uniquely decodable binary code satisfies this condition. For positive integer lengths, K ≤ 1 guarantees that a prefix code exists. For a fixed assignment, look for a collision or justify unique decodability.',
   },
   {
     lessons: ['L52', 'L53'],
-    formula: 'q_i=2^{-\\ell_i}/K,\\qquad H(p)\\leq L+\\log_2 K\\leq L',
-    fr: 'Gibbs pour p et q strictement positifs et normalisés. Pour un code uniquement décodable, H=L si et seulement si pᵢ=2^(−ℓᵢ) pour tout i.',
-    en: 'Gibbs for strictly positive, normalised p and q. For a uniquely decodable code, H=L if and only if pᵢ=2^(−ℓᵢ) for every i.',
+    title: {
+      fr: 'Justifier la borne d’entropie',
+      en: 'Justify the entropy bound',
+    },
+    formulas: [
+      '\\ln t\\le t-1\\quad(t>0)',
+      'H(p)\\le -\\sum_i p_i\\log_2 q_i',
+      'q_i=2^{-\\ell_i}/K',
+      'H(p)\\le L+\\log_2 K\\le L',
+    ],
+    fr: 'Appliquez l’inégalité du logarithme à t = qᵢ/pᵢ pour obtenir Gibbs sur les distributions strictement positives de somme 1. Gibbs est une égalité exactement lorsque p = q. Pour le code, il faut aussi K = 1 pour avoir H = L, soit pᵢ égal à 2 élevé à −ℓᵢ pour tout i.',
+    en: 'Apply the log inequality to t = qᵢ/pᵢ to obtain Gibbs for positive distributions summing to 1. Gibbs is an equality exactly when p = q. The code also needs K = 1 for H = L, meaning pᵢ equals 2 raised to −ℓᵢ for every i.',
   },
   {
     lessons: ['L54'],
-    formula: 'H\\leq L_n/n < H+1/n',
-    fr: 'Source finie iid positive sur m ≥ 2 symboles et code Huffman par blocs complets de n symboles (n entier ≥ 1). Lₙ compte les bits par bloc ; Lₙ/n les bits par symbole initial. Le dictionnaire contient mⁿ blocs.',
-    en: 'Finite positive iid source on m ≥ 2 symbols with Huffman coding of complete n-symbol blocks (integer n ≥ 1). Lₙ counts bits per block; Lₙ/n bits per original symbol. The codebook contains mⁿ blocks.',
+    title: {
+      fr: 'Coder des blocs et comparer les unités',
+      en: 'Code blocks and compare units',
+    },
+    formulas: [
+      'P(s_1\\ldots s_n)=\\prod_{j=1}^n P(s_j)',
+      'H(S^n)=nH(S)',
+      'H(S)\\le L_n/n < H(S)+1/n',
+    ],
+    fr: 'Source finie iid, au moins deux symboles de probabilité positive, blocs complets de taille entière n ≥ 1 et Huffman sur les blocs. Il y a mⁿ blocs si la source contient m symboles. Lₙ est en bits par bloc ; divisez par n pour comparer en bits par symbole initial.',
+    en: 'Use a finite iid source with at least two positive-probability symbols, complete blocks of integer length n ≥ 1 and Huffman coding on those blocks. There are mⁿ blocks for m source symbols. Lₙ is in bits per block. Divide by n to compare in bits per original symbol.',
   },
   {
     lessons: ['L55', 'L56', 'L57'],
-    formula: 'w+\\operatorname{premier}(w)',
-    fr: 'LZW apprend des phrases sans probabilités. Le décodeur reconstruit le dictionnaire partagé ; seul le prochain code à créer admet le cas spécial ci-dessus, où w est le bloc précédent non vide et premier(w) sa première lettre. Le nombre de codes émis ne suffit pas pour comparer les coûts en bits.',
-    en: 'LZW learns phrases without probabilities. The decoder reconstructs the shared dictionary; only the next code to be created permits the special case above, where w is the previous nonempty chunk and premier(w) its first letter. Emitted code count alone does not determine bit cost.',
+    title: {
+      fr: 'Encoder, décoder et compter les bits en LZW',
+      en: 'Encode, decode and count bits in LZW',
+    },
+    formulas: [
+      fr
+        ? 'w\\,\\Vert\\,\\operatorname{premier}(w)'
+        : 'w\\,\\Vert\\,\\operatorname{first}(w)',
+      '\\mathrm{bits}=q\\times b',
+    ],
+    fr: 'Partez d’un dictionnaire initial partagé. À l’encodage, prolongez la phrase w si wc existe. Sinon, émettez l’indice de w, ajoutez wc au prochain indice, puis repartez de c. Émettez l’indice du dernier w sans nouvel ajout. Au décodage, ajoutez la phrase précédente suivie de la première lettre de la phrase courante. Si le code reçu est exactement le prochain indice libre, prenez w suivi de sa propre première lettre, où w est la phrase précédente. Rejetez tout code supérieur. Avec q indices émis de largeur fixe b, le coût est qb bits hors frais, si tous les indices tiennent sur b bits.',
+    en: 'Start with a shared initial dictionary. When encoding, extend phrase w if wc exists. Otherwise emit w’s index, add wc at the next index and restart at c. Emit the final w without adding an entry. When decoding, add the previous phrase followed by the first symbol of the current phrase. If the received code equals the next free index, use w followed by its own first symbol, where w is the previous phrase. Reject any larger index. With q fixed-width indices of b bits, the payload is qb bits if all indices fit.',
   },
 ];
 const math = (s: string) =>
@@ -69,14 +117,21 @@ const math = (s: string) =>
   <p class="eyebrow">10 / 10 · CH 04 · L43–L57</p>
   <h2 id="information-title">{title}</h2>
   <p>
+    <a href={`/${locale}/training-exams/`}>
+      {fr ? 'Examen blanc final (en français)' : 'Final mock exam (in French)'}
+    </a>
     {fr
-      ? 'Repères de révision : consultez les leçons pour les hypothèses complètes, preuves et exemples. Les examens et cahiers PDF ne couvrent pas encore L50–L57.'
-      : 'Revision pointers: consult the lessons for full assumptions, proofs and examples. Current exams and PDF workbooks do not yet cover L50–L57.'}
+      ? ' · La banque couvre L43–L57, avec deux questions par sujet tirées de L50–L57. Le cahier d’exercices C04 couvre L43–L49.'
+      : ' · The bank covers L43–L57, with two questions per paper drawn from L50–L57. The Chapter 4 exercise workbook covers L43–L49.'}
   </p>
   {rows.map((row) => (
     <div class="information-reference-row">
-      <h3>{row.lessons.join(' · ')}</h3>
-      <p class="information-formula" set:html={math(row.formula)} />
+      <h3>{row.title[locale]}</h3>
+      <div class="information-formulas">
+        {row.formulas.map((formula) => (
+          <span class="information-formula" set:html={math(formula)} />
+        ))}
+      </div>
       <p>{fr ? row.fr : row.en}</p>
       <p>
         {row.lessons.map((id) => (
@@ -99,13 +154,22 @@ const math = (s: string) =>
     </a>
   </p>
 </section>
+
 <style>
   .information-reference-row {
     margin-block: 1.5rem;
   }
-  .information-formula {
-    overflow-x: auto;
-    padding-block: 0.5rem;
+  .information-formulas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  @media print {
+    .information-reference-row {
+      break-inside: avoid;
+      margin-block: 0.65rem;
+      font-size: 9pt;
+    }
   }
   .information-reference-row a {
     display: inline-block;
