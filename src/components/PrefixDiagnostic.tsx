@@ -86,6 +86,7 @@ export default function PrefixDiagnostic({ locale }: { locale: Locale }) {
   const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
+  const select = useRef<HTMLSelectElement>(null);
   const [mode, setMode] = useState(0);
   const [accepted, setAccepted] = useState<Code>({});
   const [stage, setStage] = useState(0);
@@ -136,7 +137,7 @@ export default function PrefixDiagnostic({ locale }: { locale: Locale }) {
     setFeedback(message);
     setInvalid(true);
     setAssisted(true);
-    field.current?.focus();
+    (field.current ?? select.current)?.focus();
   }
 
   function check() {
@@ -176,7 +177,7 @@ export default function PrefixDiagnostic({ locale }: { locale: Locale }) {
     setFeedback(t('Étape correcte.', 'Correct step.'));
     setInvalid(false);
     setHint(false);
-    field.current?.focus();
+    (field.current ?? select.current)?.focus();
   }
 
   return (
@@ -212,6 +213,7 @@ export default function PrefixDiagnostic({ locale }: { locale: Locale }) {
             ) : (
               <select
                 id={id + '-answer'}
+                ref={select}
                 value={answer}
                 aria-invalid={invalid}
                 aria-describedby={id + '-feedback'}
@@ -247,7 +249,13 @@ export default function PrefixDiagnostic({ locale }: { locale: Locale }) {
                 ? t('Toutes les feuilles sont distinctes et aucune ne précède une autre. Le code est préfixe.', 'All leaves are distinct and none is an ancestor of another. The code is prefix-free.')
                 : t('Préfixe : ', 'Prefix-free: ') + (isPrefixFree(code) ? t('oui', 'yes') : t('non', 'no')) + ' · ' + t('Décodage unique : ', 'Unique decoding: ') + (task!.unique ? t('oui', 'yes') : t('non', 'no'))}
             </p>
-            {!building && !task!.unique && <p>z → 100 = 10 | 0 ← yx</p>}
+            {!building && !task!.unique && <p>c(z) = 100 = c(yx)</p>}
+            {!building && task!.proof === 'ones' && (
+              <p>{t('Chaque 1 commence un bloc ; le nombre de 0 jusqu’au prochain 1 ou à la fin détermine le symbole.', 'Every 1 begins a block; the number of zeros until the next 1 or the end determines the symbol.')}</p>
+            )}
+            {!building && task!.proof === 'leaves' && (
+              <p>{t('Chaque premier mot code est déterminé sans choix concurrent. Répétez sur le suffixe.', 'Each first codeword is determined without a competing choice. Repeat on the suffix.')}</p>
+            )}
             <p>{t('Sur papier, expliquez pourquoi la collision ou la règle de découpe prouve votre conclusion. Le choix d’un argument n’évalue pas une preuve rédigée.', 'On paper, explain why the collision or parsing rule proves your conclusion. Selecting an argument does not assess a written proof.')}</p>
             <p>{assisted ? t('Parcours avec aide ou nouvelle tentative.', 'Path with help or a retry.') : t('Parcours sans indice ni erreur soumise.', 'Path without hints or submitted errors.')}</p>
           </div>
