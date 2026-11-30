@@ -286,9 +286,9 @@ Barème : Méthode : prolongements et ajouts au bon indice. / Résultat : sortie
 
 Morceaux : A ; texte : A. Dictionnaire final : 1=A, 2=B. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -296,10 +296,10 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B ; texte : AB. Dictionnaire final : 1=A, 2=B, 3=AB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 3=AB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 3=A? |
+| 2 | 2 | B | 3=AB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -307,10 +307,10 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : B | A ; texte : BA. Dictionnaire final : 1=A, 2=B, 3=BA. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | B | — | connu |
-| 2 | 1 | A | 3=BA | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | B | — | connu | 3=B? |
+| 2 | 1 | A | 3=BA | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -318,11 +318,11 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | A | B ; texte : AAB. Dictionnaire final : 1=A, 2=B, 3=AA, 4=AB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 1 | A | 3=AA | connu |
-| 3 | 2 | B | 4=AB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 3=A? |
+| 2 | 1 | A | 3=AA | connu | 4=A? |
+| 3 | 2 | B | 4=AB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -330,11 +330,11 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : B | B | A ; texte : BBA. Dictionnaire final : 1=A, 2=B, 3=BB, 4=BA. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | B | — | connu |
-| 2 | 2 | B | 3=BB | connu |
-| 3 | 1 | A | 4=BA | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | B | — | connu | 3=B? |
+| 2 | 2 | B | 3=BB | connu | 4=B? |
+| 3 | 1 | A | 4=BA | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -342,12 +342,12 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : B | A | A | B ; texte : BAAB. Dictionnaire final : 1=A, 2=B, 3=BA, 4=AA, 5=AB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | B | — | connu |
-| 2 | 1 | A | 3=BA | connu |
-| 3 | 1 | A | 4=AA | connu |
-| 4 | 2 | B | 5=AB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | B | — | connu | 3=B? |
+| 2 | 1 | A | 3=BA | connu | 4=A? |
+| 3 | 1 | A | 4=AA | connu | 5=A? |
+| 4 | 2 | B | 5=AB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -355,12 +355,12 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | A | B | B ; texte : AABB. Dictionnaire final : 1=A, 2=B, 3=AA, 4=AB, 5=BB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 1 | A | 3=AA | connu |
-| 3 | 2 | B | 4=AB | connu |
-| 4 | 2 | B | 5=BB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 3=A? |
+| 2 | 1 | A | 3=AA | connu | 4=A? |
+| 3 | 2 | B | 4=AB | connu | 5=B? |
+| 4 | 2 | B | 5=BB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -368,12 +368,12 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B | A | C ; texte : ABAC. Dictionnaire final : 1=A, 2=B, 3=C, 4=AB, 5=BA, 6=AC. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 4=AB | connu |
-| 3 | 1 | A | 5=BA | connu |
-| 4 | 3 | C | 6=AC | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 2 | B | 4=AB | connu | 5=B? |
+| 3 | 1 | A | 5=BA | connu | 6=A? |
+| 4 | 3 | C | 6=AC | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -381,12 +381,12 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : C | B | A | C ; texte : CBAC. Dictionnaire final : 1=A, 2=B, 3=C, 4=CB, 5=BA, 6=AC. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 3 | C | — | connu |
-| 2 | 2 | B | 4=CB | connu |
-| 3 | 1 | A | 5=BA | connu |
-| 4 | 3 | C | 6=AC | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 3 | C | — | connu | 4=C? |
+| 2 | 2 | B | 4=CB | connu | 5=B? |
+| 3 | 1 | A | 5=BA | connu | 6=A? |
+| 4 | 3 | C | 6=AC | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -394,12 +394,12 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B | C | AB ; texte : ABCAB. Dictionnaire final : 1=A, 2=B, 3=C, 4=AB, 5=BC, 6=CA. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 4=AB | connu |
-| 3 | 3 | C | 5=BC | connu |
-| 4 | 4 | AB | 6=CA | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 2 | B | 4=AB | connu | 5=B? |
+| 3 | 3 | C | 5=BC | connu | 6=C? |
+| 4 | 4 | AB | 6=CA | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -407,15 +407,15 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | C | B | B | AC | A | B ; texte : ACBBACAB. Dictionnaire final : 1=A, 2=B, 3=C, 4=AC, 5=CB, 6=BB, 7=BA, 8=ACA, 9=AB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 3 | C | 4=AC | connu |
-| 3 | 2 | B | 5=CB | connu |
-| 4 | 2 | B | 6=BB | connu |
-| 5 | 4 | AC | 7=BA | connu |
-| 6 | 1 | A | 8=ACA | connu |
-| 7 | 2 | B | 9=AB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 3 | C | 4=AC | connu | 5=C? |
+| 3 | 2 | B | 5=CB | connu | 6=B? |
+| 4 | 2 | B | 6=BB | connu | 7=B? |
+| 5 | 4 | AC | 7=BA | connu | 8=AC? |
+| 6 | 1 | A | 8=ACA | connu | 9=A? |
+| 7 | 2 | B | 9=AB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -423,15 +423,15 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B | C | A | C | B | AC ; texte : ABCACBAC. Dictionnaire final : 1=A, 2=B, 3=C, 4=AB, 5=BC, 6=CA, 7=AC, 8=CB, 9=BA. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 4=AB | connu |
-| 3 | 3 | C | 5=BC | connu |
-| 4 | 1 | A | 6=CA | connu |
-| 5 | 3 | C | 7=AC | connu |
-| 6 | 2 | B | 8=CB | connu |
-| 7 | 7 | AC | 9=BA | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 2 | B | 4=AB | connu | 5=B? |
+| 3 | 3 | C | 5=BC | connu | 6=C? |
+| 4 | 1 | A | 6=CA | connu | 7=A? |
+| 5 | 3 | C | 7=AC | connu | 8=C? |
+| 6 | 2 | B | 8=CB | connu | 9=B? |
+| 7 | 7 | AC | 9=BA | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -439,15 +439,15 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : B | A | C | A | B | CA | B ; texte : BACABCAB. Dictionnaire final : 1=A, 2=B, 3=C, 4=BA, 5=AC, 6=CA, 7=AB, 8=BC, 9=CAB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | B | — | connu |
-| 2 | 1 | A | 4=BA | connu |
-| 3 | 3 | C | 5=AC | connu |
-| 4 | 1 | A | 6=CA | connu |
-| 5 | 2 | B | 7=AB | connu |
-| 6 | 6 | CA | 8=BC | connu |
-| 7 | 2 | B | 9=CAB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | B | — | connu | 4=B? |
+| 2 | 1 | A | 4=BA | connu | 5=A? |
+| 3 | 3 | C | 5=AC | connu | 6=C? |
+| 4 | 1 | A | 6=CA | connu | 7=A? |
+| 5 | 2 | B | 7=AB | connu | 8=B? |
+| 6 | 6 | CA | 8=BC | connu | 9=CA? |
+| 7 | 2 | B | 9=CAB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -455,16 +455,16 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B | C | AB | C | B | A | C ; texte : ABCABCBAC. Dictionnaire final : 1=A, 2=B, 3=C, 4=AB, 5=BC, 6=CA, 7=ABC, 8=CB, 9=BA, 10=AC. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 4=AB | connu |
-| 3 | 3 | C | 5=BC | connu |
-| 4 | 4 | AB | 6=CA | connu |
-| 5 | 3 | C | 7=ABC | connu |
-| 6 | 2 | B | 8=CB | connu |
-| 7 | 1 | A | 9=BA | connu |
-| 8 | 3 | C | 10=AC | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 2 | B | 4=AB | connu | 5=B? |
+| 3 | 3 | C | 5=BC | connu | 6=C? |
+| 4 | 4 | AB | 6=CA | connu | 7=AB? |
+| 5 | 3 | C | 7=ABC | connu | 8=C? |
+| 6 | 2 | B | 8=CB | connu | 9=B? |
+| 7 | 1 | A | 9=BA | connu | 10=A? |
+| 8 | 3 | C | 10=AC | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -472,16 +472,16 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : C | A | B | A | C | B | CA | B ; texte : CABACBCAB. Dictionnaire final : 1=A, 2=B, 3=C, 4=CA, 5=AB, 6=BA, 7=AC, 8=CB, 9=BC, 10=CAB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 3 | C | — | connu |
-| 2 | 1 | A | 4=CA | connu |
-| 3 | 2 | B | 5=AB | connu |
-| 4 | 1 | A | 6=BA | connu |
-| 5 | 3 | C | 7=AC | connu |
-| 6 | 2 | B | 8=CB | connu |
-| 7 | 4 | CA | 9=BC | connu |
-| 8 | 2 | B | 10=CAB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 3 | C | — | connu | 4=C? |
+| 2 | 1 | A | 4=CA | connu | 5=A? |
+| 3 | 2 | B | 5=AB | connu | 6=B? |
+| 4 | 1 | A | 6=BA | connu | 7=A? |
+| 5 | 3 | C | 7=AC | connu | 8=C? |
+| 6 | 2 | B | 8=CB | connu | 9=B? |
+| 7 | 4 | CA | 9=BC | connu | 10=CA? |
+| 8 | 2 | B | 10=CAB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -489,16 +489,16 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B | C | C | AB | A | C | B ; texte : ABCCABACB. Dictionnaire final : 1=A, 2=B, 3=C, 4=AB, 5=BC, 6=CC, 7=CA, 8=ABA, 9=AC, 10=CB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin. Réencodage : 1 2 3 3 4 1 3 2.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 4=AB | connu |
-| 3 | 3 | C | 5=BC | connu |
-| 4 | 3 | C | 6=CC | connu |
-| 5 | 4 | AB | 7=CA | connu |
-| 6 | 1 | A | 8=ABA | connu |
-| 7 | 3 | C | 9=AC | connu |
-| 8 | 2 | B | 10=CB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 2 | B | 4=AB | connu | 5=B? |
+| 3 | 3 | C | 5=BC | connu | 6=C? |
+| 4 | 3 | C | 6=CC | connu | 7=C? |
+| 5 | 4 | AB | 7=CA | connu | 8=AB? |
+| 6 | 1 | A | 8=ABA | connu | 9=A? |
+| 7 | 3 | C | 9=AC | connu | 10=C? |
+| 8 | 2 | B | 10=CB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -506,16 +506,16 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : B | A | C | C | BA | C | A | BA ; texte : BACCBACABA. Dictionnaire final : 1=A, 2=B, 3=C, 4=BA, 5=AC, 6=CC, 7=CB, 8=BAC, 9=CA, 10=AB. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin. Réencodage : 2 1 3 3 4 3 1 4.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | B | — | connu |
-| 2 | 1 | A | 4=BA | connu |
-| 3 | 3 | C | 5=AC | connu |
-| 4 | 3 | C | 6=CC | connu |
-| 5 | 4 | BA | 7=CB | connu |
-| 6 | 3 | C | 8=BAC | connu |
-| 7 | 1 | A | 9=CA | connu |
-| 8 | 4 | BA | 10=AB | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | B | — | connu | 4=B? |
+| 2 | 1 | A | 4=BA | connu | 5=A? |
+| 3 | 3 | C | 5=AC | connu | 6=C? |
+| 4 | 3 | C | 6=CC | connu | 7=C? |
+| 5 | 4 | BA | 7=CB | connu | 8=BA? |
+| 6 | 3 | C | 8=BAC | connu | 9=C? |
+| 7 | 1 | A | 9=CA | connu | 10=A? |
+| 8 | 4 | BA | 10=AB | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -523,16 +523,16 @@ Barème : Méthode : morceau et entrée complétée à chaque étape. / Résulta
 
 Morceaux : A | B | C | A | C | B | BC | AB ; texte : ABCACBBCAB. Dictionnaire final : 1=A, 2=B, 3=C, 4=AB, 5=BC, 6=CA, 7=AC, 8=CB, 9=BB, 10=BCA. Chaque ajout complète le morceau précédent avec la première lettre du morceau courant. Aucune entrée complète supplémentaire en fin. Réencodage : 1 2 3 1 3 2 5 4.
 
-| étape | code | morceau | entrée complétée | cas |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 4=AB | connu |
-| 3 | 3 | C | 5=BC | connu |
-| 4 | 1 | A | 6=CA | connu |
-| 5 | 3 | C | 7=AC | connu |
-| 6 | 2 | B | 8=CB | connu |
-| 7 | 5 | BC | 9=BB | connu |
-| 8 | 4 | AB | 10=BCA | connu |
+| étape | code | morceau | entrée complétée | cas | attente après lecture |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | A | — | connu | 4=A? |
+| 2 | 2 | B | 4=AB | connu | 5=B? |
+| 3 | 3 | C | 5=BC | connu | 6=C? |
+| 4 | 1 | A | 6=CA | connu | 7=A? |
+| 5 | 3 | C | 7=AC | connu | 8=C? |
+| 6 | 2 | B | 8=CB | connu | 9=B? |
+| 7 | 5 | BC | 9=BB | connu | 10=BC? |
+| 8 | 4 | AB | 10=BCA | connu | — |
 
 Barème : Méthode : morceau et entrée complétée à chaque étape. / Résultat : texte exact, dictionnaire et vérification demandée.
 
@@ -585,14 +585,14 @@ Barème : Méthode : identifier le prochain indice libre et reconstruire w + pre
 
 ## L57-P-F05
 
-Texte : ABABABA. 1 cas particulier(s) : étape 4, code 5 → ABA. L'indice est exactement le prochain libre ; le morceau précédent fournit aussi sa première lettre. Dictionnaire : 1=A, 2=B, 3=AB, 4=BA, 5=ABA.
+Texte : CBCBCBC. 1 cas particulier : étape 4, code 6 → CBC. L'indice est exactement le prochain libre ; le morceau précédent fournit aussi sa première lettre. Dictionnaire : 1=A, 2=B, 3=C, 4=CB, 5=BC, 6=CBC.
 
 | étape | code | morceau | entrée complétée | cas |
 | --- | --- | --- | --- | --- |
-| 1 | 1 | A | — | connu |
-| 2 | 2 | B | 3=AB | connu |
-| 3 | 3 | AB | 4=BA | connu |
-| 4 | 5 | ABA | 5=ABA | cas particulier |
+| 1 | 3 | C | — | connu |
+| 2 | 2 | B | 4=CB | connu |
+| 3 | 4 | CB | 5=BC | connu |
+| 4 | 6 | CBC | 6=CBC | cas particulier |
 
 Barème : Méthode : identifier le prochain indice libre et reconstruire w + première lettre de w. / Résultat : texte et ajouts exacts.
 

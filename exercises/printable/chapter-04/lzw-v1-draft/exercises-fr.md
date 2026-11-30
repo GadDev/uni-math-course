@@ -484,7 +484,7 @@ Démarche :
 
 ## L57-P-F05 · 1 pt
 
-Décodez 1 2 3 5 avec A=1, B=2. Identifiez l'indice absent autorisé et expliquez sa reconstruction. Donnez le texte final.
+Décodez 3 2 4 6 avec A=1, B=2, C=3. Identifiez l'indice absent autorisé et expliquez sa reconstruction. Donnez le texte final.
 
 Démarche :
 
