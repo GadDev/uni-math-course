@@ -1,7 +1,7 @@
 ---
 lessonId: L52
 locale: fr
-version: 2
+version: 3
 status: extended
 title: "Du logarithme au lemme de Gibbs"
 summary: "Démontrer l’inégalité logarithmique puis comparer deux distributions."
@@ -126,16 +126,18 @@ Le surcoût idéal vaut environ 0,2075 bit par symbole. Si q devient p, l'entrop
 
 ## Exercices et solutions
 
-1. Pourquoi le domaine de l'inégalité est-il strictement positif ?
-2. Pour $p=(1/2,1/4,1/4)$ et $q=(1/3,1/3,1/3)$, calculez les deux membres de Gibbs.
-3. Si les deux distributions ont somme 1, pourquoi l'égalité n'est-elle pas automatique ?
+**Travail sans aide.** Rédigez sur papier avant d'ouvrir les solutions. Justifiez vos hypothèses, vos calculs et vos conclusions. Les critères servent à l'autoévaluation ; aucune preuve n'est notée automatiquement.
+
+1. Sans regarder la section 01, démontrez $\ln x\le x-1$ pour $x>0$ par une dérivée. Précisez le cas d'égalité et justifiez le domaine.
+2. Pour $p=(1/2,1/4,1/4)$ et $q=(1/3,1/3,1/3)$, vérifiez les hypothèses de Gibbs, calculez les deux membres et leur différence. Expliquez pourquoi celle-ci est stricte.
+3. À partir de l'inégalité logarithmique, démontrez entièrement le lemme de Gibbs pour deux distributions p et q strictement positives de même taille et de somme 1. Retrouvez le quotient, la somme nulle, le sens des inégalités, le passage en base 2 et l'égalité si et seulement si. Ne consultez la preuve qu'après avoir rédigé.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. Le logarithme et le quotient de la preuve doivent être définis. La preuve donnée ne traite pas les zéros par convention implicite.
-2. L'entropie vaut $3/2$ ; l'entropie croisée vaut $\log_2 3\approx1{,}585$. L'inégalité est stricte car p et q diffèrent.
-3. L'annulation de la somme des différences utilise les normalisations, mais l'égalité dans chaque application logarithmique exige en plus chaque quotient égal à 1.
+1. Poser $g(x)=x-1-\ln x$ sur les réels strictement positifs. $g'(x)=(x-1)/x$ est négative avant 1, nulle en 1, positive après 1. Le minimum global unique est $g(1)=0$, donc $g(x)\ge0$, soit l'inégalité annoncée. Égalité exactement en 1. Le logarithme réel n'est défini que pour x strictement positif. Vérifiez domaine, dérivée, signes, minimum et égalité.
+2. Les listes sont de même taille, strictement positives, de somme 1. L'entropie vaut $3/2$ ; l'entropie croisée vaut $\log_2 3\approx1{,}585$. L'écart $\log_2 3-3/2>0$ est strict car p et q diffèrent. Vérifiez les pondérations par p et les unités en bits par symbole.
+3. Poser $x=q_i/p_i>0$. Alors $\ln(q_i/p_i)\le q_i/p_i-1$. Multiplier par $p_i>0$ et sommer : $\sum_i p_i\ln(q_i/p_i)\le\sum_i(q_i-p_i)=0$. Développer le quotient puis multiplier par −1 : $-\sum_i p_i\ln q_i\ge-\sum_i p_i\ln p_i$. Diviser par $\ln2>0$ conserve le sens et donne $-\sum_i p_i\log_2q_i\ge H(p)$. Les écarts logarithmiques pondérés sont non négatifs et les poids strictement positifs ; leur somme est nulle exactement lorsque tous les rapports valent 1, donc p=q. Réciproquement p=q donne l'égalité. Critères : hypothèses et quotient ; multiplication positive ; normalisations et somme ; inversion du signe et changement de base ; égalité dans les deux sens.
 
 </details>
 

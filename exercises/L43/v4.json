@@ -1,0 +1,1252 @@
+{
+  "lessonId": "L43",
+  "version": 4,
+  "exerciseCount": 15,
+  "exercises": [
+    {
+      "id": "L43-E01",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien de mots binaires de longueur exactement 2 ?",
+        "en": "How many binary words have length exactly 2?"
+      },
+      "hint": {
+        "fr": "Multipliez le nombre de choix pour chaque position ; ne comptez pas les mots de longueurs différentes.",
+        "en": "Multiply the choices per position; do not include words of other lengths."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Vous avez ajouté les mots de longueur un. Ici la longueur est exactement deux.",
+            "en": "You included one-bit words. Here length is exactly two."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "Réponse : 4. Chaque position a 2 choix : 2^2=4.",
+            "en": "Answer: 4. Each position has 2 choices: 2^2=4."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$7$",
+            "en": "$7$"
+          },
+          "feedback": {
+            "fr": "Vous avez compté toutes les longueurs de zéro à deux.",
+            "en": "You counted every length from zero to two."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 4. Chaque position a 2 choix : 2^2=4.",
+        "en": "Answer: 4. Each position has 2 choices: 2^2=4."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E02",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien d'états au maximum représentent 3 bits de longueur fixe ?",
+        "en": "How many states can 3 fixed-length bits represent?"
+      },
+      "hint": {
+        "fr": "Multipliez le nombre de choix pour chaque position ; ne comptez pas les mots de longueurs différentes.",
+        "en": "Multiply the choices per position; do not include words of other lengths."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$8$",
+            "en": "$8$"
+          },
+          "feedback": {
+            "fr": "Réponse : 8. Il existe 2^3=8 mots distincts.",
+            "en": "Answer: 8. There are 2^3=8 distinct words."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Multiplier deux par trois ne compte pas les choix indépendants à chaque position.",
+            "en": "Multiplying two by three does not count independent choices at each position."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$16$",
+            "en": "$16$"
+          },
+          "feedback": {
+            "fr": "Seize correspond à quatre positions, pas trois.",
+            "en": "Sixteen corresponds to four positions, not three."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 8. Il existe 2^3=8 mots distincts.",
+        "en": "Answer: 8. There are 2^3=8 distinct words."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E03",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien de bits de longueur fixe faut-il au minimum pour 15 états ?",
+        "en": "What minimum fixed length encodes 15 states?"
+      },
+      "hint": {
+        "fr": "Cherchez deux puissances de deux consécutives qui encadrent le nombre d'états.",
+        "en": "Find adjacent powers of two bracketing the state count."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$3$",
+            "en": "$3$"
+          },
+          "feedback": {
+            "fr": "Trois bits donnent huit étiquettes : trop peu.",
+            "en": "Three bits give eight labels: too few."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Cinq bits suffisent, mais quatre suffisent déjà.",
+            "en": "Five bits work, but four already suffice."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "Réponse : 4. 2^4=16 permet au moins 15 états et 2^3 est insuffisant.",
+            "en": "Answer: 4. 2^4=16 is sufficient and 2^3 is insufficient."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 4. 2^4=16 permet au moins 15 états et 2^3 est insuffisant.",
+        "en": "Answer: 4. 2^4=16 is sufficient and 2^3 is insufficient."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E04",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien de bits de longueur fixe faut-il au minimum pour 33 états ?",
+        "en": "What minimum fixed length encodes 33 states?"
+      },
+      "hint": {
+        "fr": "Cherchez deux puissances de deux consécutives qui encadrent le nombre d'états.",
+        "en": "Find adjacent powers of two bracketing the state count."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Cinq bits ne donnent que 32 étiquettes.",
+            "en": "Five bits provide only 32 labels."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Réponse : 6. 2^5=32 est insuffisant; 2^6=64 suffit.",
+            "en": "Answer: 6. 2^5=32 is insufficient; 2^6=64 is enough."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$7$",
+            "en": "$7$"
+          },
+          "feedback": {
+            "fr": "Sept bits suffisent, mais six suffisent déjà.",
+            "en": "Seven bits work, but six already suffice."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 6. 2^5=32 est insuffisant; 2^6=64 suffit.",
+        "en": "Answer: 6. 2^5=32 is insufficient; 2^6=64 is enough."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E05",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Si 18 caractères ASCII occupent chacun un octet en UTF-8, combien de bits ?",
+        "en": "If 18 ASCII characters each occupy one byte in UTF-8, how many bits?"
+      },
+      "hint": {
+        "fr": "Un octet vaut huit bits. Identifiez l'unité de départ et celle demandée.",
+        "en": "One byte is eight bits. Identify the starting and requested units."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$144$",
+            "en": "$144$"
+          },
+          "feedback": {
+            "fr": "Réponse : 144. 18×8=144 bits.",
+            "en": "Answer: 144. 18×8=144 bits."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$18$",
+            "en": "$18$"
+          },
+          "feedback": {
+            "fr": "C'est le nombre d'octets, pas de bits.",
+            "en": "This is the byte count, not the bit count."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$126$",
+            "en": "$126$"
+          },
+          "feedback": {
+            "fr": "Vous avez utilisé sept bits par caractère ; UTF-8 utilise ici un octet entier.",
+            "en": "You used seven bits per character; UTF-8 uses a full byte here."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 144. 18×8=144 bits.",
+        "en": "Answer: 144. 18×8=144 bits."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E06",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O05",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Un message ASCII utilise 56 bits en UTF-8 : combien de caractères contient-il dans cette hypothèse ?",
+        "en": "An ASCII message uses 56 UTF-8 bits. Under this assumption, how many characters?"
+      },
+      "hint": {
+        "fr": "Un octet vaut huit bits. Identifiez l'unité de départ et celle demandée.",
+        "en": "One byte is eight bits. Identify the starting and requested units."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$56$",
+            "en": "$56$"
+          },
+          "feedback": {
+            "fr": "Vous avez gardé le nombre de bits au lieu du nombre de caractères.",
+            "en": "You kept the bit count instead of the character count."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$8$",
+            "en": "$8$"
+          },
+          "feedback": {
+            "fr": "Huit est le nombre de bits par caractère, pas le nombre de caractères du message.",
+            "en": "Eight is the bits per character, not the message's character count."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$7$",
+            "en": "$7$"
+          },
+          "feedback": {
+            "fr": "Réponse : 7. 56/8=7 caractères.",
+            "en": "Answer: 7. 56/8=7 characters."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 7. 56/8=7 caractères.",
+        "en": "Answer: 7. 56/8=7 characters."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E07",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien de mots binaires de longueur au plus 8 (mot vide inclus) ?",
+        "en": "How many binary words have length at most 8 (including the empty word)?"
+      },
+      "hint": {
+        "fr": "Additionnez les possibilités pour chaque longueur, en commençant par le mot vide.",
+        "en": "Add the possibilities at each length, beginning with the empty word."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$256$",
+            "en": "$256$"
+          },
+          "feedback": {
+            "fr": "Vous avez compté seulement les mots de longueur huit.",
+            "en": "You counted only the eight-bit words."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$511$",
+            "en": "$511$"
+          },
+          "feedback": {
+            "fr": "Réponse : 511. 1+2+4+…+2^8=2^9-1=511.",
+            "en": "Answer: 511. 1+2+4+…+2^8=2^9-1=511."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$510$",
+            "en": "$510$"
+          },
+          "feedback": {
+            "fr": "Il manque le mot vide.",
+            "en": "The empty word is missing."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 511. 1+2+4+…+2^8=2^9-1=511.",
+        "en": "Answer: 511. 1+2+4+…+2^8=2^9-1=511."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E08",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien de mots binaires de longueur exactement 10 ?",
+        "en": "How many binary words have length exactly 10?"
+      },
+      "hint": {
+        "fr": "Multipliez le nombre de choix pour chaque position ; ne comptez pas les mots de longueurs différentes.",
+        "en": "Multiply the choices per position; do not include words of other lengths."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$1024$",
+            "en": "$1024$"
+          },
+          "feedback": {
+            "fr": "Réponse : 1024. 2^10=1024 mots.",
+            "en": "Answer: 1024. 2^10=1024 words."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$20$",
+            "en": "$20$"
+          },
+          "feedback": {
+            "fr": "Il faut multiplier les choix à chaque position, non deux par dix.",
+            "en": "Multiply the choices at each position, not two by ten."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$512$",
+            "en": "$512$"
+          },
+          "feedback": {
+            "fr": "Ce nombre correspond à neuf positions.",
+            "en": "This number corresponds to nine positions."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Réponse : 1024. 2^10=1024 mots.",
+        "en": "Answer: 1024. 2^10=1024 words."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E09",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O03",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Un message comporte 10 bits : combien de symboles de l'alphabet {0,1} contient-il ?",
+        "en": "A message has 10 bits. How many symbols of the alphabet {0,1} does it contain?"
+      },
+      "hint": {
+        "fr": "Comptez les occurrences, pas les valeurs distinctes de l'alphabet.",
+        "en": "Count occurrences, not distinct alphabet values."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "Deux est la taille de l'alphabet, pas le nombre de symboles du message.",
+            "en": "Two is the alphabet size, not the number of symbols in the message."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$1024$",
+            "en": "$1024$"
+          },
+          "feedback": {
+            "fr": "Ce nombre compte les messages possibles, pas leurs positions.",
+            "en": "This counts possible messages, not their positions."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$10$",
+            "en": "$10$"
+          },
+          "feedback": {
+            "fr": "Réponse : 10. Un bit est un symbole; il y en a 10.",
+            "en": "Answer: 10. One bit is one symbol; there are 10."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 10. Un bit est un symbole; il y en a 10.",
+        "en": "Answer: 10. One bit is one symbol; there are 10."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E10",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O03",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "On concatène deux mots binaires de longueurs 11 et 13. Quelle longueur obtient-on ?",
+        "en": "Concatenate binary words of lengths 11 and 13. What is the result length?"
+      },
+      "hint": {
+        "fr": "La concaténation place les deux suites bout à bout.",
+        "en": "Concatenation places the two strings end to end."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "Vous avez soustrait les longueurs au lieu de les additionner.",
+            "en": "You subtracted the lengths instead of adding them."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$24$",
+            "en": "$24$"
+          },
+          "feedback": {
+            "fr": "Réponse : 24. 11+13=24 bits.",
+            "en": "Answer: 24. 11+13=24 bits."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$143$",
+            "en": "$143$"
+          },
+          "feedback": {
+            "fr": "Vous avez multiplié les longueurs ; concaténer additionne les positions.",
+            "en": "You multiplied the lengths; concatenation adds positions."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réponse : 24. 11+13=24 bits.",
+        "en": "Answer: 24. 11+13=24 bits."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E11",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O01",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Une station envoie une image à un ordinateur par radio. Identifier l'émetteur, le canal et le récepteur, dans cet ordre.",
+        "en": "A station sends an image to a computer by radio. Identify the sender, channel and receiver in order."
+      },
+      "hint": {
+        "fr": "Suivez le trajet du message.",
+        "en": "Follow the message's path."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Station ; radio ; ordinateur",
+            "en": "Station; radio; computer"
+          },
+          "feedback": {
+            "fr": "La station envoie, la liaison radio transporte et l'ordinateur reçoit. L'image est le message.",
+            "en": "The station sends, the radio link carries and the computer receives. The image is the message."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Ordinateur ; radio ; station",
+            "en": "Computer; radio; station"
+          },
+          "feedback": {
+            "fr": "Origine et destination inversées.",
+            "en": "Origin and destination reversed."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Station ; image ; ordinateur",
+            "en": "Station; image; computer"
+          },
+          "feedback": {
+            "fr": "L'image est le message, pas le canal.",
+            "en": "The image is the message, not the channel."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "La station envoie, la liaison radio transporte et l'ordinateur reçoit. L'image est le message.",
+        "en": "The station sends, the radio link carries and the computer receives. The image is the message."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E12",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O02",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Deux logiciels interprètent les mêmes bits, l'un comme un caractère et l'autre comme une intensité de pixel. Que conclure ?",
+        "en": "Two programs interpret the same bits, one as a character and the other as a pixel intensity. What follows?"
+      },
+      "hint": {
+        "fr": "Distinguez données et convention.",
+        "en": "Distinguish data and convention."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Les deux messages ont forcément le même sens.",
+            "en": "Both messages must mean the same thing."
+          },
+          "feedback": {
+            "fr": "Les bits ne fixent pas leur interprétation.",
+            "en": "Bits do not determine their interpretation."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Un seul logiciel peut avoir raison.",
+            "en": "Only one program can be right."
+          },
+          "feedback": {
+            "fr": "Les deux conventions peuvent être valides.",
+            "en": "Both conventions may be valid."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Le sens dépend de la convention.",
+            "en": "Meaning depends on the convention."
+          },
+          "feedback": {
+            "fr": "Des bits identiques peuvent avoir des interprétations différentes selon le format.",
+            "en": "Identical bits may have different interpretations depending on format."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Des bits identiques peuvent avoir des interprétations différentes selon le format.",
+        "en": "Identical bits may have different interpretations depending on format."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E13",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O05",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Convention UTF-8 : A=`01000001`, B=`01000010`. Décoder `0100001001000001`.",
+        "en": "UTF-8 convention: A=`01000001`, B=`01000010`. Decode `0100001001000001`."
+      },
+      "hint": {
+        "fr": "Découpez en octets de huit bits sans supprimer les zéros initiaux.",
+        "en": "Split into eight-bit bytes without dropping leading zeros."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "AB",
+            "en": "AB"
+          },
+          "feedback": {
+            "fr": "L'ordre des octets est inversé.",
+            "en": "The byte order is reversed."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "BA",
+            "en": "BA"
+          },
+          "feedback": {
+            "fr": "Les octets successifs sont `01000010` puis `01000001`, donc BA.",
+            "en": "The successive bytes are `01000010` then `01000001`, hence BA."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "BB",
+            "en": "BB"
+          },
+          "feedback": {
+            "fr": "Le second octet code A.",
+            "en": "The second byte encodes A."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Les octets successifs sont `01000010` puis `01000001`, donc BA.",
+        "en": "The successive bytes are `01000010` then `01000001`, hence BA."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E14",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Un message binaire est transmis sous une convention connue de tous, sans sécurité ni contrôle des erreurs. Que fournit cette convention seule ?",
+        "en": "A binary message is sent under a convention known to everyone, without security or error control. What does the convention alone provide?"
+      },
+      "hint": {
+        "fr": "Séparez interprétation, confidentialité et intégrité.",
+        "en": "Separate interpretation, confidentiality and integrity."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Une règle d'interprétation.",
+            "en": "An interpretation rule."
+          },
+          "feedback": {
+            "fr": "La convention permet d'interpréter des données valides ; elle ne garantit ni confidentialité ni détection de toute erreur.",
+            "en": "The convention lets valid data be interpreted; it guarantees neither confidentiality nor detection of every error."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "La confidentialité.",
+            "en": "Confidentiality."
+          },
+          "feedback": {
+            "fr": "Un tiers connaissant la convention peut décoder.",
+            "en": "A third party knowing the convention can decode."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "La détection de toute erreur.",
+            "en": "Detection of every error."
+          },
+          "feedback": {
+            "fr": "Un bit modifié peut donner un autre message valide.",
+            "en": "A changed bit may produce another valid message."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "La convention permet d'interpréter des données valides ; elle ne garantit ni confidentialité ni détection de toute erreur.",
+        "en": "The convention lets valid data be interpreted; it guarantees neither confidentiality nor detection of every error."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L43-E15",
+      "lessonId": "L43",
+      "version": 4,
+      "objectiveId": "L43-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Combien de mots binaires de longueur au plus 6 (mot vide inclus) ?",
+        "en": "How many binary words have length at most 6 (including the empty word)?"
+      },
+      "hint": {
+        "fr": "Additionnez les possibilités pour chaque longueur, en commençant par le mot vide.",
+        "en": "Add the possibilities at each length, beginning with the empty word."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$64$",
+            "en": "$64$"
+          },
+          "feedback": {
+            "fr": "Vous avez compté seulement la longueur maximale.",
+            "en": "You counted only the maximum length."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$126$",
+            "en": "$126$"
+          },
+          "feedback": {
+            "fr": "Vous avez oublié le mot vide.",
+            "en": "You omitted the empty word."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$127$",
+            "en": "$127$"
+          },
+          "feedback": {
+            "fr": "Réponse : 127. 1+2+4+…+2^6=2^7-1=127.",
+            "en": "Answer: 127. 1+2+4+…+2^6=2^7-1=127."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Réponse : 127. 1+2+4+…+2^6=2^7-1=127.",
+        "en": "Answer: 127. 1+2+4+…+2^6=2^7-1=127."
+      },
+      "prerequisites": [
+        "L10"
+      ],
+      "misconceptions": [
+        "c04-t01-concept"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information",
+        "referenceBasis": "Original project exercise; objective and difficulty audit in docs/content/C04_OBJECTIVE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    }
+  ]
+}

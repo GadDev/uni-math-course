@@ -1,7 +1,7 @@
 ---
 lessonId: L46
 locale: en
-version: 4
+version: 5
 status: extended
 title: "Probabilities of a source"
 summary: "Understand source coding with guided examples."
@@ -105,13 +105,28 @@ If common symbols have shorter codewords, we may be able to reduce the average l
 
 **Common mistake.** Reading $p(x)=1/2$ as “exactly one in every two characters of every message must be `x`”. A probability is not a guarantee for each finite sample.
 
-## Check your understanding — with answers
+## Check your understanding — before revealing solutions
 
-1. **Question.** Is $(1/2,1/3,1/6)$ valid? **Answer.** Yes; all probabilities are positive and sum to $1$.
-2. **Question.** Is $(1/2,1/2,1/4)$ valid? **Answer.** No, the sum is $5/4$.
-3. **Question.** Five $x$s and three $y$s: estimate $\widehat p(x)$. **Answer.** $5/8$.
-4. **Question.** Does one sample's frequency guarantee the next sample's frequency? **Answer.** No; it is only an estimate.
-5. **Question.** Do $p(x)$ and $p(y)$ establish independence between consecutive symbols? **Answer.** No; transition information is missing.
+Write calculations and justifications on paper before revealing the solutions. For self-assessment, check the result, method and requested units or assumptions. This activity is not automatically graded.
+
+1. Is $(1/2,1/3,1/6)$ valid?
+2. Is $(1/2,1/2,1/4)$ valid?
+3. Alphabet $S=\{x,y,z\}$, five $x$s and three $y$s observed: give the alphabet size, total observations and estimate $\widehat p(x)$.
+4. Does one sample's frequency guarantee the next sample's frequency?
+5. Do $p(x)$ and $p(y)$ establish independence between consecutive symbols? Justify with two example sources.
+
+<details className="info-answer">
+<summary>Show solutions and criteria</summary>
+
+1. Yes; all probabilities are positive and sum to $1$.
+2. No, the sum is $5/4$.
+3. Three symbols, eight observations and $5/8$. Absence of z from the sample does not remove it from the alphabet.
+4. No; it is only an estimate.
+5. No. A source alternating after a fair first bit and a source of independent fair bits have the same marginals but different dependencies.
+
+</details>
+
+For further paper practice: [Chapter 4 workbook and solutions](/en/exercises/#chapter-04) (L43–L49, bilingual).
 
 **Next.** [L47](/en/lessons/L47/): average codeword length.
 

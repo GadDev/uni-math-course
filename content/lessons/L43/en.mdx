@@ -1,7 +1,7 @@
 ---
 lessonId: L43
 locale: en
-version: 3
+version: 4
 status: extended
 title: "From messages to bits"
 summary: "Understand source coding with guided examples."
@@ -122,12 +122,26 @@ To decode: split the bits into bytes, apply the UTF-8 decoder to the complete by
 
 **Common mistake.** Thinking “binary” means “secret”: a message written using $0$ and $1$ may be entirely readable to anyone who knows the decoding convention.
 
-## Check your understanding — with answers
+## Check your understanding — before revealing solutions
 
-1. **Question.** How many four-bit strings are there? **Answer.** $2^4=16$.
-2. **Question.** Can three fixed-length bits encode seven distinct states? **Answer.** Yes; eight codewords are available, leaving one unused.
-3. **Question.** Must an image and a text with the same bits mean the same thing? **Answer.** No; their formats define how to interpret the bits.
-4. **Question.** If one bit changes in transit, will the text encoding necessarily detect it? **Answer.** No; additional error-detection or correction mechanisms are required.
+Write calculations and justifications on paper before revealing the solutions. For self-assessment, check the result, method and requested units or assumptions. This activity is not automatically graded.
+
+1. How many four-bit strings are there?
+2. Can three fixed-length bits encode seven distinct states?
+3. A station sends an image by radio to a computer. Identify the three roles. Must an image and a text with the same bits mean the same thing? Justify.
+4. If one bit changes in transit, will the text encoding necessarily detect it? Give a reason.
+
+<details className="info-answer">
+<summary>Show solutions and criteria</summary>
+
+1. $2^4=16$.
+2. Yes; eight codewords are available, leaving one unused.
+3. Sender: station; channel: radio link; receiver: computer. No: the format determines interpretation.
+4. No; additional error-detection or correction mechanisms are required.
+
+</details>
+
+For further paper practice: [Chapter 4 workbook and solutions](/en/exercises/#chapter-04) (L43–L49, bilingual).
 
 **Next.** [L44](/en/lessons/L44/) defines source alphabets and encoding functions.
 

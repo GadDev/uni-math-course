@@ -1,7 +1,7 @@
 ---
 lessonId: L54
 locale: en
-version: 2
+version: 3
 status: extended
 title: "Source extensions and Shannon’s theorem"
 summary: "Code independent blocks and compare efficiency with codebook size."
@@ -156,16 +156,18 @@ References for this clarification: [Welch, 1984](https://courses.cs.duke.edu/spr
 
 ## Exercises and solutions
 
-1. An iid binary source has probabilities $(3/4,1/4)$. Calculate pair probabilities and Huffman cost per symbol.
-2. A size-3 block code averages 7.2 bits per block. What is its cost per symbol?
-3. Why not automatically choose block size one million?
+**Unaided work.** Write on paper before opening the solutions. Justify assumptions, calculations and conclusions. The criteria support self-assessment; no proof is automatically graded.
+
+1. An iid binary source has probabilities $(3/4,1/4)$. Write the pair alphabet, calculate probabilities, construct the Huffman tree with merges and a codebook. Compute cost per block and symbol and compare with the one-bit fixed code.
+2. A size-3 block code averages 7.2 bits per block. What is its cost per symbol? Explain why this calculation does not guarantee the exact cost of an individual message.
+3. For a finite iid source of at least two symbols with strictly positive probabilities, prove $H(S^n)=nH(S)$ and then, using Shannon lengths and Huffman optimality, $H(S)\le L_n/n<H(S)+1/n$. Explain why increasing n does not guarantee a smaller file. The quantitative proof is the teaching extension in section 04.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. Probabilities are $9/16,3/16,3/16,1/16$. Weight merges are $1+3=4$, $3+4=7$, $7+9=16$. Merge weights sum to 27: $L_2=27/16$ bits per block and $L_2/2=27/32$ bits per symbol. Original entropy is about 0.8113: the bound is respected.
-2. $7{,}2/3=2{,}4$ bits per symbol. Units require division.
-3. The codebook has exponentially many blocks; building, storing and transmitting it becomes impractical. A small theoretical gap does not remove these costs.
+1. Blocks aa, ab, ba, bb have probabilities $9/16,3/16,3/16,1/16$. Merges are $1+3=4$, $3+4=7$, $7+9=16$. One codebook is aa:1, ab:01, ba:001, bb:000; valid orientations and ties accepted. Weighted cost is 9+6+9+3=27: $L_2=27/16$ bits per block and $L_2/2=27/32$ bits per symbol, below 1. Check the iid product, normalisation, reinserted minima, consistent paths and both units.
+2. $7{,}2/3=2{,}4$ bits per symbol. This is a mean; codewords can have different lengths, and overhead and message remainder are not counted.
+3. By independence, $P(w)=\prod_{j=1}^n p_{i_j}$. The product logarithm becomes a sum; in $-\sum_wP(w)\sum_j\log_2p_{i_j}$, exchange the finite sums. For a fixed position, summing over the others gives 1 by normalisation, so each contribution is H(S) by identical distribution. Thus $H(S^n)=nH(S)$. The L53 bound gives $L_n\ge H(S^n)$. Set $\ell(w)=\lceil-\log_2P(w)\rceil$: these positive integer lengths satisfy $2^{-\ell(w)}\le P(w)$, hence Kraft and existence of a prefix code. Since $\ell(w)<-\log_2P(w)+1$, its mean is strictly below $H(S^n)+1$. Huffman costs no more; dividing by n gives $H(S)\le L_n/n<H(S)+1/n$. A block codebook on m symbols contains $m^n$ entries; construction, memory, transmission and message remainder can cancel the actual saving. Criteria: assumptions and product; regrouping sums; lower bound; rounding and Kraft; optimality and division; trade-off. The PDF theorem asserts convergence; this quantitative proof is an extension.
 
 </details>
 

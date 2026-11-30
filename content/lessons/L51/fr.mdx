@@ -1,7 +1,7 @@
 ---
 lessonId: L51
 locale: fr
-version: 2
+version: 3
 status: extended
 title: "Kraft–McMillan : quelles longueurs sont possibles ?"
 summary: "Calculer la somme de Kraft et distinguer existence et décodabilité."
@@ -88,16 +88,18 @@ La réciproque garantit un **autre** code préfixe, par exemple a→`0`, b→`10
 
 ## Exercices et solutions
 
-1. Les longueurs $(2,2,2)$ peuvent-elles être celles d'un code préfixe ?
-2. Les longueurs $(1,2,2,3)$ peuvent-elles appartenir à un code à décodage unique ?
-3. Un code de somme 1 est-il nécessairement à décodage unique ? Justifiez par des messages.
+**Travail sans aide.** Rédigez sur papier avant d'ouvrir les solutions. Justifiez vos hypothèses, vos calculs et vos conclusions. Les critères servent à l'autoévaluation ; aucune preuve n'est notée automatiquement.
+
+1. Pour les longueurs $(2,2,2)$, calculez K et construisez une table préfixe. Puis démontrez en général la nécessité de Kraft pour les codes préfixes à longueurs entières positives, en utilisant la profondeur maximale M. Dites précisément ce que cette preuve ne démontre pas.
+2. Les longueurs $(1,2,2,3)$ peuvent-elles appartenir à un code binaire à décodage unique ? Justifiez par une condition nécessaire.
+3. Pour a→0, b→01, c→10, calculez K, trouvez une collision et construisez une autre table préfixe de mêmes longueurs. En général, expliquez comment McMillan et la réciproque de Kraft étendent l'optimalité préfixe de Huffman.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. $K=3/4\le1$. Oui, par exemple `00`, `01`, `10`.
-2. $K=1/2+1/4+1/4+1/8=9/8>1$. Non, par la nécessité de McMillan.
-3. Non. La table ambiguë de la section 04 satisfait la somme, mais ac et ba ont la même image `010`.
+1. Exemple : $K=3/4$, mots 00, 01, 10. En général, à profondeur $M=\max_i\ell_i$, il existe $2^M$ positions. Le mot i réserve $2^{M-\ell_i}$ prolongements. Deux ensembles de prolongements ne peuvent se recouvrir : sinon l'un des mots serait préfixe de l'autre. Donc $\sum_i2^{M-\ell_i}\le2^M$. Diviser par $2^M>0$ donne $\sum_i2^{-\ell_i}\le1$. Vérifiez le comptage, la disjonction et la division. La preuve ne démontre pas le théorème général de McMillan, admis dans cette leçon.
+2. $K=1/2+1/4+1/4+1/8=9/8>1$. McMillan exige K au plus 1 : par contraposée, aucun code binaire à décodage unique de ces longueurs n'existe. Les probabilités ne changent pas cette conclusion.
+3. $K=1$. Les messages distincts ac et ba donnent 010. La table 0,10,11 est préfixe et a les mêmes longueurs dans le même ordre. Pour tout code à décodage unique, McMillan donne K au plus 1 ; Kraft assure un code préfixe de mêmes longueurs attribuées aux mêmes symboles. Il a donc la même moyenne. Huffman minimise cette moyenne parmi les codes préfixes, eux-mêmes à décodage unique : il est optimal dans la classe entière des codes binaires à décodage unique symbole par symbole. Vérifiez le témoin, l'existence et les deux inclusions de comparaison ; ne confondez pas la table et ses longueurs.
 
 </details>
 
