@@ -1,7 +1,7 @@
 ---
 lessonId: L47
 locale: fr
-version: 4
+version: 5
 status: extended
 title: "Longueur moyenne et efficacité du code"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -127,13 +127,28 @@ On a $L(d)<L(c_2)$. Il existe donc au moins un code admissible plus court en moy
 
 **Règle pratique du PDF, p. 16.** Donner des mots courts aux symboles fréquents et des mots plus longs aux moins fréquents est une idée directrice, à appliquer sans négliger la décodabilité.
 
-## Vérifiez vos acquis — solutions incluses
+## Vérifiez vos acquis — d'abord sans correction
 
-1. **Question.** Probabilités $(1/2,1/2)$, longueurs $(1,3)$ : trouver $L$. **Réponse.** $L=2$.
-2. **Question.** Pour $(3/4,1/4)$ et longueurs $(1,2)$ : trouver $L$. **Réponse.** $3/4+1/2=5/4=1{,}25$.
-3. **Question.** Pourquoi $L(c_1)=9/4$ ne suffit-il pas à approuver $c_1$ ? **Réponse.** Le code est ambigu : $c_1(x)=c_1(zy)$.
-4. **Question.** Une moyenne $1{,}75$ peut-elle être améliorée ici ? **Réponse.** Oui, le code $d$ atteint $1{,}5$.
-5. **Question.** Le fait qu'une moyenne baisse garantit-il la sécurité du message ? **Réponse.** Non ; longueur, décodage et confidentialité sont des propriétés différentes.
+Rédigez les calculs et les justifications sur papier avant d'ouvrir la correction. Pour vous autoévaluer, vérifiez à la fois le résultat, la méthode et les unités ou hypothèses demandées. Cette activité n'est pas notée automatiquement.
+
+1. Probabilités $(1/2,1/2)$, longueurs $(1,3)$ : trouver $L$.
+2. Pour $(3/4,1/4)$ et longueurs $(1,2)$ : trouver $L$.
+3. Pourquoi $L(c_1)=9/4$ ne suffit-il pas à approuver $c_1$ ? Donnez une collision explicite.
+4. Sans consulter la section 04, proposez un code admissible dont la moyenne est inférieure à $1{,}75$ pour la distribution de l'exemple. Justifiez la décodabilité, calculez la moyenne et expliquez ce que cela prouve.
+5. Le fait qu'une moyenne baisse garantit-il la sécurité du message ?
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. $L=2$.
+2. $3/4+1/2=5/4=1{,}25$.
+3. Le code est ambigu : $c_1(x)=c_1(zy)$.
+4. Le code préfixe $d$ (0,10,11) atteint $1{,}5$. Il réfute l'optimalité de c2 ; cela ne prouve pas à lui seul l'optimalité de d. Tout autre contre-exemple admissible calculé correctement convient.
+5. Non ; longueur, décodage et confidentialité sont des propriétés différentes.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Suite.** [L48](/fr/lessons/L48/) relie la quantité d'information aux probabilités.
 

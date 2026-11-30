@@ -96,6 +96,7 @@ export default function LogicWorkshop({ locale }: { locale: Locale }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const focus = useRef<HTMLHeadingElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
   const position =
     results.length -
     Number(feedback?.state === 'correct' || feedback?.state === 'revealed');
@@ -103,8 +104,8 @@ export default function LogicWorkshop({ locale }: { locale: Locale }) {
   const needsReview = results.filter((result) => !result.firstTry);
 
   useEffect(() => {
-    focus.current?.focus();
-  }, [current, finished]);
+    (nextButton.current ?? focus.current)?.focus();
+  }, [current, final, finished]);
 
   function openQuestion(question: PublicQuestion) {
     setCurrent(question);
@@ -171,10 +172,6 @@ export default function LogicWorkshop({ locale }: { locale: Locale }) {
         ];
         setResults(updated);
         setFinished(updated.length === questions.length);
-        if (updated.length < questions.length)
-          requestAnimationFrame(() =>
-            document.getElementById('logic-next')?.focus(),
-          );
       }
     } catch {
       setError(true);
@@ -450,6 +447,7 @@ export default function LogicWorkshop({ locale }: { locale: Locale }) {
           </div>
           {final && (
             <button
+              ref={nextButton}
               type="button"
               id="logic-next"
               className="logic-action"
