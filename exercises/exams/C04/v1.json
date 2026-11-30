@@ -15,7 +15,7 @@
         "L43",
         "L44"
       ],
-      "objective": "L43-O04",
+      "objective": "binary-capacity-substitution",
       "difficulty": "easy",
       "prerequisites": [
         "L43",
@@ -71,7 +71,7 @@
         "L45",
         "L51"
       ],
-      "objective": "L45-O03",
+      "objective": "collision-kraft-necessity",
       "difficulty": "medium",
       "prerequisites": [
         "L45",
@@ -120,7 +120,7 @@
         "L47",
         "L48"
       ],
-      "objective": "L46-O03",
+      "objective": "weighted-length-entropy",
       "difficulty": "medium",
       "prerequisites": [
         "L46",
@@ -184,7 +184,7 @@
       "assessedLessons": [
         "L49"
       ],
-      "objective": "L49-O03",
+      "objective": "huffman-tree-ties",
       "difficulty": "hard",
       "prerequisites": [
         "L49"
@@ -238,7 +238,7 @@
       "assessedLessons": [
         "L50"
       ],
-      "objective": "L50-O03",
+      "objective": "decision-tree-mean",
       "difficulty": "medium",
       "prerequisites": [
         "L50"
@@ -292,7 +292,7 @@
       "assessedLessons": [
         "L52"
       ],
-      "objective": "L52-O03",
+      "objective": "gibbs-proof",
       "difficulty": "hard",
       "prerequisites": [
         "L52"
@@ -300,8 +300,8 @@
       "type": "numeric",
       "paperWork": true,
       "prompt": {
-        "fr": "Soient p=(1/2,1/2) et q=(1/4,3/4). Pour un autre modèle q′=(1/2,1/2), calculez H(p) et l’entropie croisée −Σ pᵢ log₂(q′ᵢ). Sur papier, démontrez le lemme de Gibbs à partir de ln(t) ≤ t−1 pour t>0 et expliquez pourquoi l’inégalité est stricte pour q.",
-        "en": "Let p=(1/2,1/2) and q=(1/4,3/4). For another model q′=(1/2,1/2), compute H(p) and cross entropy −Σ pᵢ log₂(q′ᵢ). On paper prove Gibbs’ lemma from ln(t) ≤ t−1 for t>0 and explain why the inequality is strict for q."
+        "fr": "Soient les lois p=(1/4,1/2,1/4) et q=(1/2,1/4,1/4). Calculez H(p) et l’entropie croisée −Σ pᵢ log₂(qᵢ). Sur papier, démontrez le lemme de Gibbs à partir de ln(t) ≤ t−1 pour t>0 et expliquez pourquoi l’inégalité est stricte ici.",
+        "en": "Let p=(1/4,1/2,1/4) and q=(1/2,1/4,1/4) be distributions. Compute H(p) and cross entropy −Σ pᵢ log₂(qᵢ). On paper prove Gibbs’ lemma from ln(t) ≤ t−1 for t>0 and explain why the inequality is strict here."
       },
       "fields": [
         {
@@ -310,20 +310,20 @@
             "fr": "H(p)",
             "en": "H(p)"
           },
-          "answer": "1"
+          "answer": "3/2"
         },
         {
           "id": "cross",
           "label": {
-            "fr": "Entropie croisée avec q′",
-            "en": "Cross entropy with q′"
+            "fr": "Entropie croisée avec q",
+            "en": "Cross entropy with q"
           },
-          "answer": "1"
+          "answer": "7/4"
         }
       ],
       "explanation": {
-        "fr": "H(p)=1 et q′=p donne une entropie croisée de 1. Pour des lois strictement positives normalisées, prendre t=qᵢ/pᵢ, multiplier par pᵢ, puis sommer : Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ(qᵢ−pᵢ)=0. Diviser par ln(2)>0 et changer de signe donne −Σ pᵢ log₂(qᵢ) ≥ H(p). Égalité seulement si tous les qᵢ=pᵢ ; ici q≠p.",
-        "en": "H(p)=1 and q′=p gives cross entropy 1. For strictly positive normalized distributions, set t=qᵢ/pᵢ, multiply by pᵢ, then sum: Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ(qᵢ−pᵢ)=0. Divide by ln(2)>0 and change sign to obtain −Σ pᵢ log₂(qᵢ) ≥ H(p). Equality only if every qᵢ=pᵢ; here q≠p."
+        "fr": "H(p)=2/4+1/2+2/4=3/2. Les surprises selon q sont 1,2,2 : l’entropie croisée est 1/4+1+2/4=7/4. Pour des lois strictement positives normalisées, prendre t=qᵢ/pᵢ, multiplier par pᵢ, puis sommer : Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ(qᵢ−pᵢ)=0. Diviser par ln(2)>0 et changer de signe donne −Σ pᵢ log₂(qᵢ) ≥ H(p). Égalité seulement si tous les qᵢ=pᵢ ; ici q≠p.",
+        "en": "H(p)=2/4+1/2+2/4=3/2. The surprises under q are 1,2,2: cross entropy is 1/4+1+2/4=7/4. For strictly positive normalized distributions, set t=qᵢ/pᵢ, multiply by pᵢ, then sum: Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ(qᵢ−pᵢ)=0. Divide by ln(2)>0 and change sign to obtain −Σ pᵢ log₂(qᵢ) ≥ H(p). Equality only if every qᵢ=pᵢ; here q≠p."
       },
       "pitfall": {
         "fr": "Ne pas oublier la normalisation, le changement de signe ou la condition d’égalité.",
@@ -346,7 +346,7 @@
       "assessedLessons": [
         "L53"
       ],
-      "objective": "L53-O03",
+      "objective": "entropy-bound-proof",
       "difficulty": "hard",
       "prerequisites": [
         "L53"
@@ -408,7 +408,7 @@
       "assessedLessons": [
         "L54"
       ],
-      "objective": "L54-O03",
+      "objective": "iid-block-huffman-shannon",
       "difficulty": "hard",
       "prerequisites": [
         "L54"
@@ -470,7 +470,7 @@
       "assessedLessons": [
         "L55"
       ],
-      "objective": "L55-O03",
+      "objective": "lzw-encoder-trace",
       "difficulty": "hard",
       "prerequisites": [
         "L55"
@@ -525,7 +525,7 @@
         "L56",
         "L57"
       ],
-      "objective": "L56-O03",
+      "objective": "lzw-decoder-special-case-cost",
       "difficulty": "hard",
       "prerequisites": [
         "L56",

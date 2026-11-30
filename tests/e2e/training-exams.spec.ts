@@ -337,3 +337,64 @@ test('grading rejects cross-origin, foreign owner, stale version, extra fields a
   expect((await result.json()).score).toBe(0);
   expect(result.headers()['cache-control']).toBe('private, no-store');
 });
+
+
+for (const locale of ['fr', 'en']) {
+  test(`C04 constructed paper, deferred rubric and separate marks (${locale})`, async ({
+    page,
+    request,
+    context,
+  }) => {
+    await session(request, context);
+    const response = await page.goto(`/${locale}/training-exams/C04/`);
+    expect(response!.headers()['cache-control']).toBe('private, no-store');
+    const html = await response!.text();
+    expect(html).not.toContain('&quot;rubric&quot;');
+    expect(html).not.toContain('&quot;answer&quot;');
+    await expect(page.locator('.exam-preparation')).toContainText('L57');
+    await expect(page.locator('.exam-preparation')).toContainText('90 min');
+    await page
+      .getByRole('button', { name: /Commencer l’examen|Start the exam/ })
+      .click();
+    await expect(page.locator('[data-question]')).toHaveCount(10);
+    await expect(page.locator('.exam-options')).toHaveCount(0);
+    await expect(page.locator('.exam-paper-rubric')).toHaveCount(0);
+    for (const q of bank('C04').questions) {
+      if (q.type !== 'numeric') throw new Error('Expected numeric');
+      for (const f of q.fields)
+        await page.locator(`input[name="${q.id}-${f.id}"]`).fill(f.answer);
+    }
+    await page.reload();
+    await expect(page.locator('input[name="C04-M01-Q01-width"]')).toHaveValue('3');
+    await page
+      .getByRole('button', { name: /Terminer et corriger|Finish and mark/ })
+      .click();
+    await expect(page.locator('.exam-paper-rubric')).toHaveCount(0);
+    await page
+      .getByRole('button', {
+        name: /Confirmer et voir la correction|Confirm and view solutions/,
+      })
+      .click();
+    await expect(page.locator('#exam-result-title')).toHaveText('10 / 10');
+    const rubrics = page.locator('.exam-paper-rubric select');
+    await expect(rubrics).toHaveCount(20);
+    const estimate = page.locator('[data-estimated-score]');
+    await expect(estimate).not.toContainText('20 / 20');
+    for (const select of await rubrics.all()) await select.selectOption('yes');
+    await expect(estimate).toContainText('20 / 20');
+    await rubrics.first().selectOption('no');
+    await expect(estimate).toContainText('19.5 / 20');
+    await rubrics.first().selectOption('');
+    await expect(estimate).not.toContainText('19.5 / 20');
+    await page.setViewportSize({ width: 320, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    await page
+      .getByRole('button', {
+        name: /Recommencer le même sujet|Repeat the same paper/,
+      })
+      .click();
+    await expect(page.locator('.exam-paper-rubric')).toHaveCount(0);
+  });
+}

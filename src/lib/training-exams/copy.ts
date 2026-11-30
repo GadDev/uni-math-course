@@ -151,6 +151,8 @@ export const constructedExamCopy = {
     marking:
       '10 points automatiques : 1 par résultat numérique entièrement correct. 10 points d’autoévaluation : deux critères de 0,5 par problème. Aucun QCM ni point négatif.',
     paper: 'Rédigez la démarche demandée sur papier avant de saisir les résultats.',
+    questionMarks: '2 points : résultat numérique /1 et démarche /1',
+    manualPrivacy: 'Autoévaluation temporaire, non sauvegardée ; ni correction automatique de preuve, ni note officielle.',
     automatic: 'Résultats numériques (correction automatique)',
     manual: 'Démarche sur papier (autoévaluation)',
     choose: 'À évaluer',
@@ -167,6 +169,8 @@ export const constructedExamCopy = {
     marking:
       '10 automatic points: 1 per fully correct numeric result. 10 self-assessed points: two half-point criteria per problem. No multiple choice or negative marking.',
     paper: 'Write the requested reasoning on paper before entering the results.',
+    questionMarks: '2 points: numeric result /1 and written reasoning /1',
+    manualPrivacy: 'Temporary self-assessment, not saved; neither automated proof grading nor an official mark.',
     automatic: 'Numeric results (automatic marking)',
     manual: 'Written work (self-assessment)',
     choose: 'Not assessed',

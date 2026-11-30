@@ -35,12 +35,6 @@ export default function TrainingExam({
   const paper = constructedExamCopy[locale];
   const constructed = exam.questions.some((q) => q.paperWork);
   const [selfMarks, setSelfMarks] = useState<Record<string, string>>({});
-  const criteria = result?.questions.flatMap((q) =>
-    (q.rubric ?? []).map((_, i) => `${q.id}-${i}`),
-  ) ?? [];
-  const assessed = criteria.every((id) => Object.hasOwn(selfMarks, id));
-  const manualScore = criteria.filter((id) => selfMarks[id] === 'yes').length / 2;
-  const manualMaximum = criteria.length / 2;
   const key = `um-practice:exam:${exam.id}:v${exam.version}`;
   const [responses, setResponses] = useState<ExamResponses>({});
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -54,6 +48,16 @@ export default function TrainingExam({
   const [unavailable, setUnavailable] = useState(false);
   const [storageUnavailable, setStorageUnavailable] = useState(false);
   const [result, setResult] = useState<ExamResult | null>(null);
+  const criteria =
+    result?.questions.flatMap((q) =>
+      (q.rubric ?? []).map((_, i) => `${q.id}-${i}`),
+    ) ?? [];
+  const assessed =
+    criteria.length === exam.questions.length * 2 &&
+    criteria.every((id) => Object.hasOwn(selfMarks, id));
+  const manualScore =
+    criteria.filter((id) => selfMarks[id] === 'yes').length / 2;
+  const manualMaximum = exam.questions.length;
   const [repeated, setRepeated] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const request = useRef<AbortController | null>(null);
@@ -241,7 +245,11 @@ export default function TrainingExam({
             {locale === 'fr'
               ? 'Leçons évaluées (thèmes sélectionnés) : '
               : 'Assessed lessons (selected topics): '}
-            {[...new Set(exam.questions.flatMap((q) => q.assessedLessons ?? [q.lessonId]))]
+            {[
+              ...new Set(
+                exam.questions.flatMap((q) => q.assessedLessons ?? [q.lessonId]),
+              ),
+            ]
               .sort()
               .join(', ')}
             .
@@ -297,14 +305,19 @@ export default function TrainingExam({
               className="exam-results"
               aria-labelledby="exam-result-title"
             >
-              <p className="eyebrow">{constructed ? paper.automatic : t.score}</p>
+              <p className="eyebrow">
+                {constructed ? paper.automatic : t.score}
+              </p>
               <h2 id="exam-result-title" tabIndex={-1} ref={heading}>
                 {result.score} / {result.total}
               </h2>
               {constructed && (
                 <div aria-live="polite" className="constructed-score">
-                  <p>{paper.manual}: {manualScore} / {manualMaximum}</p>
                   <p>
+                    {paper.manual}: {manualScore} / {manualMaximum}
+                  </p>
+                  <p>{paper.manualPrivacy}</p>
+                  <p data-estimated-score>
                     {assessed
                       ? `${paper.estimate}: ${result.score + manualScore} / ${result.total + manualMaximum}`
                       : paper.pending}
@@ -316,7 +329,7 @@ export default function TrainingExam({
                 {progressCopy[locale].activitySessionOnly}
               </p>
               <h3>{t.reviewPlan}</h3>
-              {result.score === result.total && !constructed ? (
+              {result.score === result.total && (!constructed || (assessed && manualScore === manualMaximum)) ? (
                 <p>{t.mastered}</p>
               ) : (
                 <ul>
@@ -328,11 +341,11 @@ export default function TrainingExam({
                             !result.questions.find((r) => r.id === q.id)
                               ?.correct ||
                             (q.paperWork &&
-                              (result.questions.find((r) => r.id === q.id)?.rubric ?? []).some(
-                                (_, i) => selfMarks[`${q.id}-${i}`] !== 'yes',
+                              [0, 1].some(
+                                (i) => selfMarks[`${q.id}-${i}`] !== 'yes',
                               )),
                         )
-                        .map((q) => q.lessonId),
+                        .flatMap((q) => q.assessedLessons ?? [q.lessonId]),
                     ),
                   ].map((lesson) => (
                     <li key={lesson}>
@@ -387,6 +400,9 @@ export default function TrainingExam({
                   <h2>
                     {String(i + 1).padStart(2, '0')} <span>{t.question}</span>
                   </h2>
+                  {q.paperWork && (
+                    <p className="status">{paper.questionMarks}</p>
+                  )}
                   <p id={`${q.id}-prompt`}>
                     <Tex text={q.prompt[locale]} />
                   </p>
@@ -539,7 +555,9 @@ export default function TrainingExam({
                             const id = `${q.id}-${index}`;
                             return (
                               <label className="self-mark" key={id}>
-                                <span><Tex text={criterion[locale]} /></span>
+                                <span>
+                                  <Tex text={criterion[locale]} />
+                                </span>
                                 <select
                                   value={selfMarks[id] ?? ''}
                                   onChange={(event) => {
