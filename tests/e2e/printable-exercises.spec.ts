@@ -25,9 +25,9 @@ for (const locale of ['fr', 'en'] as const) {
       await expect(
         page.locator('#chapter-04 .printable-document a[download]'),
       ).toHaveCount(2);
-      await expect(
-        page.locator('#chapter-04-ninja a[download]'),
-      ).toHaveCount(2);
+      await expect(page.locator('#chapter-04-ninja a[download]')).toHaveCount(
+        2,
+      );
       const chapterDownloads = page.locator('#chapter-03 a[download]');
       await expect(chapterDownloads).toHaveCount(4);
       for (const link of await chapterDownloads.all()) {

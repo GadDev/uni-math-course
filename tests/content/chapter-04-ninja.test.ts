@@ -15,9 +15,7 @@ test('compact C04 paper covers all fifteen lessons with exact page references', 
   assert.equal(chapter4NinjaProblems.length, 10);
   assert.deepEqual(
     chapter4NinjaProblems.map((problem) => problem.id),
-    Array.from({ length: 10 }, (_, i) =>
-      'N' + String(i + 1).padStart(2, '0'),
-    ),
+    Array.from({ length: 10 }, (_, i) => 'N' + String(i + 1).padStart(2, '0')),
   );
   assert.deepEqual(
     chapter4NinjaProblems.map((problem) => problem.page),

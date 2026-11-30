@@ -20,7 +20,9 @@ const title = fr
 const exerciseLabel = fr
   ? 'Cahier d’exercices (FR)'
   : 'Exercise paper (French)';
-const solutionLabel = fr ? 'Corrigé détaillé (FR)' : 'Worked solutions (French)';
+const solutionLabel = fr
+  ? 'Corrigé détaillé (FR)'
+  : 'Worked solutions (French)';
 ---
 
 <section
@@ -44,7 +46,9 @@ const solutionLabel = fr ? 'Corrigé détaillé (FR)' : 'Worked solutions (Frenc
           <h3>{fr ? 'Pour cette leçon' : 'For this lesson'}</h3>
           {problems.map((problem) => (
             <div class="ninja-selection">
-              <strong>{problem.id} · p. {problem.page}</strong>
+              <strong>
+                {problem.id} · p. {problem.page}
+              </strong>
               <a href={`/${exercises.path}#page=${problem.page}`}>
                 {exerciseLabel} · p. {problem.page}
               </a>
