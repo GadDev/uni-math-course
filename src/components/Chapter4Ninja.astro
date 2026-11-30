@@ -1,0 +1,105 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Locale } from '../lib/i18n';
+import {
+  chapter4Ninja,
+  ninjaProblemsForLesson,
+} from '../lib/chapter-04-ninja';
+interface Props {
+  locale: Locale;
+  lessonId?: string;
+}
+const { locale, lessonId } = Astro.props;
+const fr = locale === 'fr';
+const { exercises, solutions } = chapter4Ninja;
+const available = [exercises, solutions].every((document) =>
+  existsSync(join(process.cwd(), 'public', document.path)),
+);
+const problems = lessonId ? ninjaProblemsForLesson(lessonId) : [];
+const title = fr
+  ? 'Math Ninja · Théorie de l’information'
+  : 'Math Ninja · Information theory';
+const exerciseLabel = fr ? 'Cahier d’exercices (FR)' : 'Exercise paper (French)';
+const solutionLabel = fr ? 'Corrigé détaillé (FR)' : 'Worked solutions (French)';
+---
+
+<section
+  id="chapter-04-ninja"
+  class="chapter-04-ninja"
+  aria-labelledby="chapter-04-ninja-title"
+>
+  <p class="eyebrow">
+    {fr ? 'ENTRAÎNEMENT SUR PAPIER' : 'PAPER PRACTICE'} · L43–L57
+  </p>
+  <h2 id="chapter-04-ninja-title">{title}</h2>
+  <p>
+    {fr
+      ? '10 problèmes de synthèse difficiles · 40 points · 120 minutes conseillées. Deux PDF A4 de 5 pages chacun, en français. Sujet original, non officiel ; durée et barème indicatifs.'
+      : '10 difficult synthesis problems · 40 marks · suggested 120 minutes. Two 5-page A4 PDFs, in French. Original, unofficial practice; timing and marks are advisory.'}
+  </p>
+  {available ? (
+    <>
+      {problems.length > 0 && (
+        <div class="ninja-selections">
+          <h3>{fr ? 'Pour cette leçon' : 'For this lesson'}</h3>
+          {problems.map((problem) => (
+            <div class="ninja-selection">
+              <strong>{problem.id} · p. {problem.page}</strong>
+              <a href={`/${exercises.path}#page=${problem.page}`}>
+                {exerciseLabel} · p. {problem.page}
+              </a>
+              <a href={`/${solutions.path}#page=${problem.page}`}>
+                {solutionLabel} · p. {problem.page}
+              </a>
+            </div>
+          ))}
+          <p>
+            {fr
+              ? 'Si le lecteur PDF n’ouvre pas la page indiquée, utilisez le numéro affiché. Certains problèmes mobilisent plusieurs leçons.'
+              : 'If your PDF viewer does not open the selected page, use the displayed page number. Some problems combine several lessons.'}
+          </p>
+        </div>
+      )}
+      <div class="ninja-downloads">
+        <a
+          class="primary-link"
+          href={'/' + exercises.path}
+          type="application/pdf"
+          download
+        >
+          {exerciseLabel} · PDF
+        </a>
+        <a href={'/' + solutions.path} type="application/pdf" download>
+          {solutionLabel} · PDF
+        </a>
+      </div>
+    </>
+  ) : (
+    <p role="status">
+      {fr
+        ? 'Les deux PDF sont en attente de publication.'
+        : 'Both PDFs are awaiting publication.'}
+    </p>
+  )}
+</section>
+
+<style>
+  .chapter-04-ninja {
+    border-top: 1px solid var(--soft-line);
+    margin-block: 1.5rem;
+    padding-block: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .ninja-downloads,
+  .ninja-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1rem;
+    margin-block: 0.75rem;
+  }
+  .ninja-selection a {
+    text-decoration: underline;
+  }
+</style>
