@@ -130,6 +130,32 @@ test('chapter and LZW links resolve only to existing locale-aware Astro sources'
   }
 });
 
+test('printable exercise links resolve to the bilingual page and its generated chapter anchors', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'uni-math-printable-links-'));
+  try {
+    const readme = join(root, 'README.md');
+    const pages = join(root, 'src/pages/[locale]');
+    await mkdir(pages, { recursive: true });
+    await writeFile(
+      readme,
+      '# Test\n\n[Workbook](/fr/exercises/#chapter-04)\n[Workbooks](/en/exercises/)\n',
+    );
+    await assert.rejects(validateRepository(root, []), /missing link target/);
+    await writeFile(join(pages, 'exercises.astro'), '<main/>');
+    assert.equal(await validateRepository(root, []), 1);
+    await writeFile(
+      readme,
+      '# Test\n\n[Workbook](/en/exercises/#chapter-99)\n',
+    );
+    await assert.rejects(
+      validateRepository(root, []),
+      /missing heading anchor/,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test('logic workshop links resolve only for supported locales and an existing source', async () => {
   const root = await mkdtemp(join(tmpdir(), 'uni-math-workshop-links-'));
   try {

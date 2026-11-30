@@ -1,0 +1,1237 @@
+{
+  "lessonId": "L49",
+  "version": 3,
+  "exerciseCount": 15,
+  "exercises": [
+    {
+      "id": "L49-E01",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O01",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Deux lettres A et B ont les effectifs 5 et 1. On dispose de deux mots codes distincts et préfixes de longueurs 1 et 3. Quelle affectation minimise le coût parmi ces deux choix ?",
+        "en": "Letters A and B have counts 5 and 1. Two distinct prefix-free codewords of lengths 1 and 3 are available. Which assignment minimizes cost among these two choices?"
+      },
+      "hint": {
+        "fr": "Comparez les deux sommes effectif × longueur.",
+        "en": "Compare the two count × length sums."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "A : 3 bits ; B : 1 bit",
+            "en": "A: 3 bits; B: 1 bit"
+          },
+          "feedback": {
+            "fr": "Le mot long est répété cinq fois, pour un coût supérieur.",
+            "en": "The long word is repeated five times, increasing cost."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Les deux coûts sont égaux.",
+            "en": "The two costs are equal."
+          },
+          "feedback": {
+            "fr": "Les poids sont différents.",
+            "en": "The weights differ."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "A : 1 bit ; B : 3 bits",
+            "en": "A: 1 bit; B: 3 bits"
+          },
+          "feedback": {
+            "fr": "A reçoit la longueur 1 : 5×1+1×3=8, contre 5×3+1×1=16. Cette comparaison ne démontre pas une optimalité parmi toutes les tables.",
+            "en": "A gets length 1: 5×1+1×3=8, versus 5×3+1×1=16. This comparison does not prove optimality among all codebooks."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "A reçoit la longueur 1 : 5×1+1×3=8, contre 5×3+1×1=16. Cette comparaison ne démontre pas une optimalité parmi toutes les tables.",
+        "en": "A gets length 1: 5×1+1×3=8, versus 5×3+1×1=16. This comparison does not prove optimality among all codebooks."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E02",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O02",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:10, B:5, C:3, D:2. Quel est le poids du premier nœud fusionné ?",
+        "en": "Frequencies A:10, B:5, C:3, D:2. What is the first merged node’s weight?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "2 + 3 = 5.",
+            "en": "2 + 3 = 5."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$6$",
+            "en": "$6$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : 2 + 3 = 5.",
+            "en": "Revisit the tree: 2 + 3 = 5."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$7$",
+            "en": "$7$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : 2 + 3 = 5.",
+            "en": "Revisit the tree: 2 + 3 = 5."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "2 + 3 = 5.",
+        "en": "2 + 3 = 5."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E03",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O03",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:9, B:6, C:3, D:2. Quel est le poids de la racine de l’arbre Huffman ?",
+        "en": "Frequencies A:9, B:6, C:3, D:2. What is the Huffman root weight?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$22$",
+            "en": "$22$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : Le poids de la racine est la somme 20.",
+            "en": "Revisit the tree: The root weight is the total 20."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$20$",
+            "en": "$20$"
+          },
+          "feedback": {
+            "fr": "Le poids de la racine est la somme 20.",
+            "en": "The root weight is the total 20."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$21$",
+            "en": "$21$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : Le poids de la racine est la somme 20.",
+            "en": "Revisit the tree: The root weight is the total 20."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Le poids de la racine est la somme 20.",
+        "en": "The root weight is the total 20."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E04",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:7, B:4, C:2, D:1. Quelle longueur en bits Huffman donne-t-il à A ?",
+        "en": "Frequencies A:7, B:4, C:2, D:1. How many Huffman bits encode A?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne A=0, longueur 1.",
+            "en": "Revisit the tree: The tree yields A=0, length 1."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$3$",
+            "en": "$3$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne A=0, longueur 1.",
+            "en": "Revisit the tree: The tree yields A=0, length 1."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$1$",
+            "en": "$1$"
+          },
+          "feedback": {
+            "fr": "La construction donne A=0, longueur 1.",
+            "en": "The tree yields A=0, length 1."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "La construction donne A=0, longueur 1.",
+        "en": "The tree yields A=0, length 1."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E05",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:14, B:7, C:4, D:3. Quelle longueur en bits Huffman donne-t-il à B ?",
+        "en": "Frequencies A:14, B:7, C:4, D:3. How many Huffman bits encode B?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$2$",
+            "en": "$2$"
+          },
+          "feedback": {
+            "fr": "La construction donne B=10, longueur 2.",
+            "en": "The tree yields B=10, length 2."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$3$",
+            "en": "$3$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne B=10, longueur 2.",
+            "en": "Revisit the tree: The tree yields B=10, length 2."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne B=10, longueur 2.",
+            "en": "Revisit the tree: The tree yields B=10, length 2."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "La construction donne B=10, longueur 2.",
+        "en": "The tree yields B=10, length 2."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E06",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:16, B:8, C:4, D:4. Quelle longueur en bits Huffman donne-t-il à C ?",
+        "en": "Frequencies A:16, B:8, C:4, D:4. How many Huffman bits encode C?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne C=110, longueur 3.",
+            "en": "Revisit the tree: The tree yields C=110, length 3."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$3$",
+            "en": "$3$"
+          },
+          "feedback": {
+            "fr": "La construction donne C=110, longueur 3.",
+            "en": "The tree yields C=110, length 3."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne C=110, longueur 3.",
+            "en": "Revisit the tree: The tree yields C=110, length 3."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "La construction donne C=110, longueur 3.",
+        "en": "The tree yields C=110, length 3."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E07",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:12, B:6, C:4, D:2. Quelle longueur en bits Huffman donne-t-il à D ?",
+        "en": "Frequencies A:12, B:6, C:4, D:2. How many Huffman bits encode D?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne D=110, longueur 3.",
+            "en": "Revisit the tree: The tree yields D=110, length 3."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : La construction donne D=110, longueur 3.",
+            "en": "Revisit the tree: The tree yields D=110, length 3."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$3$",
+            "en": "$3$"
+          },
+          "feedback": {
+            "fr": "La construction donne D=110, longueur 3.",
+            "en": "The tree yields D=110, length 3."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "La construction donne D=110, longueur 3.",
+        "en": "The tree yields D=110, length 3."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E08",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O05",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:13, B:7, C:3, D:2. Quelle longueur moyenne Huffman en bits par symbole ?",
+        "en": "Frequencies A:13, B:7, C:3, D:2. What is average Huffman bits per symbol?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$42/25$",
+            "en": "$42/25$"
+          },
+          "feedback": {
+            "fr": "Avec A=1, B=01, C=001, D=000, on calcule 42/25 = 42/25.",
+            "en": "With A=1, B=01, C=001, D=000, the weighted mean is 42/25 = 42/25."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$67/25$",
+            "en": "$67/25$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : Avec A=1, B=01, C=001, D=000, on calcule 42/25 = 42/25.",
+            "en": "Revisit the tree: With A=1, B=01, C=001, D=000, the weighted mean is 42/25 = 42/25."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$92/25$",
+            "en": "$92/25$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : Avec A=1, B=01, C=001, D=000, on calcule 42/25 = 42/25.",
+            "en": "Revisit the tree: With A=1, B=01, C=001, D=000, the weighted mean is 42/25 = 42/25."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Avec A=1, B=01, C=001, D=000, on calcule 42/25 = 42/25.",
+        "en": "With A=1, B=01, C=001, D=000, the weighted mean is 42/25 = 42/25."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E09",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O04",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:18, B:9, C:5, D:4. Triez par poids, puis par plus petite lettre du sous-arbre ; le premier minimum va à gauche (0), le second à droite (1). coder ABCD.",
+        "en": "Frequencies A:18, B:9, C:5, D:4. Sort by weight, then the smallest letter in the subtree; put the first minimum on the left (0), the second on the right (1). Encode ABCD."
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "0101111100",
+            "en": "0101111100"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : A=0, B=10, C=111, D=110; ABCD=010111110.",
+            "en": "Revisit the tree: A=0, B=10, C=111, D=110; ABCD=010111110."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "010111110",
+            "en": "010111110"
+          },
+          "feedback": {
+            "fr": "A=0, B=10, C=111, D=110; ABCD=010111110.",
+            "en": "A=0, B=10, C=111, D=110; ABCD=010111110."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "110111110",
+            "en": "110111110"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : A=0, B=10, C=111, D=110; ABCD=010111110.",
+            "en": "Revisit the tree: A=0, B=10, C=111, D=110; ABCD=010111110."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "A=0, B=10, C=111, D=110; ABCD=010111110.",
+        "en": "A=0, B=10, C=111, D=110; ABCD=010111110."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E10",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O04",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:20, B:10, C:6, D:4. Combien de bits occupe AB dans le code Huffman ?",
+        "en": "Frequencies A:20, B:10, C:6, D:4. How many bits does AB use in the Huffman code?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$4$",
+            "en": "$4$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : A a 1 bits et B 2; total 3.",
+            "en": "Revisit the tree: A has 1 bits and B has 2; total 3."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$5$",
+            "en": "$5$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : A a 1 bits et B 2; total 3.",
+            "en": "Revisit the tree: A has 1 bits and B has 2; total 3."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$3$",
+            "en": "$3$"
+          },
+          "feedback": {
+            "fr": "A a 1 bits et B 2; total 3.",
+            "en": "A has 1 bits and B has 2; total 3."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "A a 1 bits et B 2; total 3.",
+        "en": "A has 1 bits and B has 2; total 3."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E11",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O05",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:8, B:4, C:2, D:2. Quelle longueur moyenne Huffman en bits par symbole ?",
+        "en": "Frequencies A:8, B:4, C:2, D:2. What is average Huffman bits per symbol?"
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "$7/4$",
+            "en": "$7/4$"
+          },
+          "feedback": {
+            "fr": "Avec A=0, B=10, C=110, D=111, on calcule 28/16 = 7/4.",
+            "en": "With A=0, B=10, C=110, D=111, the weighted mean is 28/16 = 7/4."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "$11/4$",
+            "en": "$11/4$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : Avec A=0, B=10, C=110, D=111, on calcule 28/16 = 7/4.",
+            "en": "Revisit the tree: With A=0, B=10, C=110, D=111, the weighted mean is 28/16 = 7/4."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "$15/4$",
+            "en": "$15/4$"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : Avec A=0, B=10, C=110, D=111, on calcule 28/16 = 7/4.",
+            "en": "Revisit the tree: With A=0, B=10, C=110, D=111, the weighted mean is 28/16 = 7/4."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Avec A=0, B=10, C=110, D=111, on calcule 28/16 = 7/4.",
+        "en": "With A=0, B=10, C=110, D=111, the weighted mean is 28/16 = 7/4."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E12",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O04",
+      "difficulty": "hard",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Fréquences A:9, B:6, C:3, D:2. Triez par poids, puis par plus petite lettre du sous-arbre ; le premier minimum va à gauche (0), le second à droite (1). coder ABCD.",
+        "en": "Frequencies A:9, B:6, C:3, D:2. Sort by weight, then the smallest letter in the subtree; put the first minimum on the left (0), the second on the right (1). Encode ABCD."
+      },
+      "hint": {
+        "fr": "Fusionnez les deux poids les plus légers et réinsérez le nœud obtenu.",
+        "en": "Merge the two lightest nodes, then return the merged node to the pool."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "0111011000",
+            "en": "0111011000"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : A=0, B=11, C=101, D=100; ABCD=011101100.",
+            "en": "Revisit the tree: A=0, B=11, C=101, D=100; ABCD=011101100."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "011101100",
+            "en": "011101100"
+          },
+          "feedback": {
+            "fr": "A=0, B=11, C=101, D=100; ABCD=011101100.",
+            "en": "A=0, B=11, C=101, D=100; ABCD=011101100."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "111101100",
+            "en": "111101100"
+          },
+          "feedback": {
+            "fr": "Reprenez l’arbre : A=0, B=11, C=101, D=100; ABCD=011101100.",
+            "en": "Revisit the tree: A=0, B=11, C=101, D=100; ABCD=011101100."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "A=0, B=11, C=101, D=100; ABCD=011101100.",
+        "en": "A=0, B=11, C=101, D=100; ABCD=011101100."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E13",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Effectifs A:14, B:7, C:4, D:3. Quelle suite donne les poids des nœuds créés par les trois fusions de Huffman ?",
+        "en": "Counts A:14, B:7, C:4, D:3. Which sequence gives the node weights created by the three Huffman merges?"
+      },
+      "hint": {
+        "fr": "Réinsérez chaque somme avant de choisir les deux minima suivants.",
+        "en": "Reinsert each sum before choosing the next two minima."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "7, 21, 28",
+            "en": "7, 21, 28"
+          },
+          "feedback": {
+            "fr": "Après la première fusion, les deux minima valent 7 et 7, pas 7 et 14.",
+            "en": "After the first merge the two minima are 7 and 7, not 7 and 14."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "11, 14, 28",
+            "en": "11, 14, 28"
+          },
+          "feedback": {
+            "fr": "La première fusion doit prendre 3 et 4.",
+            "en": "The first merge must take 3 and 4."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "7, 14, 28",
+            "en": "7, 14, 28"
+          },
+          "feedback": {
+            "fr": "3+4=7 ; 7+7=14 ; 14+14=28. La racine a le poids total 28.",
+            "en": "3+4=7; 7+7=14; 14+14=28. The root has total weight 28."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "3+4=7 ; 7+7=14 ; 14+14=28. La racine a le poids total 28.",
+        "en": "3+4=7; 7+7=14; 14+14=28. The root has total weight 28."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E14",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Quatre lettres ont des effectifs égaux. Huffman produit quatre mots de deux bits. Comparé à un code fixe minimal sur ces lettres, que peut-on garantir ?",
+        "en": "Four letters have equal counts. Huffman produces four two-bit words. Compared with a minimal fixed-length code on these letters, what can we guarantee?"
+      },
+      "hint": {
+        "fr": "Comparez les longueurs, puis distinguez les frais annexes.",
+        "en": "Compare lengths, then distinguish overhead."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Même coût de données ; pas de gain strict garanti.",
+            "en": "Same data cost; no strict saving guaranteed."
+          },
+          "feedback": {
+            "fr": "Les deux coûts de données valent deux bits par symbole. Huffman ne garantit pas un gain strict ; décrire l'arbre peut même ajouter un coût.",
+            "en": "Both data costs are two bits per symbol. Huffman does not guarantee a strict saving; describing the tree may add cost."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Huffman coûte toujours moins de deux bits par symbole.",
+            "en": "Huffman always costs less than two bits per symbol."
+          },
+          "feedback": {
+            "fr": "Ici toutes les longueurs valent deux.",
+            "en": "Here every length is two."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Le coût de l'arbre est automatiquement inclus dans L(c).",
+            "en": "The tree cost is automatically included in L(c)."
+          },
+          "feedback": {
+            "fr": "L(c) compte seulement les longueurs des mots codes pondérées.",
+            "en": "L(c) counts weighted codeword lengths only."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Les deux coûts de données valent deux bits par symbole. Huffman ne garantit pas un gain strict ; décrire l'arbre peut même ajouter un coût.",
+        "en": "Both data costs are two bits per symbol. Huffman does not guarantee a strict saving; describing the tree may add cost."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L49-E15",
+      "lessonId": "L49",
+      "version": 3,
+      "objectiveId": "L49-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Pourquoi un arbre de Huffman dont les symboles sont uniquement aux feuilles fournit-il un code à décodage unique ?",
+        "en": "Why does a Huffman tree with symbols only at leaves yield a uniquely decodable code?"
+      },
+      "hint": {
+        "fr": "Un trajet peut-il s'arrêter à une feuille puis continuer jusqu'à une autre feuille ?",
+        "en": "Can a path stop at a leaf and then continue to another leaf?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Tous les mots codes ont nécessairement la même longueur.",
+            "en": "All codewords must have the same length."
+          },
+          "feedback": {
+            "fr": "Huffman permet des feuilles de profondeurs différentes.",
+            "en": "Huffman permits leaves at different depths."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Les chemins vers les feuilles forment un code préfixe.",
+            "en": "Leaf paths form a prefix-free code."
+          },
+          "feedback": {
+            "fr": "Aucun chemin vers une feuille n'est le préfixe d'un autre chemin vers une feuille. Avec le même arbre et un flux valide, les blocs se lisent sans ambiguïté.",
+            "en": "No path to a leaf is a prefix of another leaf path. With the same tree and a valid stream, blocks are decoded unambiguously."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "La racine pèse la somme des effectifs, ce qui suffit.",
+            "en": "The root weight is the total count, which is sufficient."
+          },
+          "feedback": {
+            "fr": "Ce poids ne prouve pas la propriété de préfixe.",
+            "en": "That weight does not prove prefix-freeness."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Aucun chemin vers une feuille n'est le préfixe d'un autre chemin vers une feuille. Avec le même arbre et un flux valide, les blocs se lisent sans ambiguïté.",
+        "en": "No path to a leaf is a prefix of another leaf path. With the same tree and a valid stream, blocks are decoded unambiguously."
+      },
+      "prerequisites": [
+        "L48"
+      ],
+      "misconceptions": [
+        "huffman-reinsert-merged-node"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (60 pages)",
+        "referenceBasis": "Original project exercise; alignment and author self-check in docs/content/C04_OBJECTIVE_ALIGNMENT_L44_L45_L48_L49_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    }
+  ]
+}
