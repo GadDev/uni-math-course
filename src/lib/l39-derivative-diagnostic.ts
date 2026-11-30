@@ -5,7 +5,7 @@ type Stage = {
   label: Localized;
   answer: string;
   hint: Localized;
-  kind: 'polynomial' | 'domain';
+  kind: 'polynomial' | 'domain' | 'expanded';
 };
 type Path = { label: Localized; stages: Stage[] };
 type Challenge = {
@@ -122,11 +122,12 @@ export const derivativeChallenges: Challenge[] = [
         label: copy('Développer puis dériver', 'Expand then differentiate'),
         stages: [
           step(
-            'Réécriture polynomiale de la fonction',
-            'Polynomial rewriting of the function',
+            'Forme polynomiale développée de la fonction',
+            'Expanded polynomial form of the function',
             '2x^3+x^2',
             'Distribuez le facteur x^2 à chacun des termes.',
             'Distribute the factor x^2 to each term.',
+            'expanded',
           ),
           final(
             '6x^2+2x',
@@ -217,11 +218,12 @@ export const derivativeChallenges: Challenge[] = [
         label: copy('Développer puis dériver', 'Expand then differentiate'),
         stages: [
           step(
-            'Réécriture polynomiale de la fonction',
-            'Polynomial rewriting of the function',
+            'Forme polynomiale développée de la fonction',
+            'Expanded polynomial form of the function',
             '8x^3-36x^2+54x-27',
             'Développez le cube, en conservant tous les termes.',
             'Expand the cube, keeping every term.',
+            'expanded',
           ),
           final(
             '24x^2-72x+54',
@@ -275,8 +277,10 @@ export function checkDerivativeStage(
 ): 'correct' | 'different' | 'format' {
   const stage = derivativeChallenges[challenge]?.paths[path]?.stages[position];
   if (!stage || typeof raw !== 'string' || raw.length > 100) return 'format';
-  if (stage.kind === 'polynomial')
+  if (stage.kind !== 'domain') {
+    if (stage.kind === 'expanded' && /[()]/.test(raw)) return 'different';
     return comparePolynomial(raw, stage.answer);
+  }
   const domain = raw.replace(/\s/g, '').replace(/−/g, '-');
   if (domain === 'R' || domain === 'ℝ') return 'different';
   const match = /^x(?:!=|≠)(-?\d{1,6})$/.exec(domain);

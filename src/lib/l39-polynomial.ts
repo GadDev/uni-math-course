@@ -3,6 +3,9 @@
 type Polynomial = bigint[];
 
 function trim(p: Polynomial): Polynomial {
+  const limit = 10n ** 40n;
+  if (p.some((c) => c > limit || c < -limit))
+    throw new RangeError('coefficient');
   while (p.length > 1 && p.at(-1) === 0n) p.pop();
   return p;
 }
@@ -29,15 +32,16 @@ function multiply(a: Polynomial, b: Polynomial): Polynomial {
 }
 
 export function parsePolynomial(raw: string): Polynomial | null {
-  if (typeof raw !== 'string' || raw.length > 100) return null;
+  if (typeof raw !== 'string' || raw.length > 100 || /\d\s+\d/.test(raw))
+    return null;
   const input = raw
     .replace(/−/g, '-')
     .replace(/[×·]/g, '*')
     .replace(/²/g, '^2')
     .replace(/³/g, '^3')
     .replace(/\s/g, '');
-  const tokens = input.match(/\d+|[x()+*^-]/g);
-  if (!tokens || tokens.join('') !== input || tokens.length > 64)
+  const tokens = input.match(/\d+|[x()+*^-]/g) ?? [];
+  if (!tokens.length || tokens.join('') !== input || tokens.length > 64)
     return null;
   let i = 0;
   let depth = 0;

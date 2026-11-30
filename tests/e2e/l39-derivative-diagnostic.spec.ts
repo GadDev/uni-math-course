@@ -32,6 +32,8 @@ for (const locale of ['fr', 'en'] as const) {
     await lab.getByRole('combobox').first().selectOption('1');
     await lab.getByRole('combobox').last().selectOption('1');
     await submit('x^2(2x+1)');
+    await expect(complete).toHaveCount(0);
+    await submit('2x^3+x^2');
     await submit('2x(3x+1)');
     await expect(complete).toBeVisible();
 

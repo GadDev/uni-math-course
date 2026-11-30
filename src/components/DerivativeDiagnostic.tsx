@@ -135,7 +135,12 @@ export default function DerivativeDiagnostic({ locale }: { locale: Locale }) {
                     'Saisissez R pour les réels, ou x!= suivi de la valeur exclue.',
                     'Enter R for all reals, or x!= followed by the excluded value.',
                   )
-                : t(
+                : stage.kind === 'expanded'
+                  ? t(
+                      'Développez sans parenthèses, en utilisant x, des entiers et des puissances.',
+                      'Expand without parentheses, using x, integers and powers.',
+                    )
+                  : t(
                     'Expressions polynomiales : x, entiers, +, -, *, ^ et parenthèses. Exemple : 2x(x+1). Pas de division.',
                     'Polynomial expressions: x, integers, +, -, *, ^ and parentheses. Example: 2x(x+1). No division.',
                   )}

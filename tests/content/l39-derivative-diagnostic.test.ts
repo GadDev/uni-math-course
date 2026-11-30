@@ -34,6 +34,8 @@ test('unsupported syntax and oversized input are not mathematical diagnoses', ()
     'x=2',
     'x'.repeat(101),
     '((x^6)^6)^6',
+    '((((999999^6)^6)^6)^6)^6',
+    '2 3x',
   ])
     assert.equal(comparePolynomial(value, 'x'), 'format');
 });
@@ -51,6 +53,8 @@ test('every authored stage is valid and key misconceptions are rejected', () => 
   assert.equal(checkDerivativeStage(0, 0, 1, '4x^3'), 'different');
   assert.equal(checkDerivativeStage(0, 0, 2, '4'), 'different');
   assert.equal(checkDerivativeStage(1, 0, 2, '4x'), 'different');
+  assert.equal(checkDerivativeStage(1, 1, 0, 'x^2(2x+1)'), 'different');
+  assert.equal(checkDerivativeStage(1, 1, 0, 'x^2+2x^3'), 'correct');
   assert.equal(checkDerivativeStage(1, 1, 1, '2x(3x+1)'), 'correct');
   assert.equal(checkDerivativeStage(2, 0, 0, 'R'), 'different');
   assert.equal(checkDerivativeStage(2, 0, 0, 'x≠1'), 'correct');
