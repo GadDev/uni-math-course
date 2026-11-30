@@ -231,3 +231,55 @@ test('LZW reading and workshop lesson links remain accessible without JavaScript
     await context.close();
   }
 });
+
+for (const locale of ['fr', 'en'] as const) {
+  test(`guided diagnostics stop at the first incorrect field (${locale})`, async ({
+    page,
+  }) => {
+    const fr = locale === 'fr';
+    await page.goto(`/${locale}/chapters/C04/lzw/`);
+    await page.getByLabel('Mode', { exact: true }).selectOption('guided');
+    const output = page.getByLabel(
+      fr ? 'Code émis ou —' : 'Emitted code or —',
+      { exact: true },
+    );
+    const entry = page.getByLabel(
+      fr ? 'Chaîne ajoutée ou —' : 'Added string or —',
+      { exact: true },
+    );
+    const check = page.getByRole('button', {
+      name: fr ? 'Vérifier cette étape' : 'Check this step',
+    });
+    const feedback = page.locator('.lzw-feedback');
+    const next = page.getByRole('button', {
+      name: fr ? 'Étape suivante' : 'Next step',
+      exact: true,
+    });
+    await output.fill('01');
+    await entry.fill('ZZ');
+    await check.click();
+    await expect(output).toHaveAttribute('aria-invalid', 'true');
+    await expect(output).toBeFocused();
+    await expect(entry).toHaveAttribute('aria-invalid', 'false');
+    await expect(feedback).toHaveAttribute('role', 'status');
+    await expect(feedback).not.toContainText('BA');
+    await expect(next).toBeDisabled();
+    await output.fill('2');
+    await check.click();
+    await expect(entry).toHaveAttribute('aria-invalid', 'true');
+    await expect(entry).toBeFocused();
+    await expect(output).toHaveAttribute('aria-invalid', 'false');
+    await expect(feedback).not.toContainText('BA');
+    await expect(page.getByTestId('lzw-output')).toHaveText('—');
+    await expect(next).toBeDisabled();
+    await page
+      .getByRole('button', { name: fr ? 'Indice' : 'Hint', exact: true })
+      .click();
+    await expect(next).toBeDisabled();
+    await entry.fill('BA');
+    await check.click();
+    await expect(next).toBeEnabled();
+    await expect(page.getByTestId('lzw-output')).toHaveText('2');
+    await expect(feedback).toContainText('BA');
+  });
+}
