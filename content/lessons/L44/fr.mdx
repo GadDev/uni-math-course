@@ -1,7 +1,7 @@
 ---
 lessonId: L44
 locale: fr
-version: 2
+version: 3
 status: extended
 title: "Alphabets et codage par substitution"
 summary: "Comprendre le codage de l'information, avec des exemples guidés."
@@ -120,12 +120,26 @@ Le fait qu'une fonction $c:S\to T^*$ soit correctement définie ne garantit pas 
 
 Cette question — l'**ambiguïté de décodage** — est traitée dans [L45](/fr/lessons/L45/). Ne confondez pas « c'est une fonction » et « on retrouve l'entrée sans hésitation ».
 
-## Vérifiez vos acquis — solutions incluses
+## Vérifiez vos acquis — d'abord sans correction
 
-1. **Question.** Le mot $xy$ appartient-il à $S$ ou à $S^*$ ? **Réponse.** À $S^*$ ; $S$ contient les symboles individuels.
-2. **Question.** Pour le code du PDF, calculer $c(zz)$. **Réponse.** $011011$.
-3. **Question.** Quelle est la longueur de $c(yxx)$ ? **Réponse.** $2+1+1=4$ bits.
-4. **Question.** Quelle différence entre $c(x)$ et $c(xy)$ ? **Réponse.** Le premier code un symbole, le second un mot de deux symboles par concaténation.
+Rédigez vos calculs et justifications sur papier avant de consulter les corrections. Vérifiez le résultat, les étapes et les hypothèses demandées ; cette activité est une autoévaluation, sans note automatique.
+
+1. Pour le code du PDF, donnez les alphabets S et T et la signature du codage de base. Le mot $xy$ appartient-il à $S$ ou à $S^*$ ?
+2. Pour le code du PDF, calculer $c(zz)$. Écrivez les deux blocs avant de les concaténer, puis donnez le code du mot vide.
+3. Quelle est la longueur de $c(yxx)$ ?
+4. Quelle différence entre $c(x)$ et $c(xy)$ ?
+
+<details className="info-answer">
+<summary>Afficher les corrections et critères</summary>
+
+1. S contient x, y, z ; T contient 0 et 1. La fonction est $c:S\to T^*$. Le mot $xy$ appartient à $S^*$, pas à S.
+2. $011011$ : les deux blocs sont 011 | 011. Le mot vide se code en mot vide.
+3. $2+1+1=4$ bits.
+4. Le premier code un symbole, le second un mot de deux symboles par concaténation.
+
+</details>
+
+Pour poursuivre sur papier : [cahier et corrigé du chapitre 4](/fr/exercises/#chapter-04) (L43–L49, bilingues).
 
 **Suite.** [L45](/fr/lessons/L45/) : retrouver un message sans ambiguïté.
 
