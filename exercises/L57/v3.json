@@ -1,0 +1,559 @@
+{
+  "lessonId": "L57",
+  "version": 3,
+  "exerciseCount": 6,
+  "exercises": [
+    {
+      "id": "L57-E01",
+      "lessonId": "L57",
+      "version": 3,
+      "objectiveId": "L57-O01",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec A=1, B=2, après 1 2 3, AB?=5 est en attente. Quel code absent peut encore être valide ?",
+        "en": "With A=1, B=2, after 1 2 3, AB?=5 is pending. Which missing code can still be valid?"
+      },
+      "hint": {
+        "fr": "Comparez le code reçu au numéro exact de l'attente.",
+        "en": "Compare the received code to the exact pending index."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "5 uniquement",
+            "en": "Only 5"
+          },
+          "feedback": {
+            "fr": "Seul le code exact de l’entrée en attente peut être reconstruit par la règle spéciale.",
+            "en": "Only the exact pending-entry code can be reconstructed using the special rule."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "6 uniquement",
+            "en": "Only 6"
+          },
+          "feedback": {
+            "fr": "Seul le code exact de l’entrée en attente peut être reconstruit par la règle spéciale.",
+            "en": "Only the exact pending-entry code can be reconstructed using the special rule."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Tout entier supérieur à 4",
+            "en": "Any integer greater than 4"
+          },
+          "feedback": {
+            "fr": "Seul le code exact de l’entrée en attente peut être reconstruit par la règle spéciale.",
+            "en": "Only the exact pending-entry code can be reconstructed using the special rule."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Seul le code exact de l’entrée en attente peut être reconstruit par la règle spéciale.",
+        "en": "Only the exact pending-entry code can be reconstructed using the special rule."
+      },
+      "prerequisites": [
+        "L55",
+        "L56",
+        "L47"
+      ],
+      "misconceptions": [
+        "lzw-57-objective-1"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (coding.pdf, 93 pages)",
+        "referenceBasis": "Original project exercise; LZW practice author review in docs/content/LZW_PRACTICE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L57-E02",
+      "lessonId": "L57",
+      "version": 3,
+      "objectiveId": "L57-O02",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Le morceau précédent est AB et le code reçu désigne AB?. Comment le résoudre ?",
+        "en": "The previous chunk is AB and the received code refers to AB?. How is it resolved?"
+      },
+      "hint": {
+        "fr": "Le morceau inconnu commence déjà par le morceau précédent.",
+        "en": "The unknown phrase already starts with the previous phrase."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "AB + AB = ABAB",
+            "en": "AB + AB = ABAB"
+          },
+          "feedback": {
+            "fr": "Le nouveau morceau commence par AB ; sa première lettre est donc A, qui complète le point d’interrogation.",
+            "en": "The new chunk starts with AB, so its first letter is A, which completes the question mark."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "AB + A = ABA",
+            "en": "AB + A = ABA"
+          },
+          "feedback": {
+            "fr": "Le nouveau morceau commence par AB ; sa première lettre est donc A, qui complète le point d’interrogation.",
+            "en": "The new chunk starts with AB, so its first letter is A, which completes the question mark."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "AB + B = ABB",
+            "en": "AB + B = ABB"
+          },
+          "feedback": {
+            "fr": "Le nouveau morceau commence par AB ; sa première lettre est donc A, qui complète le point d’interrogation.",
+            "en": "The new chunk starts with AB, so its first letter is A, which completes the question mark."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Le nouveau morceau commence par AB ; sa première lettre est donc A, qui complète le point d’interrogation.",
+        "en": "The new chunk starts with AB, so its first letter is A, which completes the question mark."
+      },
+      "prerequisites": [
+        "L55",
+        "L56",
+        "L47"
+      ],
+      "misconceptions": [
+        "lzw-57-objective-2"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (coding.pdf, 93 pages)",
+        "referenceBasis": "Original project exercise; LZW practice author review in docs/content/LZW_PRACTICE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L57-E03",
+      "lessonId": "L57",
+      "version": 3,
+      "objectiveId": "L57-O03",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec A=1, B=2, décoder 2 3 4. Donner le texte obtenu après les deux cas particuliers.",
+        "en": "With A=1, B=2, decode 2 3 4. Give the text after both special cases."
+      },
+      "hint": {
+        "fr": "Tracez les morceaux et les entrées complètes après chaque code.",
+        "en": "Trace phrases and completed entries after each code."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "BBB",
+            "en": "BBB"
+          },
+          "feedback": {
+            "fr": "Les indices 3 et 4 désignent des chaînes, pas une seule lettre chacun.",
+            "en": "Indices 3 and 4 refer to strings, not one letter each."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "BBBBB",
+            "en": "BBBBB"
+          },
+          "feedback": {
+            "fr": "Le dernier morceau est BBB, pas BB.",
+            "en": "The final phrase is BBB, not BB."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "BBBBBB",
+            "en": "BBBBBB"
+          },
+          "feedback": {
+            "fr": "Les morceaux sont B, BB, BBB. Le code 3 complète B? en BB ; le code 4 complète BB? en BBB. La concaténation contient six B.",
+            "en": "The phrases are B, BB, BBB. Code 3 completes B? as BB; code 4 completes BB? as BBB. Their concatenation contains six Bs."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Les morceaux sont B, BB, BBB. Le code 3 complète B? en BB ; le code 4 complète BB? en BBB. La concaténation contient six B.",
+        "en": "The phrases are B, BB, BBB. Code 3 completes B? as BB; code 4 completes BB? as BBB. Their concatenation contains six Bs."
+      },
+      "prerequisites": [
+        "L55",
+        "L56",
+        "L47"
+      ],
+      "misconceptions": [
+        "lzw-57-objective-3"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (coding.pdf, 93 pages)",
+        "referenceBasis": "Original project exercise; LZW practice author review in docs/content/LZW_PRACTICE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L57-E04",
+      "lessonId": "L57",
+      "version": 3,
+      "objectiveId": "L57-O04",
+      "difficulty": "easy",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec A=1, B=2, le premier code reçu est 3. Peut-on appliquer la règle spéciale ?",
+        "en": "With A=1, B=2, the first received code is 3. Can the special rule apply?"
+      },
+      "hint": {
+        "fr": "La reconstruction spéciale nécessite un morceau précédent.",
+        "en": "Special reconstruction requires a previous phrase."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Non : aucun morceau précédent",
+            "en": "No: there is no previous chunk"
+          },
+          "feedback": {
+            "fr": "Le premier code doit appartenir au dictionnaire initial. Sans morceau précédent, aucune reconstruction spéciale n’est définie.",
+            "en": "The first code must belong to the initial dictionary. Without a previous chunk, special reconstruction is undefined."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Oui : 3 signifie toujours AB",
+            "en": "Yes: 3 always means AB"
+          },
+          "feedback": {
+            "fr": "Le premier code doit appartenir au dictionnaire initial. Sans morceau précédent, aucune reconstruction spéciale n’est définie.",
+            "en": "The first code must belong to the initial dictionary. Without a previous chunk, special reconstruction is undefined."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Oui : prendre la dernière lettre de l’alphabet",
+            "en": "Yes: take the last alphabet letter"
+          },
+          "feedback": {
+            "fr": "Le premier code doit appartenir au dictionnaire initial. Sans morceau précédent, aucune reconstruction spéciale n’est définie.",
+            "en": "The first code must belong to the initial dictionary. Without a previous chunk, special reconstruction is undefined."
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "fr": "Le premier code doit appartenir au dictionnaire initial. Sans morceau précédent, aucune reconstruction spéciale n’est définie.",
+        "en": "The first code must belong to the initial dictionary. Without a previous chunk, special reconstruction is undefined."
+      },
+      "prerequisites": [
+        "L55",
+        "L56",
+        "L47"
+      ],
+      "misconceptions": [
+        "lzw-57-objective-4"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (coding.pdf, 93 pages)",
+        "referenceBasis": "Original project exercise; LZW practice author review in docs/content/LZW_PRACTICE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L57-E05",
+      "lessonId": "L57",
+      "version": 3,
+      "objectiveId": "L57-O05",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Avec A=1, B=2, un flux 1 1 1 se décode en AAA par lecture des indices. Quel contrôle permet de détecter que ce flux n'est pas l'encodage LZW glouton de AAA ?",
+        "en": "With A=1, B=2, stream 1 1 1 decodes to AAA by looking up indices. Which check detects that it is not the greedy LZW encoding of AAA?"
+      },
+      "hint": {
+        "fr": "Comparez le texte original ET les codes, sans changer le dictionnaire initial.",
+        "en": "Compare the original text AND the codes without changing the initial dictionary."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "Trier les codes avant de décoder",
+            "en": "Sort codes before decoding"
+          },
+          "feedback": {
+            "fr": "Trier modifie potentiellement le message et ne teste pas l'algorithme.",
+            "en": "Sorting may change the message and does not test the algorithm."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "Décoder puis réencoder avec le même dictionnaire initial",
+            "en": "Decode then re-encode using the same initial dictionary"
+          },
+          "feedback": {
+            "fr": "Réencoder AAA avec le même dictionnaire donne 1 3, et non 1 1 1. Un texte plausible ne suffit pas ; comparer les codes et le texte attendu, ainsi que le dictionnaire initial partagé.",
+            "en": "Re-encoding AAA with the same dictionary gives 1 3, not 1 1 1. Plausible text is insufficient; compare codes and expected text, and the shared initial dictionary."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "Compter uniquement les codes",
+            "en": "Only count codes"
+          },
+          "feedback": {
+            "fr": "Le nombre seul ne vérifie ni les indices ni l'ordre.",
+            "en": "The count alone does not verify indices or order."
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "fr": "Réencoder AAA avec le même dictionnaire donne 1 3, et non 1 1 1. Un texte plausible ne suffit pas ; comparer les codes et le texte attendu, ainsi que le dictionnaire initial partagé.",
+        "en": "Re-encoding AAA with the same dictionary gives 1 3, not 1 1 1. Plausible text is insufficient; compare codes and expected text, and the shared initial dictionary."
+      },
+      "prerequisites": [
+        "L55",
+        "L56",
+        "L47"
+      ],
+      "misconceptions": [
+        "lzw-57-objective-5"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (coding.pdf, 93 pages)",
+        "referenceBasis": "Original project exercise; LZW practice author review in docs/content/LZW_PRACTICE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    },
+    {
+      "id": "L57-E06",
+      "lessonId": "L57",
+      "version": 3,
+      "objectiveId": "L57-O06",
+      "difficulty": "medium",
+      "type": "single-choice",
+      "prompt": {
+        "fr": "Un message de 12 lettres coûte 24 bits en code fixe. LZW émet 8 codes de 4 bits, tous représentables sur cette largeur. Quel bilan avant les frais ?",
+        "en": "A 12-letter message costs 24 bits with a fixed code. LZW emits 8 codes of 4 bits, all representable at that width. What is the result before overhead?"
+      },
+      "hint": {
+        "fr": "Comparez deux coûts en bits en utilisant une largeur explicite.",
+        "en": "Compare both costs in bits using an explicit width."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "fr": "LZW coûte 8 bits",
+            "en": "LZW costs 8 bits"
+          },
+          "feedback": {
+            "fr": "Multiplier nombre de codes et largeur : 8 × 4 = 32 bits. Le nombre de codes seul ne mesure pas une taille binaire.",
+            "en": "Multiply code count by width: 8 × 4 = 32 bits. Code count alone does not measure binary size."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "fr": "LZW économise 16 bits",
+            "en": "LZW saves 16 bits"
+          },
+          "feedback": {
+            "fr": "Multiplier nombre de codes et largeur : 8 × 4 = 32 bits. Le nombre de codes seul ne mesure pas une taille binaire.",
+            "en": "Multiply code count by width: 8 × 4 = 32 bits. Code count alone does not measure binary size."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "fr": "LZW coûte 32 bits, soit 8 bits de plus",
+            "en": "LZW costs 32 bits, which is 8 bits more"
+          },
+          "feedback": {
+            "fr": "Multiplier nombre de codes et largeur : 8 × 4 = 32 bits. Le nombre de codes seul ne mesure pas une taille binaire.",
+            "en": "Multiply code count by width: 8 × 4 = 32 bits. Code count alone does not measure binary size."
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "fr": "Multiplier nombre de codes et largeur : 8 × 4 = 32 bits. Le nombre de codes seul ne mesure pas une taille binaire.",
+        "en": "Multiply code count by width: 8 × 4 = 32 bits. Code count alone does not measure binary size."
+      },
+      "prerequisites": [
+        "L55",
+        "L56",
+        "L47"
+      ],
+      "misconceptions": [
+        "lzw-57-objective-6"
+      ],
+      "provenance": {
+        "origin": "original-project-work",
+        "coveragePages": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "sourceTitle": "Mathématiques Générales — Théorie de l’information (coding.pdf, 93 pages)",
+        "referenceBasis": "Original project exercise; LZW practice author review in docs/content/LZW_PRACTICE_ALIGNMENT_2026-11-29.md."
+      },
+      "grading": {
+        "kind": "exact-option-id",
+        "rejectUnknownFields": true
+      },
+      "evidence": {
+        "eligibleOnFirstIndependentResponse": true,
+        "hintsOrRevealedSolutionsEligible": false,
+        "retriesEligible": false
+      }
+    }
+  ]
+}

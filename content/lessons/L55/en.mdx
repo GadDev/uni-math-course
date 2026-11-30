@@ -1,7 +1,7 @@
 ---
 lessonId: L55
 locale: en
-version: 1
+version: 2
 status: extended
 title: "LZW: build a dictionary and encode"
 summary: "Read the longest known phrase, emit its code and learn a new string."
@@ -70,16 +70,18 @@ Before moving forward, ask: “Does wc already exist?” Also try `LALALALALA` w
 
 ## Progressive exercises and solutions
 
-1. **Starter.** With `A=1, B=2`, encode `AB`. Give the addition too.
-2. **Application.** With `A=1, N=2, S=3`, encode `ANANAS`, showing every decision.
-3. **Challenge.** With `A=1`, encode `AAAAAA`. Explain why some reads emit nothing.
+**Unaided work.** Write on paper first, then open the solutions. In the workshop, choose Exam practice before revealing the trace; only the result is checked automatically, not your reasoning or dictionary. For a fresh challenge, change the seed or message.
+
+1. **Starter.** With `A=1, B=2`, encode `AB`. Give the emitted code, addition, then the final output without an addition.
+2. **Application.** With `A=1, B=2`, encode `ABAABABA` without consulting the workshop. Trace w, c, whether wc is known, the emitted code and addition; give the phrases and final output.
+3. **Challenge.** With `A=1`, encode `AAAAAA`. Justify reads without output and check the number of additions against the number of codes.
 
 <details className="info-answer">
 <summary>Justified solutions</summary>
 
-1. `AB` is absent: emit 1 and add `AB=3`. At the end, emit 2. Result `1 2`; no addition after the end.
-2. `AN` absent: 1, add `AN=4`; `NA` absent: 2, add `NA=5`; `AN` known: no output; `ANA` absent: 4, add `ANA=6`; `AS` absent: 1, add `AS=7`; end: 3. Result `1 2 4 1 3`.
-3. Result `1 2 3`, chunks `A · AA · AAA`. The only additions are `AA=2` and `AAA=3`. When the extended string is known, continue reading instead of emitting too early.
+1. `AB` absent: emit 1, add `AB=3`, restart from B. At the end emit 2 without an addition. Codes `1 2`.
+2. Codes: `1 2 1 3 6`. Trace (w, c; output; addition): `A, B ; 1 ; AB=3` → `B, A ; 2 ; BA=4` → `A, A ; 1 ; AA=5` → `A, B ; — ; —` → `AB, A ; 3 ; ABA=6` → `A, B ; — ; —` → `AB, A ; — ; —` → `ABA, end ; 6 ; —`. Emitted phrases: A · B · A · AB · ABA. Check each extension without output, index order and final emission without an addition.
+3. Codes `1 2 3`; phrases `A · AA · AAA`; additions `AA=2` and `AAA=3`. A known string is extended without emitting or adding; the final flush adds nothing. For a nonempty message in this unsaturated model, each emission except the last creates an entry: two additions for three codes.
 
 </details>
 
