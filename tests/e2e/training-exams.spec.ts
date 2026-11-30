@@ -381,12 +381,25 @@ for (const locale of ['fr', 'en']) {
     await expect(rubrics).toHaveCount(20);
     const estimate = page.locator('[data-estimated-score]');
     await expect(estimate).not.toContainText('20 / 20');
+    const revision = page.locator('.exam-results ul');
+    await expect(revision).toHaveCount(0);
+    await rubrics.first().selectOption('no');
+    await expect(revision.getByRole('link')).toHaveCount(2);
+    await expect(revision.getByRole('link').first()).toHaveAttribute(
+      'href',
+      `/${locale}/lessons/L43/`,
+    );
+    await rubrics.first().selectOption('');
+    await expect(revision).toHaveCount(0);
     for (const select of await rubrics.all()) await select.selectOption('yes');
     await expect(estimate).toContainText('20 / 20');
+    await expect(revision).toHaveCount(0);
     await rubrics.first().selectOption('no');
     await expect(estimate).toContainText('19.5 / 20');
+    await expect(revision.getByRole('link')).toHaveCount(2);
     await rubrics.first().selectOption('');
     await expect(estimate).not.toContainText('19.5 / 20');
+    await expect(revision).toHaveCount(0);
     await page.setViewportSize({ width: 320, height: 900 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

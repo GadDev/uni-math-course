@@ -161,6 +161,8 @@ export const constructedExamCopy = {
     achieved: 'Critère satisfait (0,5)',
     notAchieved: 'Non satisfait (0)',
     pending: 'Évaluez tous les critères pour obtenir une estimation sur 20.',
+    revisionPending:
+      'Le plan de révision est provisoire : seuls les résultats incorrects et les critères explicitement non satisfaits sont signalés. Terminez votre autoévaluation pour le compléter.',
     estimate: 'Estimation sur 20 (non officielle)',
     confirm:
       'Confirmez seulement après avoir terminé vos démarches sur papier. Les champs numériques manquants valent 0.',
@@ -181,6 +183,8 @@ export const constructedExamCopy = {
     achieved: 'Criterion met (0.5)',
     notAchieved: 'Not met (0)',
     pending: 'Assess every criterion to obtain an estimated score out of 20.',
+    revisionPending:
+      'The revision plan is provisional: only incorrect results and explicitly unmet criteria are flagged. Finish your self-assessment to complete it.',
     estimate: 'Estimated score out of 20 (unofficial)',
     confirm:
       'Confirm only after finishing your written work on paper. Missing numeric fields score 0.',

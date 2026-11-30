@@ -58,6 +58,23 @@ export default function TrainingExam({
   const manualScore =
     criteria.filter((id) => selfMarks[id] === 'yes').length / 2;
   const manualMaximum = exam.questions.length;
+  const revisionLessons = result
+    ? [
+        ...new Set(
+          exam.questions
+            .filter((q) => {
+              const marked = result.questions.find((r) => r.id === q.id);
+              return (
+                marked?.correct === false ||
+                (marked?.rubric ?? []).some(
+                  (_, i) => selfMarks[`${q.id}-${i}`] === 'no',
+                )
+              );
+            })
+            .flatMap((q) => q.assessedLessons ?? [q.lessonId]),
+        ),
+      ]
+    : [];
   const [repeated, setRepeated] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const request = useRef<AbortController | null>(null);
@@ -331,26 +348,10 @@ export default function TrainingExam({
                 {progressCopy[locale].activitySessionOnly}
               </p>
               <h3>{t.reviewPlan}</h3>
-              {result.score === result.total &&
-              (!constructed || (assessed && manualScore === manualMaximum)) ? (
-                <p>{t.mastered}</p>
-              ) : (
+              {constructed && !assessed && <p>{paper.revisionPending}</p>}
+              {revisionLessons.length > 0 ? (
                 <ul>
-                  {[
-                    ...new Set(
-                      exam.questions
-                        .filter(
-                          (q) =>
-                            !result.questions.find((r) => r.id === q.id)
-                              ?.correct ||
-                            (q.paperWork &&
-                              [0, 1].some(
-                                (i) => selfMarks[`${q.id}-${i}`] !== 'yes',
-                              )),
-                        )
-                        .flatMap((q) => q.assessedLessons ?? [q.lessonId]),
-                    ),
-                  ].map((lesson) => (
+                  {revisionLessons.map((lesson) => (
                     <li key={lesson}>
                       <a href={`/${locale}/lessons/${lesson}/`}>
                         {t.revise} {lesson}
@@ -358,7 +359,9 @@ export default function TrainingExam({
                     </li>
                   ))}
                 </ul>
-              )}
+              ) : !constructed || assessed ? (
+                <p>{t.mastered}</p>
+              ) : null}
               <p>{t.review}</p>
             </section>
           )}
