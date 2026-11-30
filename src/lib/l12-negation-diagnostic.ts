@@ -95,8 +95,7 @@ type ErrorCode =
   | 'boundary'
   | 'evidence';
 export type Verdict =
-  | { correct: true }
-  | { correct: false; code: ErrorCode; feedback: Localized };
+  { correct: true } | { correct: false; code: ErrorCode; feedback: Localized };
 
 const fail = (code: ErrorCode, fr: string, en: string): Verdict => ({
   correct: false,
@@ -114,9 +113,7 @@ const opposite: Record<Relation, Relation> = {
 
 function signs(task: Case): [Relation, Relation] {
   return [
-    task.connector === '⇒'
-      ? task.atoms[0].sign
-      : opposite[task.atoms[0].sign],
+    task.connector === '⇒' ? task.atoms[0].sign : opposite[task.atoms[0].sign],
     opposite[task.atoms[1].sign],
   ];
 }

@@ -108,7 +108,10 @@ export default function NegationDiagnostic({ locale }: { locale: Locale }) {
       aria-labelledby={id}
     >
       <h3 id={id}>
-        {t('Atelier : nier une assertion pas à pas', 'Workshop: negate a statement step by step')}
+        {t(
+          'Atelier : nier une assertion pas à pas',
+          'Workshop: negate a statement step by step',
+        )}
       </h3>
       <p>
         {t(
@@ -139,7 +142,9 @@ export default function NegationDiagnostic({ locale }: { locale: Locale }) {
         </select>
         <p>{task.domainNote}</p>
         <p data-negation-original>
-          <strong>{prefixText(task)} [{predicateText(task)}]</strong>
+          <strong>
+            {prefixText(task)} [{predicateText(task)}]
+          </strong>
         </p>
         <p>
           A : {atomText(task.atoms[0])} · B : {atomText(task.atoms[1])}
@@ -181,22 +186,30 @@ export default function NegationDiagnostic({ locale }: { locale: Locale }) {
                 setError('');
               }}
             />
-            <div className="negation-symbols" aria-label={t('Symboles à insérer', 'Insert symbols')}>
-              {['∀', '∃', '∈', 'ℝ', 'ℤ', '¬', '∧', '∨', '≤', '≥'].map((symbol) => (
-                <button
-                  key={symbol}
-                  type="button"
-                  onClick={() => {
-                    const start = inputRef.current?.selectionStart ?? answer.length;
-                    const end = inputRef.current?.selectionEnd ?? start;
-                    setAnswer(answer.slice(0, start) + symbol + answer.slice(end));
-                    setError('');
-                    inputRef.current?.focus();
-                  }}
-                >
-                  {symbol}
-                </button>
-              ))}
+            <div
+              className="negation-symbols"
+              aria-label={t('Symboles à insérer', 'Insert symbols')}
+            >
+              {['∀', '∃', '∈', 'ℝ', 'ℤ', '¬', '∧', '∨', '≤', '≥'].map(
+                (symbol) => (
+                  <button
+                    key={symbol}
+                    type="button"
+                    onClick={() => {
+                      const start =
+                        inputRef.current?.selectionStart ?? answer.length;
+                      const end = inputRef.current?.selectionEnd ?? start;
+                      setAnswer(
+                        answer.slice(0, start) + symbol + answer.slice(end),
+                      );
+                      setError('');
+                      inputRef.current?.focus();
+                    }}
+                  >
+                    {symbol}
+                  </button>
+                ),
+              )}
             </div>
             <div className="finite-actions">
               <button type="submit" disabled={!answer.trim()}>
@@ -231,7 +244,9 @@ export default function NegationDiagnostic({ locale }: { locale: Locale }) {
         {done && (
           <div data-negation-solution>
             <p>
-              <strong>{prefixText(task, true)} [{predicateText(task, true)}]</strong>
+              <strong>
+                {prefixText(task, true)} [{predicateText(task, true)}]
+              </strong>
             </p>
             <p>{task.proof[locale]}</p>
             <p>
@@ -242,8 +257,14 @@ export default function NegationDiagnostic({ locale }: { locale: Locale }) {
             </p>
             <p>
               {assisted
-                ? t('Parcours avec aide ou nouvelle tentative.', 'Path with help or a retry.')
-                : t('Parcours sans indice ni erreur soumise.', 'Path without hints or submitted errors.')}
+                ? t(
+                    'Parcours avec aide ou nouvelle tentative.',
+                    'Path with help or a retry.',
+                  )
+                : t(
+                    'Parcours sans indice ni erreur soumise.',
+                    'Path without hints or submitted errors.',
+                  )}
             </p>
           </div>
         )}
