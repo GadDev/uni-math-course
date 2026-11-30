@@ -44,7 +44,10 @@ export default function RegressionDiagnostic({ locale }: { locale: Locale }) {
       setAssisted(true);
       setFeedback(
         result === 'format'
-          ? t('Format non reconnu. Respectez le format demandé.', 'Unsupported format. Use the requested format.')
+          ? t(
+              'Format non reconnu. Respectez le format demandé.',
+              'Unsupported format. Use the requested format.',
+            )
           : stage.hint[locale],
       );
       field.current?.focus();
@@ -65,7 +68,10 @@ export default function RegressionDiagnostic({ locale }: { locale: Locale }) {
       aria-labelledby={id}
     >
       <p className="geo-title" id={id}>
-        {t('Atelier : calculer la régression pas à pas', 'Workshop: calculate regression step by step')}
+        {t(
+          'Atelier : calculer la régression pas à pas',
+          'Workshop: calculate regression step by step',
+        )}
       </p>
       <p>
         {t(
@@ -88,9 +94,19 @@ export default function RegressionDiagnostic({ locale }: { locale: Locale }) {
             </option>
           ))}
         </select>
-        <div className="geo-table" role="region" aria-label={t('Observations', 'Observations')} tabIndex={0}>
+        <div
+          className="geo-table"
+          role="region"
+          aria-label={t('Observations', 'Observations')}
+          tabIndex={0}
+        >
           <table>
-            <caption>{t('Données et calculs validés', 'Data and validated calculations')}</caption>
+            <caption>
+              {t(
+                'Données et calculs validés',
+                'Data and validated calculations',
+              )}
+            </caption>
             <thead>
               <tr>
                 <th scope="col">i</th>
@@ -125,27 +141,42 @@ export default function RegressionDiagnostic({ locale }: { locale: Locale }) {
           </table>
         </div>
         <p>
-          {t('Étapes validées', 'Validated steps')} : {position} / {steps.length}
+          {t('Étapes validées', 'Validated steps')} : {position} /{' '}
+          {steps.length}
         </p>
         <dl data-regression-validated>
-          {steps.slice(0, position).filter((s) => !/^(dx|dy|xx|xy)-/.test(s.id)).map((s) => (
-            <div key={s.id}>
-              <dt>{s.label[locale]}</dt>
-              <dd>
-                {s.expected === 'nonunique'
-                  ? t('Non unique', 'Nonunique')
-                  : displayRational(s.expected)}
-              </dd>
-            </div>
-          ))}
+          {steps
+            .slice(0, position)
+            .filter((s) => !/^(dx|dy|xx|xy)-/.test(s.id))
+            .map((s) => (
+              <div key={s.id}>
+                <dt>{s.label[locale]}</dt>
+                <dd>
+                  {s.expected === 'nonunique'
+                    ? t('Non unique', 'Nonunique')
+                    : displayRational(s.expected)}
+                </dd>
+              </div>
+            ))}
         </dl>
         {stage && (
-          <form onSubmit={(event) => { event.preventDefault(); check(); }}>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              check();
+            }}
+          >
             <label htmlFor={id + '-answer'}>{stage.label[locale]}</label>
             <p id={id + '-format'}>
               {stage.expected === 'nonunique'
-                ? t('Écrivez unique ou non unique.', 'Enter unique or nonunique.')
-                : t('Entier, fraction exacte ou décimal exact (ex. -2/3 ou 0,5). N’arrondissez pas.', 'Integer, exact fraction or exact decimal (e.g. -2/3 or 0.5). Do not round.')}
+                ? t(
+                    'Écrivez unique ou non unique.',
+                    'Enter unique or nonunique.',
+                  )
+                : t(
+                    'Entier, fraction exacte ou décimal exact (ex. -2/3 ou 0,5). N’arrondissez pas.',
+                    'Integer, exact fraction or exact decimal (e.g. -2/3 or 0.5). Do not round.',
+                  )}
             </p>
             <input
               id={id + '-answer'}
@@ -175,30 +206,51 @@ export default function RegressionDiagnostic({ locale }: { locale: Locale }) {
             >
               {t('Indice', 'Hint')}
             </button>
-            <p id={id + '-hint'} hidden={!hint}>{stage.hint[locale]}</p>
+            <p id={id + '-hint'} hidden={!hint}>
+              {stage.hint[locale]}
+            </p>
           </form>
         )}
         <p id={id + '-feedback'} role="status" aria-atomic="true">
           {invalid ? t('À revoir : ', 'Try again: ') : ''}
           {feedback}
-          {!stage && t(' Toutes les étapes sont validées.', ' All steps validated.')}
+          {!stage &&
+            t(' Toutes les étapes sont validées.', ' All steps validated.')}
         </p>
         {!stage && (
           <div data-regression-complete>
             <p>
               {index === 3
-                ? t('Toutes les droites satisfaisant 2m + p = 3 minimisent la perte. La droite avec m = 1 est seulement un exemple.', 'All lines satisfying 2m + p = 3 minimise loss. The line with m = 1 is only an example.')
-                : t('La droite passe par G. La somme des résidus est nulle ; cela seul ne prouve pas l’optimalité.', 'The line passes through G. Residuals sum to zero; that alone does not establish optimality.')}
+                ? t(
+                    'Toutes les droites satisfaisant 2m + p = 3 minimisent la perte. La droite avec m = 1 est seulement un exemple.',
+                    'All lines satisfying 2m + p = 3 minimise loss. The line with m = 1 is only an example.',
+                  )
+                : t(
+                    'La droite passe par G. La somme des résidus est nulle ; cela seul ne prouve pas l’optimalité.',
+                    'The line passes through G. Residuals sum to zero; that alone does not establish optimality.',
+                  )}
             </p>
             <p>
               {index === 0
-                ? t('La prédiction en x = 4 est une extrapolation.', 'The prediction at x = 4 is an extrapolation.')
-                : t('La prédiction est dans la plage observée.', 'The prediction is within the observed range.')}
+                ? t(
+                    'La prédiction en x = 4 est une extrapolation.',
+                    'The prediction at x = 4 is an extrapolation.',
+                  )
+                : t(
+                    'La prédiction est dans la plage observée.',
+                    'The prediction is within the observed range.',
+                  )}
             </p>
             <p>
               {assisted
-                ? t('Parcours avec aide ou nouvelle tentative.', 'Path with help or a retry.')
-                : t('Parcours sans indice ni erreur soumise.', 'Path without hints or submitted errors.')}
+                ? t(
+                    'Parcours avec aide ou nouvelle tentative.',
+                    'Path with help or a retry.',
+                  )
+                : t(
+                    'Parcours sans indice ni erreur soumise.',
+                    'Path without hints or submitted errors.',
+                  )}
             </p>
           </div>
         )}
@@ -207,10 +259,16 @@ export default function RegressionDiagnostic({ locale }: { locale: Locale }) {
         </button>
       </div>
       <p hidden={ready}>
-        {t('Activez JavaScript ou utilisez les exercices sur papier de la leçon.', 'Enable JavaScript or use the lesson’s paper exercises.')}
+        {t(
+          'Activez JavaScript ou utilisez les exercices sur papier de la leçon.',
+          'Enable JavaScript or use the lesson’s paper exercises.',
+        )}
       </p>
       <p>
-        {t('Atelier public non noté, sans enregistrement de progression. Justifiez les calculs sur papier.', 'Public ungraded workshop without saved progress. Justify the calculations on paper.')}
+        {t(
+          'Atelier public non noté, sans enregistrement de progression. Justifiez les calculs sur papier.',
+          'Public ungraded workshop without saved progress. Justify the calculations on paper.',
+        )}
       </p>
     </section>
   );

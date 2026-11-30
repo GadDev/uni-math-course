@@ -19,8 +19,14 @@ test('exact regression stages match independent fixture values and existing engi
   for (const [i, challenge] of regressionChallenges.entries()) {
     const steps = regressionSteps(challenge.points, challenge.predictAt);
     const ids = [
-      'mean-x', 'mean-y', 'sxx', 'sxy',
-      i === 3 ? 'slope-kind' : 'slope', 'intercept', 'loss', 'prediction',
+      'mean-x',
+      'mean-y',
+      'sxx',
+      'sxy',
+      i === 3 ? 'slope-kind' : 'slope',
+      'intercept',
+      'loss',
+      'prediction',
     ];
     const values = ids.map((id) => {
       const value = steps.find((s) => s.id === id)!.expected;
@@ -28,15 +34,21 @@ test('exact regression stages match independent fixture values and existing engi
     });
     assert.deepEqual(values, expected[i]);
     const sums = centredSums(challenge.points)!;
-    for (const [id, value] of [['sxx', sums.xx], ['sxy', sums.xy]] as const) {
+    for (const [id, value] of [
+      ['sxx', sums.xx],
+      ['sxy', sums.xy],
+    ] as const) {
       const result = steps.find((s) => s.id === id)!.expected;
       if (result === 'nonunique') throw new Error('Expected number');
-      assert.ok(Math.abs(result.numerator / result.denominator - value) < 1e-10);
+      assert.ok(
+        Math.abs(result.numerator / result.denominator - value) < 1e-10,
+      );
     }
     for (const step of steps) {
-      const value = step.expected === 'nonunique'
-        ? 'non unique'
-        : displayRational(step.expected);
+      const value =
+        step.expected === 'nonunique'
+          ? 'non unique'
+          : displayRational(step.expected);
       assert.equal(checkRegressionStep(step, value), 'correct');
       assert.ok(step.hint.fr && step.hint.en);
     }
@@ -49,8 +61,17 @@ test('rejects premature rounding, wrong signs and malformed input', () => {
   assert.equal(checkRegressionStep(mean, '22/6'), 'correct');
   assert.equal(checkRegressionStep(mean, '3,67'), 'different');
   assert.equal(checkRegressionStep(mean, '11/0'), 'format');
-  assert.equal(checkRegressionStep(steps.find((s) => s.id === 'dx-0')!, '1'), 'different');
-  assert.deepEqual(parseRegressionNumber('-0,5'), { numerator: -1, denominator: 2 });
+  assert.equal(
+    checkRegressionStep(
+      steps.find((s) => s.id === 'dx-0')!,
+      '1',
+    ),
+    'different',
+  );
+  assert.deepEqual(parseRegressionNumber('-0,5'), {
+    numerator: -1,
+    denominator: 2,
+  });
   for (const raw of ['', 'NaN', '1e2', '1 2', '1/0', '1/2/3'])
     assert.equal(parseRegressionNumber(raw), null);
   const constant = regressionSteps(regressionChallenges[3]!.points, 2);

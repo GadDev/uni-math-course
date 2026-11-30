@@ -34,26 +34,65 @@ for (const locale of ['fr', 'en'] as const) {
     await submit('1');
     await submit('5/3');
     await expect(lab.locator('tbody td').nth(5)).toHaveText('5/3');
-    await lab.getByRole('button', { name: fr ? 'Indice' : 'Hint', exact: true }).click();
+    await lab
+      .getByRole('button', { name: fr ? 'Indice' : 'Hint', exact: true })
+      .click();
     await expect(lab.locator('[data-regression-complete]')).toHaveCount(0);
     for (const value of [
-      '0', '4/3', '0', '0', '1', '1/3', '1', '1/3',
-      '2', '2', '1', '5/3', '11/3',
-      '-2/3', '4/3', '-2/3', '8/3', '17/3',
-    ]) await submit(value);
-    await expect(lab.locator('[data-regression-complete]')).toContainText(fr ? 'avec aide' : 'with help');
+      '0',
+      '4/3',
+      '0',
+      '0',
+      '1',
+      '1/3',
+      '1',
+      '1/3',
+      '2',
+      '2',
+      '1',
+      '5/3',
+      '11/3',
+      '-2/3',
+      '4/3',
+      '-2/3',
+      '8/3',
+      '17/3',
+    ])
+      await submit(value);
+    await expect(lab.locator('[data-regression-complete]')).toContainText(
+      fr ? 'avec aide' : 'with help',
+    );
     await lab.getByRole('combobox').selectOption('3');
     await expect(lab.locator('[data-regression-complete]')).toHaveCount(0);
     for (const value of [
-      '2', '3', '0', '-2', '0', '0', '0', '0', '0', '0',
-      '0', '2', '0', '0', '0', '0',
-    ]) await submit(value);
+      '2',
+      '3',
+      '0',
+      '-2',
+      '0',
+      '0',
+      '0',
+      '0',
+      '0',
+      '0',
+      '0',
+      '2',
+      '0',
+      '0',
+      '0',
+      '0',
+    ])
+      await submit(value);
     await submit('0');
     await expect(status).toContainText('Sxx = 0');
     for (const value of ['non unique', '1', '3', '-2', '0', '2', '8', '3'])
       await submit(value);
-    await expect(lab.locator('[data-regression-complete]')).toContainText('2m + p = 3');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await expect(lab.locator('[data-regression-complete]')).toContainText(
+      '2m + p = 3',
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
     await page.emulateMedia({ media: 'print' });
     await expect(lab).toBeHidden();
   });
