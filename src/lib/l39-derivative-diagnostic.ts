@@ -285,7 +285,5 @@ export function checkDerivativeStage(
   if (domain === 'R' || domain === 'ℝ') return 'different';
   const match = /^x(?:!=|≠)(-?\d{1,6})$/.exec(domain);
   if (!match) return 'format';
-  return BigInt(match[1]!) === BigInt(stage.answer)
-    ? 'correct'
-    : 'different';
+  return BigInt(match[1]!) === BigInt(stage.answer) ? 'correct' : 'different';
 }

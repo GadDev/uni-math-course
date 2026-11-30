@@ -73,8 +73,7 @@ export function parsePolynomial(raw: string): Polynomial | null {
     if (exponent === '0' && p.length === 1 && p[0] === 0n)
       throw new SyntaxError('zero power');
     let result = [1n];
-    for (let k = 0; k < Number(exponent); k++)
-      result = multiply(result, p);
+    for (let k = 0; k < Number(exponent); k++) result = multiply(result, p);
     return result;
   }
 

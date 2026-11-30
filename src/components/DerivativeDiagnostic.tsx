@@ -68,7 +68,10 @@ export default function DerivativeDiagnostic({ locale }: { locale: Locale }) {
       aria-labelledby={id}
     >
       <p className="l39-panel-title" id={id}>
-        {t('Atelier : dériver pas à pas', 'Workshop: differentiate step by step')}
+        {t(
+          'Atelier : dériver pas à pas',
+          'Workshop: differentiate step by step',
+        )}
       </p>
       <p>
         {t(
@@ -94,9 +97,7 @@ export default function DerivativeDiagnostic({ locale }: { locale: Locale }) {
         <p data-derivative-expression>
           <strong>f(x) = {challenge.expression}</strong>
         </p>
-        <label htmlFor={id + '-path'}>
-          {t('Méthode', 'Method')}
-        </label>
+        <label htmlFor={id + '-path'}>{t('Méthode', 'Method')}</label>
         <select
           id={id + '-path'}
           value={path}
@@ -141,9 +142,9 @@ export default function DerivativeDiagnostic({ locale }: { locale: Locale }) {
                       'Expand without parentheses, using x, integers and powers.',
                     )
                   : t(
-                    'Expressions polynomiales : x, entiers, +, -, *, ^ et parenthèses. Exemple : 2x(x+1). Pas de division.',
-                    'Polynomial expressions: x, integers, +, -, *, ^ and parentheses. Example: 2x(x+1). No division.',
-                  )}
+                      'Expressions polynomiales : x, entiers, +, -, *, ^ et parenthèses. Exemple : 2x(x+1). Pas de division.',
+                      'Polynomial expressions: x, integers, +, -, *, ^ and parentheses. Example: 2x(x+1). No division.',
+                    )}
             </p>
             <input
               id={id + '-answer'}
@@ -183,7 +184,8 @@ export default function DerivativeDiagnostic({ locale }: { locale: Locale }) {
         <p id={id + '-feedback'} role="status" aria-atomic="true">
           {invalid ? t('À revoir : ', 'Try again: ') : ''}
           {feedback}
-          {!stage && t(' Toutes les étapes sont validées.', ' All steps validated.')}
+          {!stage &&
+            t(' Toutes les étapes sont validées.', ' All steps validated.')}
         </p>
         {!stage && (
           <div data-derivative-complete>
@@ -196,8 +198,14 @@ export default function DerivativeDiagnostic({ locale }: { locale: Locale }) {
             </p>
             <p>
               {assisted
-                ? t('Parcours avec aide ou nouvelle tentative.', 'Path with help or a retry.')
-                : t('Parcours sans indice ni erreur soumise.', 'Path without hints or submitted errors.')}
+                ? t(
+                    'Parcours avec aide ou nouvelle tentative.',
+                    'Path with help or a retry.',
+                  )
+                : t(
+                    'Parcours sans indice ni erreur soumise.',
+                    'Path without hints or submitted errors.',
+                  )}
             </p>
           </div>
         )}
