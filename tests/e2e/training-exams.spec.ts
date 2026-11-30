@@ -56,7 +56,7 @@ for (const locale of ['fr', 'en']) {
         'aria-current',
         'page',
       );
-      await expect(page.locator('.exam-card')).toHaveCount(4);
+      await expect(page.locator('.exam-card')).toHaveCount(5);
     }
   });
 
@@ -65,11 +65,11 @@ for (const locale of ['fr', 'en']) {
   }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(`/${locale}/training-exams/`);
-    await expect(page.locator('.exam-card')).toHaveCount(4);
+    await expect(page.locator('.exam-card')).toHaveCount(5);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
-    for (const chapter of ['C01', 'C02', 'C03']) {
+    for (const chapter of ['C01', 'C02', 'C03', 'C04']) {
       await page.goto(
         chapter === 'C01' ? `/${locale}/` : `/${locale}/chapters/${chapter}/`,
       );
@@ -170,7 +170,7 @@ for (const locale of ['fr', 'en']) {
 test('anonymous papers redirect and grading fails closed with no-store responses', async ({
   request,
 }) => {
-  for (const chapter of ['C01', 'C02', 'C03']) {
+  for (const chapter of ['C01', 'C02', 'C03', 'C04']) {
     const response = await request.get(`/fr/training-exams/${chapter}/`, {
       maxRedirects: 0,
     });

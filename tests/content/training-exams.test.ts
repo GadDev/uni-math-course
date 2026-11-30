@@ -187,7 +187,7 @@ test('numeric equivalence is exact and bounded; no evaluation or rounding shortc
 });
 
 test('mock exam authentication, redirects and offline exclusions are explicit', () => {
-  for (const chapter of ['C01', 'C02', 'C03']) {
+  for (const chapter of ['C01', 'C02', 'C03', 'C04']) {
     const path = `/fr/training-exams/${chapter}/`;
     assert.equal(authRoute(path), true);
     assert.equal(authRoute(`/api/training-exams/${chapter}/`), true);
@@ -196,7 +196,7 @@ test('mock exam authentication, redirects and offline exclusions are explicit', 
   }
   assert.equal(authRoute('/fr/training-exams/'), false);
   for (const path of [
-    '/fr/training-exams/C04/',
+    '/fr/training-exams/C05/',
     '/fr/training-exams/C01/?grade=20',
     '/fr/training-exams/%43%30%31/',
   ])

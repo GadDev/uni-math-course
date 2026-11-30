@@ -4,7 +4,7 @@ import Tex from './Tex';
 import ExamGraph from './ExamGraph';
 import { revalidateSession, subscribeSession } from '../lib/session-lifecycle';
 import { progressCopy } from '../lib/progress-copy';
-import { examCopy } from '../lib/training-exams/copy';
+import { constructedExamCopy, examCopy } from '../lib/training-exams/copy';
 import { parseExamResponses } from '../lib/training-exams/responses';
 import type {
   ExamResponses,
@@ -32,6 +32,15 @@ export default function TrainingExam({
   locale: 'fr' | 'en';
 }) {
   const t = examCopy[locale];
+  const paper = constructedExamCopy[locale];
+  const constructed = exam.questions.some((q) => q.paperWork);
+  const [selfMarks, setSelfMarks] = useState<Record<string, string>>({});
+  const criteria = result?.questions.flatMap((q) =>
+    (q.rubric ?? []).map((_, i) => `${q.id}-${i}`),
+  ) ?? [];
+  const assessed = criteria.every((id) => Object.hasOwn(selfMarks, id));
+  const manualScore = criteria.filter((id) => selfMarks[id] === 'yes').length / 2;
+  const manualMaximum = criteria.length / 2;
   const key = `um-practice:exam:${exam.id}:v${exam.version}`;
   const [responses, setResponses] = useState<ExamResponses>({});
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -112,6 +121,7 @@ export default function TrainingExam({
           setInvalid(true);
           setResponses({});
           setResult(null);
+          setSelfMarks({});
           setStartedAt(null);
           setBusy(false);
           try {
@@ -226,12 +236,12 @@ export default function TrainingExam({
       {!startedAt ? (
         <section className="exam-preparation">
           <h2>{t.preparation}</h2>
-          <p>{t.format}</p>
+          <p>{constructed ? paper.format : t.format}</p>
           <p>
             {locale === 'fr'
               ? 'Leçons évaluées (thèmes sélectionnés) : '
               : 'Assessed lessons (selected topics): '}
-            {[...new Set(exam.questions.map((q) => q.lessonId))]
+            {[...new Set(exam.questions.flatMap((q) => q.assessedLessons ?? [q.lessonId]))]
               .sort()
               .join(', ')}
             .
@@ -243,7 +253,8 @@ export default function TrainingExam({
           </p>
           <StudyModes locale={locale} />
           <p>{t.rules}</p>
-          <p>{t.marking}</p>
+          <p>{constructed ? paper.marking : t.marking}</p>
+          {constructed && <p>{paper.paper}</p>}
           <p>{t.privacy}</p>
           <p className="status">{t.review}</p>
           {repeated && <p>{t.repeat}</p>}
@@ -286,16 +297,26 @@ export default function TrainingExam({
               className="exam-results"
               aria-labelledby="exam-result-title"
             >
-              <p className="eyebrow">{t.score}</p>
+              <p className="eyebrow">{constructed ? paper.automatic : t.score}</p>
               <h2 id="exam-result-title" tabIndex={-1} ref={heading}>
                 {result.score} / {result.total}
               </h2>
+              {constructed && (
+                <div aria-live="polite" className="constructed-score">
+                  <p>{paper.manual}: {manualScore} / {manualMaximum}</p>
+                  <p>
+                    {assessed
+                      ? `${paper.estimate}: ${result.score + manualScore} / ${result.total + manualMaximum}`
+                      : paper.pending}
+                  </p>
+                </div>
+              )}
               <p>
                 {progressCopy[locale].activityCompleted} ·{' '}
                 {progressCopy[locale].activitySessionOnly}
               </p>
               <h3>{t.reviewPlan}</h3>
-              {result.score === result.total ? (
+              {result.score === result.total && !constructed ? (
                 <p>{t.mastered}</p>
               ) : (
                 <ul>
@@ -305,7 +326,11 @@ export default function TrainingExam({
                         .filter(
                           (q) =>
                             !result.questions.find((r) => r.id === q.id)
-                              ?.correct,
+                              ?.correct ||
+                            (q.paperWork &&
+                              (result.questions.find((r) => r.id === q.id)?.rubric ?? []).some(
+                                (_, i) => selfMarks[`${q.id}-${i}`] !== 'yes',
+                              )),
                         )
                         .map((q) => q.lessonId),
                     ),
@@ -341,7 +366,7 @@ export default function TrainingExam({
               </a>
             ))}
           </nav>
-          <p>{t.marking}</p>
+          <p>{constructed ? paper.marking : t.marking}</p>
           <p id="numeric-help">{t.numericHelp}</p>
           <form
             onSubmit={(event) => {
@@ -366,6 +391,7 @@ export default function TrainingExam({
                     <Tex text={q.prompt[locale]} />
                   </p>
                   {q.graph && <ExamGraph kind={q.graph} locale={locale} />}
+                  {q.paperWork && <p>{paper.paper}</p>}
                   <fieldset
                     disabled={busy || !!result || unavailable}
                     aria-describedby={`${q.id}-prompt${q.type === 'numeric' ? ' numeric-help' : ''}`}
@@ -506,6 +532,35 @@ export default function TrainingExam({
                         <strong>{t.pitfall}.</strong>{' '}
                         <Tex text={marked.pitfall[locale]} />
                       </p>
+                      {q.paperWork && marked.rubric && (
+                        <fieldset className="exam-paper-rubric">
+                          <legend>{paper.manual}</legend>
+                          {marked.rubric.map((criterion, index) => {
+                            const id = `${q.id}-${index}`;
+                            return (
+                              <label className="self-mark" key={id}>
+                                <span><Tex text={criterion[locale]} /></span>
+                                <select
+                                  value={selfMarks[id] ?? ''}
+                                  onChange={(event) => {
+                                    const choice = event.target.value;
+                                    setSelfMarks((previous) => {
+                                      const next = { ...previous };
+                                      if (choice) next[id] = choice;
+                                      else delete next[id];
+                                      return next;
+                                    });
+                                  }}
+                                >
+                                  <option value="">{paper.choose}</option>
+                                  <option value="yes">{paper.achieved}</option>
+                                  <option value="no">{paper.notAchieved}</option>
+                                </select>
+                              </label>
+                            );
+                          })}
+                        </fieldset>
+                      )}
                       <a href={`/${locale}/lessons/${q.lessonId}/`}>
                         {t.revise} {q.lessonId} →
                       </a>
@@ -534,6 +589,7 @@ export default function TrainingExam({
                         ? `${exam.questions.length - count} ${t.unanswered}`
                         : t.ready}
                     </p>
+                    {constructed && <p>{paper.confirm}</p>}
                     <button
                       type="button"
                       className="primary-link"
@@ -561,6 +617,7 @@ export default function TrainingExam({
               className="primary-link"
               onClick={() => {
                 setResult(null);
+                setSelfMarks({});
                 setResponses({});
                 setStartedAt(null);
                 setRepeated(true);

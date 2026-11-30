@@ -144,6 +144,41 @@ export const examCopy = {
   },
 } as const;
 
+export const constructedExamCopy = {
+  fr: {
+    format: '10 problèmes · 90 min conseillées · estimation sur 20',
+    types: 'Calculs à produire, arbres, preuves et traces LZW sur papier.',
+    marking:
+      '10 points automatiques : 1 par résultat numérique entièrement correct. 10 points d’autoévaluation : deux critères de 0,5 par problème. Aucun QCM ni point négatif.',
+    paper: 'Rédigez la démarche demandée sur papier avant de saisir les résultats.',
+    automatic: 'Résultats numériques (correction automatique)',
+    manual: 'Démarche sur papier (autoévaluation)',
+    choose: 'À évaluer',
+    achieved: 'Critère satisfait (0,5)',
+    notAchieved: 'Non satisfait (0)',
+    pending: 'Évaluez tous les critères pour obtenir une estimation sur 20.',
+    estimate: 'Estimation sur 20 (non officielle)',
+    confirm:
+      'Confirmez seulement après avoir terminé vos démarches sur papier. Les champs numériques manquants valent 0.',
+  },
+  en: {
+    format: '10 problems · suggested 90 min · estimated score out of 20',
+    types: 'Produce calculations, trees, proofs and LZW traces on paper.',
+    marking:
+      '10 automatic points: 1 per fully correct numeric result. 10 self-assessed points: two half-point criteria per problem. No multiple choice or negative marking.',
+    paper: 'Write the requested reasoning on paper before entering the results.',
+    automatic: 'Numeric results (automatic marking)',
+    manual: 'Written work (self-assessment)',
+    choose: 'Not assessed',
+    achieved: 'Criterion met (0.5)',
+    notAchieved: 'Not met (0)',
+    pending: 'Assess every criterion to obtain an estimated score out of 20.',
+    estimate: 'Estimated score out of 20 (unofficial)',
+    confirm:
+      'Confirm only after finishing your written work on paper. Missing numeric fields score 0.',
+  },
+} as const;
+
 export const examChapters = [
   {
     id: 'C01',
@@ -171,5 +206,14 @@ export const examChapters = [
       en: 'Domains, graphs, derivatives, tangents, exponentials, logarithms and algorithm growth.',
     },
     lessons: 'L37–L42',
+  },
+  {
+    id: 'C04',
+    title: { fr: 'Théorie de l’information', en: 'Information theory' },
+    topics: {
+      fr: 'Codage, entropie, Huffman, arbres, Kraft–McMillan, Gibbs, Shannon et LZW.',
+      en: 'Coding, entropy, Huffman, trees, Kraft–McMillan, Gibbs, Shannon and LZW.',
+    },
+    lessons: 'L43–L57',
   },
 ] as const;
