@@ -2,6 +2,22 @@
 
 Application release notes are maintained by Release Please. The [pre-automation history](docs/releases/PRE_AUTOMATION.md) preserves the original manual notes; those notes were not versioned application releases.
 
+## [0.24.0](https://github.com/GadDev/uni-math-course/compare/v0.23.0...v0.24.0) (2026-11-30)
+
+
+### Features
+
+* **exam:** extend final mock with L50–L57 information theory ([#235](https://github.com/GadDev/uni-math-course/issues/235)) ([0962b1a](https://github.com/GadDev/uni-math-course/commit/0962b1a1046488eca226f7094cc9786e47422e25))
+
+
+### Bug Fixes
+
+* **content:** review L09–L11 mathematics and bilingual feedback ([#231](https://github.com/GadDev/uni-math-course/issues/231)) ([df89a42](https://github.com/GadDev/uni-math-course/commit/df89a42820de0979e7e7962188b8ae8289ab489b))
+* **content:** review L17–L18 quantifiers and SQL semantics ([#232](https://github.com/GadDev/uni-math-course/issues/232)) ([3e6ab54](https://github.com/GadDev/uni-math-course/commit/3e6ab54b4c04eb1ec66dff600f1aa9bc6a7d2510))
+* **content:** review L43 L46 L47 coding and probability exercises ([#234](https://github.com/GadDev/uni-math-course/issues/234)) ([7b32a4b](https://github.com/GadDev/uni-math-course/commit/7b32a4bc1cbce0d9e0728590684ffc25bde6e172))
+* **content:** review L45 and correct prefix-code feedback ([#229](https://github.com/GadDev/uni-math-course/issues/229)) ([af5f75a](https://github.com/GadDev/uni-math-course/commit/af5f75a3e4f5fe9006e3e146f5b310ef020e8633))
+* **content:** strengthen L55–L57 independent LZW practice ([#239](https://github.com/GadDev/uni-math-course/issues/239)) ([579dde7](https://github.com/GadDev/uni-math-course/commit/579dde7c6a8319593180ca7fc197ca3c9f73d88d))
+
 ## [0.23.0](https://github.com/GadDev/uni-math-course/compare/v0.22.0...v0.23.0) (2026-11-28)
 
 
