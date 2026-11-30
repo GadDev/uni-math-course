@@ -43,10 +43,9 @@ test('rejects malformed entries without classifying an unseen calculation', () =
 
 test('handles no-output, final flush and incomplete decoding entries', () => {
   const trace = encodeLzw('AAAAAA', 'A');
-  assert.deepEqual(
-    checkGuidedLzwStep(trace.steps[1]!, 'encode', '-', '—'),
-    { correct: true },
-  );
+  assert.deepEqual(checkGuidedLzwStep(trace.steps[1]!, 'encode', '-', '—'), {
+    correct: true,
+  });
   const final = trace.steps.at(-1)!;
   const verdict = checkGuidedLzwStep(final, 'encode', '3', 'AAAA');
   assert.equal(verdict.correct, false);
