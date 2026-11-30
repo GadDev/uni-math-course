@@ -220,13 +220,13 @@ test('LZW reading and workshop lesson links remain accessible without JavaScript
       .getByRole('link', { name: '3. Cas particulier et bilan' })
       .click();
     await expect(page.locator('article')).toContainText('ABABABA');
-    await page
+    const summary = page
       .locator('article summary')
-      .filter({ hasText: 'Solutions justifiées' })
-      .click();
-    await expect(
-      page.locator('article').getByText('15 codes', { exact: true }),
-    ).toBeVisible();
+      .filter({ hasText: 'Solutions justifiées' });
+    const solution = summary.locator('..').getByText(/au plus 15 codes/);
+    await expect(solution).toBeHidden();
+    await summary.click();
+    await expect(solution).toBeVisible();
   } finally {
     await context.close();
   }
