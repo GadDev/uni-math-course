@@ -2,10 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locale } from '../lib/i18n';
-import {
-  chapter4Ninja,
-  ninjaProblemsForLesson,
-} from '../lib/chapter-04-ninja';
+import { chapter4Ninja, ninjaProblemsForLesson } from '../lib/chapter-04-ninja';
 interface Props {
   locale: Locale;
   lessonId?: string;
@@ -20,7 +17,9 @@ const problems = lessonId ? ninjaProblemsForLesson(lessonId) : [];
 const title = fr
   ? 'Math Ninja · Théorie de l’information'
   : 'Math Ninja · Information theory';
-const exerciseLabel = fr ? 'Cahier d’exercices (FR)' : 'Exercise paper (French)';
+const exerciseLabel = fr
+  ? 'Cahier d’exercices (FR)'
+  : 'Exercise paper (French)';
 const solutionLabel = fr ? 'Corrigé détaillé (FR)' : 'Worked solutions (French)';
 ---
 
