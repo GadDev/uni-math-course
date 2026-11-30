@@ -1,7 +1,7 @@
 ---
 lessonId: L54
 locale: fr
-version: 2
+version: 3
 status: extended
 title: "Extensions de source et théorème de Shannon"
 summary: "Coder des blocs indépendants et comparer efficacité et taille du dictionnaire."
@@ -156,16 +156,18 @@ Références de cette précision : [Welch, 1984](https://courses.cs.duke.edu/spr
 
 ## Exercices et solutions
 
-1. Une source binaire i.i.d. a des probabilités $(3/4,1/4)$. Calculez les probabilités des paires et leur coût de Huffman par symbole.
-2. Un code de blocs de taille 3 coûte en moyenne 7,2 bits par bloc. Quel est son coût par symbole ?
-3. Pourquoi ne pas choisir automatiquement un bloc de taille un million ?
+**Travail sans aide.** Rédigez sur papier avant d'ouvrir les solutions. Justifiez vos hypothèses, vos calculs et vos conclusions. Les critères servent à l'autoévaluation ; aucune preuve n'est notée automatiquement.
+
+1. Une source binaire i.i.d. a des probabilités $(3/4,1/4)$. Écrivez l'alphabet des paires, calculez leurs probabilités, construisez l'arbre de Huffman avec les fusions et une table de mots codes. Calculez le coût par bloc et par symbole et comparez au code fixe d'un bit.
+2. Un code de blocs de taille 3 coûte en moyenne 7,2 bits par bloc. Quel est son coût par symbole ? Expliquez pourquoi ce calcul ne garantit pas le coût exact d'un message particulier.
+3. Pour une source finie i.i.d. d'au moins deux symboles de probabilités strictement positives, démontrez $H(S^n)=nH(S)$ puis, en utilisant les longueurs de Shannon et l'optimalité de Huffman, $H(S)\le L_n/n<H(S)+1/n$. Expliquez pourquoi augmenter n ne garantit pas un fichier plus petit. La preuve quantitative est le complément pédagogique de la section 04.
 
 <details className="info-answer">
 <summary>Solutions justifiées</summary>
 
-1. Les probabilités sont $9/16,3/16,3/16,1/16$. Les fusions sur les poids sont $1+3=4$, $3+4=7$, $7+9=16$. La somme des poids fusionnés vaut 27 : $L_2=27/16$ bits par bloc et $L_2/2=27/32$ bit par symbole. L'entropie initiale vaut environ 0,8113 : la borne est respectée.
-2. $7{,}2/3=2{,}4$ bits par symbole. L'unité impose la division.
-3. Le dictionnaire compte un nombre exponentiel de blocs ; sa construction, sa mémoire et sa transmission deviennent impraticables. La petite marge théorique ne supprime pas ces coûts.
+1. Les blocs aa, ab, ba, bb ont les probabilités $9/16,3/16,3/16,1/16$. Les fusions sont $1+3=4$, $3+4=7$, $7+9=16$. Une table possible est aa:1, ab:01, ba:001, bb:000 ; orientations et départages valides acceptés. Le coût pondéré est 9+6+9+3=27 : $L_2=27/16$ bits par bloc et $L_2/2=27/32$ bit par symbole, inférieur à 1. Vérifiez le produit i.i.d., la normalisation, les minima réinsérés, la cohérence des chemins et les deux unités.
+2. $7{,}2/3=2{,}4$ bits par symbole. Il s'agit d'une moyenne ; les mots codes peuvent avoir des longueurs différentes et les frais annexes et le reste du message ne sont pas comptés.
+3. Par indépendance, $P(w)=\prod_{j=1}^n p_{i_j}$. Le logarithme du produit devient une somme ; dans $-\sum_wP(w)\sum_j\log_2p_{i_j}$, échangez les sommes finies. Pour une position fixée, la somme sur les autres positions vaut 1 par normalisation, donc chaque contribution vaut H(S) grâce à la loi identique. Ainsi $H(S^n)=nH(S)$. La borne de L53 donne $L_n\ge H(S^n)$. Poser $\ell(w)=\lceil-\log_2P(w)\rceil$ : ces longueurs entières positives vérifient $2^{-\ell(w)}\le P(w)$, donc Kraft et l'existence d'un code préfixe. Comme $\ell(w)<-\log_2P(w)+1$, sa moyenne est strictement inférieure à $H(S^n)+1$. Huffman ne coûte pas davantage ; diviser par n donne $H(S)\le L_n/n<H(S)+1/n$. Le dictionnaire de blocs sur m symboles contient $m^n$ entrées ; construction, mémoire, transmission et reste du message peuvent annuler le gain réel. Critères : hypothèses et produit ; regroupement des sommes ; borne inférieure ; arrondi et Kraft ; optimalité et division ; compromis. Le théorème du PDF affirme l'approche ; cette preuve quantitative est un complément.
 
 </details>
 
