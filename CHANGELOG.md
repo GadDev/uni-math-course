@@ -2,6 +2,20 @@
 
 Application release notes are maintained by Release Please. The [pre-automation history](docs/releases/PRE_AUTOMATION.md) preserves the original manual notes; those notes were not versioned application releases.
 
+## [0.25.0](https://github.com/GadDev/uni-math-course/compare/v0.24.1...v0.25.0) (2026-12-01)
+
+
+### Features
+
+* **algebra:** diagnose non-equivalent L24 equation steps ([#247](https://github.com/GadDev/uni-math-course/issues/247)) ([364d3b3](https://github.com/GadDev/uni-math-course/commit/364d3b39f5cb923f90bcb2c28c423ecd7d924c38))
+* **logic:** add stepwise L12 negation diagnostics ([#244](https://github.com/GadDev/uni-math-course/issues/244)) ([e47182c](https://github.com/GadDev/uni-math-course/commit/e47182c73ec265e43d30eeff15b33e15ac69cf53))
+* **practice:** add first-error diagnostics to the LZW pilot ([#243](https://github.com/GadDev/uni-math-course/issues/243)) ([56a72ef](https://github.com/GadDev/uni-math-course/commit/56a72efaf95e96e41aeb16e03b4a9ac7af408c84))
+
+
+### Bug Fixes
+
+* align exam revision guides with L01–L57 ([#249](https://github.com/GadDev/uni-math-course/issues/249)) ([db2589e](https://github.com/GadDev/uni-math-course/commit/db2589e84ad8399786d671cf022413736b055db9))
+
 ## [0.24.1](https://github.com/GadDev/uni-math-course/compare/v0.24.0...v0.24.1) (2026-11-30)
 
 
