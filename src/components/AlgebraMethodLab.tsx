@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Tex from './Tex';
+import EquationDiagnostic from './EquationDiagnostic';
 import {
   methodDefaults,
   signedPowers,
@@ -697,7 +698,7 @@ function WorkView({
   );
 }
 
-export default function AlgebraMethodLab({
+function AlgebraMethodModel({
   kind,
   locale,
 }: {
@@ -949,5 +950,20 @@ export default function AlgebraMethodLab({
       </div>
       <p>{copy[kind][3]![idx]}</p>
     </section>
+  );
+}
+
+export default function AlgebraMethodLab({
+  kind,
+  locale,
+}: {
+  kind: MethodKind;
+  locale: Locale;
+}) {
+  return (
+    <>
+      <AlgebraMethodModel kind={kind} locale={locale} />
+      {kind === 'equation' && <EquationDiagnostic locale={locale} />}
+    </>
   );
 }

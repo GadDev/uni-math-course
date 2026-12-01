@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { checkGuidedLzwStep } from '../lib/lzw-diagnostic';
 import type { Locale } from '../lib/i18n';
 import {
   decodeLzw,
@@ -27,6 +28,10 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
   const [answer, setAnswer] = useState('');
   const [entry, setEntry] = useState('');
   const [feedback, setFeedback] = useState('');
+  const [diagnosticField, setDiagnosticField] = useState<
+    'output' | 'entry' | null
+  >(null);
+  const feedbackId = useId();
   const [accepted, setAccepted] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [hint, setHint] = useState(false);
@@ -39,6 +44,7 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
   const [achievements, setAchievements] = useState(false);
   const [completed, setCompleted] = useState(false);
   const answerInput = useRef<HTMLInputElement>(null);
+  const entryInput = useRef<HTMLInputElement>(null);
 
   const trace =
     direction === 'encode'
@@ -63,6 +69,7 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
     setAnswer('');
     setEntry('');
     setFeedback('');
+    setDiagnosticField(null);
     setAccepted(false);
     setRevealed(false);
     setHint(false);
@@ -132,29 +139,28 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
     setAnswer('');
     setEntry('');
     setFeedback('');
+    setDiagnosticField(null);
     setAccepted(false);
     setHint(false);
     if (next === trace.steps.length) setCompleted(true);
     if (mode === 'guided') answerInput.current?.focus();
   }
   function validateGuided() {
-    if (!step) return;
-    const expected =
-      direction === 'encode' ? String(step.emitted ?? none) : step.phrase;
-    const added = step.added?.word ?? none;
-    const normalise = (value: string) =>
-      value.trim() === '-' ? none : value.trim();
-    const correct =
-      normalise(answer) === expected && normalise(entry) === added;
-    setAccepted(correct);
-    setFeedback(
-      correct
-        ? t('Bien joué. ', 'Well done. ') + explain(step)
-        : t(
-            `À revoir : la sortie attendue est ${expected} et l’entrée ${added}. `,
-            `Try again: the expected output is ${expected} and the entry is ${added}. `,
-          ) + explain(step),
-    );
+    if (!step || accepted) return;
+    const diagnostic = checkGuidedLzwStep(step, direction, answer, entry);
+    setAccepted(diagnostic.correct);
+    if (diagnostic.correct) {
+      setDiagnosticField(null);
+      setFeedback(t('Bien joué. ', 'Well done. ') + explain(step));
+      return;
+    }
+    setDiagnosticField(diagnostic.field);
+    setFeedback(diagnostic.feedback[locale]);
+    (diagnostic.field === 'output' ? answerInput : entryInput).current?.focus();
+  }
+  function clearDiagnostic() {
+    setDiagnosticField(null);
+    setFeedback('');
   }
   function inputError(cause: unknown) {
     const reason = cause instanceof LzwInputError ? cause.reason : 'codes';
@@ -488,7 +494,12 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
                         ref={answerInput}
                         value={answer}
                         readOnly={accepted}
-                        onChange={(event) => setAnswer(event.target.value)}
+                        onChange={(event) => {
+                          setAnswer(event.target.value);
+                          clearDiagnostic();
+                        }}
+                        aria-invalid={diagnosticField === 'output'}
+                        aria-describedby={feedbackId}
                         autoComplete="off"
                       />
                     </label>
@@ -497,9 +508,15 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
                         ? t('Chaîne ajoutée ou —', 'Added string or —')
                         : t('Entrée complétée ou —', 'Completed entry or —')}
                       <input
+                        ref={entryInput}
                         value={entry}
                         readOnly={accepted}
-                        onChange={(event) => setEntry(event.target.value)}
+                        onChange={(event) => {
+                          setEntry(event.target.value);
+                          clearDiagnostic();
+                        }}
+                        aria-invalid={diagnosticField === 'entry'}
+                        aria-describedby={feedbackId}
                         autoComplete="off"
                       />
                     </label>
@@ -539,7 +556,13 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
               )}
             </section>
           )}
-          <div className="lzw-feedback" role="status" aria-live="polite">
+          <div
+            id={feedbackId}
+            className="lzw-feedback"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {feedback ||
               (showCurrent && last
                 ? explain(last)
@@ -591,8 +614,8 @@ export default function LzwWorkshop({ locale }: { locale: Locale }) {
                     'Correct answer. Now compare your dictionary with the solution.',
                   )
                 : t(
-                    'La réponse diffère. Comparez les étapes, puis recommencez pour essayer à nouveau.',
-                    'The answer differs. Compare the steps, then restart to try again.',
+                    'La réponse diffère. Sans votre trace, la première erreur ne peut pas être déterminée. Comparez les étapes, puis recommencez.',
+                    'The answer differs. Without your trace, the first error cannot be determined. Compare the steps, then restart.',
                   ),
             );
             setCompleted(correct);
