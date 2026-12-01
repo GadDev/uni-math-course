@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Locale } from '../lib/i18n';
+import NegationDiagnostic from './NegationDiagnostic';
 import {
   even,
   powerSet,
@@ -23,7 +24,7 @@ const operationLabels = {
   'outside-intersection': 'C ∖ (A ∩ B)',
 };
 
-export default function FiniteSetLab({
+function FiniteSetModel({
   lesson,
   locale,
 }: {
@@ -322,5 +323,20 @@ export default function FiniteSetLab({
         </p>
       </details>
     </section>
+  );
+}
+
+export default function FiniteSetLab({
+  lesson,
+  locale,
+}: {
+  lesson: Lesson;
+  locale: Locale;
+}) {
+  return (
+    <>
+      <FiniteSetModel lesson={lesson} locale={locale} />
+      {lesson === 'L12' && <NegationDiagnostic locale={locale} />}
+    </>
   );
 }

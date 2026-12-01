@@ -1,0 +1,45 @@
+.equation-diagnostic {
+  border: 1px solid var(--line);
+  padding: 1rem;
+  margin-block: 1.25rem;
+  background: var(--card);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.equation-diagnostic [hidden] {
+  display: none !important;
+}
+.equation-diagnostic label {
+  display: block;
+  font-weight: 700;
+}
+.equation-diagnostic :is(input, select, button) {
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+}
+.equation-diagnostic :is(input, select) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.equation-diagnostic :is(input, select, button):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.equation-diagnostic [aria-invalid='true'] {
+  border: 2px solid var(--red-accent);
+}
+.equation-diagnostic button:disabled {
+  opacity: 0.55;
+}
+@media print {
+  .equation-diagnostic {
+    display: none !important;
+  }
+}
