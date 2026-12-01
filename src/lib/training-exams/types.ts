@@ -5,6 +5,8 @@ export type ExamResponses = Record<string, ExamResponse>;
 type QuestionBase = {
   id: string;
   lessonId: string;
+  assessedLessons?: string[];
+  paperWork?: boolean;
   objective: string;
   difficulty: 'easy' | 'medium' | 'hard';
   prerequisites: string[];
@@ -25,6 +27,7 @@ export type PublicQuestion = QuestionBase &
 export type ExamQuestion = QuestionBase & {
   explanation: Localized;
   pitfall: Localized;
+  rubric?: Localized[];
 } & (
     | {
         type: 'single' | 'multi';
@@ -68,6 +71,7 @@ export type QuestionResult = {
   answer: string[] | Record<string, string>;
   feedback?: { id: string; correct: boolean; text: Localized }[];
   fields?: Record<string, boolean>;
+  rubric?: Localized[];
 };
 export type ExamResult = {
   examId: string;
