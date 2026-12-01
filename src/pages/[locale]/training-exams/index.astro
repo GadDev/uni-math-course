@@ -1,7 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { locales } from '../../../lib/i18n';
-import { examChapters, examCopy } from '../../../lib/training-exams/copy';
+import {
+  constructedExamCopy,
+  examChapters,
+  examCopy,
+} from '../../../lib/training-exams/copy';
 import '../../../styles/training-exams.css';
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: { locale } }));
@@ -50,8 +54,8 @@ const text = examCopy[locale];
       </p>
       <p>
         {locale === 'fr'
-          ? 'La banque couvre aussi L50–L57 (arbres, Kraft–McMillan, Gibbs, preuve de la borne, blocs et LZW). Chaque sujet contient deux questions sur cet ensemble, sans garantir tous ses sous-thèmes à chaque tentative. Pas de sujet dédié au chapitre 4 ; utilisez aussi les leçons et l’atelier LZW.'
-          : 'The bank also covers L50–L57 (trees, Kraft–McMillan, Gibbs, bound proof, blocks and LZW). Each paper contains two questions from this group; not every subtopic appears in every attempt. No dedicated Chapter 4 paper yet; also use the lessons and LZW workshop.'}
+          ? 'La banque couvre aussi L50–L57 (arbres, Kraft–McMillan, Gibbs, preuve de la borne, blocs et LZW). Chaque sujet contient deux questions sur cet ensemble, sans garantir tous ses sous-thèmes à chaque tentative. Pour travailler ces thèmes ensemble, utilisez aussi le sujet dédié au chapitre 4 ci-dessous.'
+          : 'The bank also covers L50–L57 (trees, Kraft–McMillan, Gibbs, bound proof, blocks and LZW). Each paper contains two questions from this group; not every subtopic appears in every attempt. To practise these topics together, also use the dedicated Chapter 4 paper below.'}
       </p>
       <a class="primary-link" href="/fr/training-exams/final/">
         {locale === 'fr'
@@ -82,9 +86,17 @@ const text = examCopy[locale];
           <h2 id={`exam-${chapter.id}`}>{chapter.title[locale]}</h2>
           <p>{chapter.topics[locale]}</p>
           <p>
-            <strong>{text.format}</strong>
+            <strong>
+              {chapter.id === 'C04'
+                ? constructedExamCopy[locale].format
+                : text.format}
+            </strong>
           </p>
-          <p>{text.types}</p>
+          <p>
+            {chapter.id === 'C04'
+              ? constructedExamCopy[locale].types
+              : text.types}
+          </p>
           <a
             class="primary-link"
             href={`/${locale}/training-exams/${chapter.id}/`}
@@ -97,7 +109,13 @@ const text = examCopy[locale];
     <section class="exam-preparation" aria-labelledby="exam-how">
       <h2 id="exam-how">{text.preparation}</h2>
       <p>{text.rules}</p>
-      <p>{text.marking}</p>
+      <p>
+        {locale === 'fr' ? 'Chapitres 1–3 :' : 'Chapters 1–3:'} {text.marking}
+      </p>
+      <p>
+        {locale === 'fr' ? 'Chapitre 4 :' : 'Chapter 4:'}{' '}
+        {constructedExamCopy[locale].marking}
+      </p>
       <p>{text.privacy}</p>
       <p class="status">{text.review}</p>
     </section>

@@ -20,6 +20,8 @@ export function publicExam(exam: TrainingExam): PublicExam {
       const {
         id,
         lessonId,
+        assessedLessons,
+        paperWork,
         objective,
         difficulty,
         prerequisites,
@@ -30,6 +32,8 @@ export function publicExam(exam: TrainingExam): PublicExam {
       const base = {
         id,
         lessonId,
+        ...(assessedLessons ? { assessedLessons } : {}),
+        ...(paperWork ? { paperWork } : {}),
         objective,
         difficulty,
         prerequisites,
@@ -80,7 +84,12 @@ export function gradeExam(
 ): ExamResult {
   const questions = exam.questions.map((q) => {
     const response: ExamResponse | undefined = responses[q.id];
-    const base = { id: q.id, explanation: q.explanation, pitfall: q.pitfall };
+    const base = {
+      id: q.id,
+      explanation: q.explanation,
+      pitfall: q.pitfall,
+      ...(q.rubric ? { rubric: q.rubric } : {}),
+    };
     if (q.type === 'numeric') {
       const values = (response ?? {}) as Record<string, string>;
       const fields = Object.fromEntries(
