@@ -1,0 +1,25 @@
+.l39-diagnostic {
+  overflow-wrap: anywhere;
+}
+.l39-diagnostic input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+}
+.l39-diagnostic [aria-invalid='true'] {
+  border: 2px solid var(--red-accent);
+}
+.l39-diagnostic button:disabled {
+  opacity: 0.55;
+}
+@media print {
+  .l39-diagnostic {
+    display: none !important;
+  }
+}

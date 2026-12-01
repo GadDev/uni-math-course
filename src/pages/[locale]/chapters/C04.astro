@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import SignalGeometry from '../../../components/SignalGeometry.astro';
 import ProgrammeDashboard from '../../../components/ProgrammeDashboard.astro';
+import TrainingExamLink from '../../../components/TrainingExamLink.astro';
 import { completionCopy } from '../../../lib/completion-copy';
 import { informationCopy } from '../../../lib/information';
 import { locales } from '../../../lib/i18n';
@@ -161,6 +162,8 @@ const formula = katex.renderToString(String.raw`c:S\to\{0,1\}^{*}`, {
         ))}
       </ProgrammeDashboard>
     </section>
+
+    <TrainingExamLink locale={locale} chapterId="C04" />
 
     <section class="practice-status" aria-labelledby="lzw-workshop-title">
       <div class="practice-copy">

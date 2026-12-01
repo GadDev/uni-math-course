@@ -194,7 +194,7 @@ test('signed-out return links always lead to public reading without changing log
       href: lesson + '#main',
       label: 'backToLesson',
     });
-    for (const paper of ['C01', 'C02', 'C03', 'final']) {
+    for (const paper of ['C01', 'C02', 'C03', 'C04', 'final']) {
       const exam = `/${locale}/training-exams/${paper}/`;
       assert.deepEqual(publicReturn(exam, locale), {
         href: `/${locale}/training-exams/`,
