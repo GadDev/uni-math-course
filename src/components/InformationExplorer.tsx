@@ -13,6 +13,7 @@ import {
   type HuffmanNode,
 } from '../lib/information-labs';
 import '../styles/information-labs.css';
+import EntropyDiagnostic from './EntropyDiagnostic';
 import PrefixDiagnostic from './PrefixDiagnostic';
 
 type Locale = 'fr' | 'en';
@@ -1221,6 +1222,7 @@ export default function InformationExplorer({
     <>
       <InformationModel lesson={lesson} locale={locale} />
       {lesson === 45 && ready && <PrefixDiagnostic locale={locale} />}
+      {lesson === 48 && ready && <EntropyDiagnostic locale={locale} />}
     </>
   );
 }
