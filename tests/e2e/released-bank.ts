@@ -7,6 +7,6 @@ export const selectedL05Version: number = JSON.parse(
   readFileSync('content/releases.json', 'utf8'),
 ).lessons.L05.version;
 
-export const selectedL05Exercises: Array<{ id: string; answer: unknown }> = JSON.parse(
+export const selectedL05Exercises = JSON.parse(
   readFileSync(`exercises/L05/v${selectedL05Version}.json`, 'utf8'),
 ).exercises;

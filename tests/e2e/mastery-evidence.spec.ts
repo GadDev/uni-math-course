@@ -40,7 +40,7 @@ for (const locale of ['fr', 'en'] as const) {
     const objective = panel.locator('[data-mastery-objective="L05-O02"]');
     await expect(panel.locator('[data-evidence-reading]')).toHaveText(/^1\s*\/\s*\d+$/);
     await expect(objective).toHaveAttribute('data-mastery-status', 'unknown');
-    const exercise = selectedL05Exercises.find((e) => e.id === 'L05-E02')!;
+    const exercise = selectedL05Exercises.find((e: { id: string }) => e.id === 'L05-E02')!;
     const body = {
       expectedLearnerId: owner,
       submissionId: randomUUID(),
@@ -58,7 +58,7 @@ for (const locale of ['fr', 'en'] as const) {
     expect((await submit(body)).status()).toBe(201);
     expect((await submit(body)).status()).toBe(200);
     expect((await submit({ ...body, submissionId: randomUUID(), hintUsed: false })).status()).toBe(201);
-    const next = selectedL05Exercises.find((e) => e.id === 'L05-E14')!;
+    const next = selectedL05Exercises.find((e: { id: string }) => e.id === 'L05-E14')!;
     expect((await submit({
       ...body,
       exerciseId: next.id,
