@@ -1,7 +1,7 @@
 ---
 lessonId: L32
 locale: en
-version: 6
+version: 7
 status: extended
 title: "From coordinates to pixels"
 summary: "Build and invert a transformation to a screen with a downward vertical axis."
@@ -12,6 +12,7 @@ sourcePages: [52, 53, 54, 55]
 ---
 import GeometryLab from '../../../src/components/GeometryLab';
 import GeometryExtensions from '../../../src/components/GeometryExtensions';
+import PixelRoundingLab from '../../../src/components/PixelRoundingLab';
 
 <div className="geometry-study">
 
@@ -152,7 +153,7 @@ Continuous coordinates are not necessarily integer indices. In a small $9\times9
 
 Rounding to nearest here gives the same pixel for two distinct points. The inverse of $(4,4)$ gives $(0,0)$, not the original coordinates: information has been lost.
 
-Rounding error is at most half a pixel per coordinate, or $1/(2s_x)$ and $1/(2s_y)$ in mathematical units. For halfway ties, the workshop chooses the greater integer. Check bounds **after** rounding; a continuous position inside may produce an out-of-bounds index, and a position slightly outside may produce a valid index. This depends on the chosen convention.
+Halfway between two integers, the workshops choose the greater integer. Check visibility after rounding, then measure how much precision you lost when you convert back to mathematical coordinates.
 
 ## 4. Experiment — Observe one point in both frames
 
@@ -168,6 +169,44 @@ The first workshop uses a 400 × 300 pixel screen, so the mathematical origin is
 The second workshop uses nine columns and nine rows. Reproduce the two continuous positions from the rounding example, then vary scales and compare the inverse with the initial point. Valid indices range from 0 to 8.
 
 <GeometryExtensions kind="rounding" locale="en" client:visible />
+
+### 11. Pixel visibility
+
+A correct transformation can produce a pixel outside the screen. In a $9\times9$ pixel image, the rounded indices $(\widehat u,\widehat v)$ are valid if
+
+$$\boxed{0\leq\widehat u<9,\qquad 0\leq\widehat v<9.}$$
+
+The integer indices range from $0$ to $8$. With $v=4$, the position $u=8.4$ gives column $8$, while $u=8.6$ gives column $9$, outside the image. **Check both indices after rounding.**
+
+<PixelRoundingLab kind="visibility" locale="en" client:visible />
+
+#### TypeScript implementation
+
+~~~ts
+function isVisible(u: number, v: number, width: number, height: number) {
+  const col = Math.round(u);
+  const row = Math.round(v);
+
+  return col >= 0 && col < width && row >= 0 && row < height;
+}
+
+isVisible(8.4, 4, 9, 9); // true
+isVisible(8.6, 4, 9, 9); // false
+~~~
+
+### 12. Rounding error
+
+Rounding $4.4$ to $4$ shifts the coordinate by $|4.4-4|=0.4$ pixels. The nearest integer is always at most half a pixel away, so $\varepsilon_{\text{pixel}}\leq 0.5$ for each coordinate.
+
+If one unit represents $50$ pixels, half a pixel represents $0.5/50=0.01$ units. To convert from pixels to mathematical units, divide the horizontal difference by $s_x$ and the vertical difference by $s_y$.
+
+#### Formulas to remember for the exam
+
+$$\boxed{\varepsilon_x\leq\frac{1}{2s_x}}\qquad\boxed{\varepsilon_y\leq\frac{1}{2s_y}},\qquad s_x,s_y>0.$$
+
+<PixelRoundingLab kind="precision" locale="en" client:visible />
+
+More pixels per unit mean a smaller error bound. Doubling the scale halves this bound.
 
 ## 5. Practise — From point to line
 
@@ -198,6 +237,55 @@ The position rounds to $(9,4)$. Index 9 is forbidden because columns range from 
 
 </details>
 
+### Exercise 11 — Rounding and visibility
+
+**4 points · Intermediate**
+
+On a $9\times9$ pixel screen, round each position to the nearest pixel and justify whether it is visible.
+
+| Question | Continuous position |
+| --- | --- |
+| A | $(8.4,4.2)$ |
+| B | $(8.7,3.2)$ |
+| C | $(-0.3,5.2)$ |
+| D | $(4.2,-0.8)$ |
+
+Use the format $(2.3,3.8)\longrightarrow(2,4)$. The pixel is visible because both indices are in $\{0,\ldots,8\}$. In particular, compare the negative coordinates in C and D.
+
+<details>
+<summary>Show the worked solution for Exercise 11</summary>
+
+- **A.** $(8.4,4.2)\longrightarrow(8,4)$. Visible because $8$ and $4$ are within the valid range.
+- **B.** $(8.7,3.2)\longrightarrow(9,3)$. Outside the screen because column $9$ is past the last column, $8$.
+- **C.** $(-0.3,5.2)\longrightarrow(0,5)$. Visible because $-0.3$ rounds to $0$ and both indices are valid.
+- **D.** $(4.2,-0.8)\longrightarrow(4,-1)$. Outside the screen because row $-1$ is below $0$.
+
+</details>
+
+### Exercise 12 — Precision and information loss
+
+**4 points · Intermediate**
+
+Use the transformation $u=4+2x$, $v=4-2y$ and the point $P=(0.2,0.3)$.
+
+**A.** Calculate the continuous screen coordinates $(u,v)$.
+
+**B.** Round the coordinates to the nearest integer pixel.
+
+**C.** Apply the inverse transformation to the rounded pixel to get $(x',y')$.
+
+**D.** Calculate the absolute errors $\varepsilon_x=|x-x'|$ and $\varepsilon_y=|y-y'|$.
+
+<details>
+<summary>Show the worked solution for Exercise 12</summary>
+
+- **A.** $u=4+2\cdot0.2=4.4$ and $v=4-2\cdot0.3=3.4$.
+- **B.** $(4.4,3.4)\longrightarrow(4,3)$.
+- **C.** $x'=(4-4)/2=0$ and $y'=(4-3)/2=0.5$.
+- **D.** $\varepsilon_x=|0.2-0|=0.2$ and $\varepsilon_y=|0.3-0.5|=0.2$. Both errors are within the bound of $1/(2\cdot2)=0.25$ units.
+
+</details>
+
 The bank contains 15 original questions: 5 easy, 5 medium and 5 hard. Start without a hint; after feedback, explain why each other proposal fails. Hard questions require transfer or analysis, not merely longer arithmetic. A hint or retry still helps learning, but does not provide fresh independent mastery evidence. Attempts are retained in your progress after sign-in.
 
 Original project text, examples and solutions; concepts follow Bruno Teheux’s Droites course. Source pages are PDF pages, counting the title as page 1.
@@ -210,6 +298,7 @@ Original project text, examples and solutions; concepts follow Bruno Teheux’s 
 - Forward: $u=u_0+s_xx$, $v=v_0-s_yy$.
 - Continuous inverse: $x=(u-u_0)/s_x$, $y=(v_0-v)/s_y$, with $s_x,s_y>0$.
 - Screen slope of a nonvertical line: $-(s_y/s_x)m$.
+- Maximum error after rounding to nearest: $0.5$ pixels per coordinate, so $\varepsilon_x\leq1/(2s_x)$ and $\varepsilon_y\leq1/(2s_y)$ in mathematical units.
 - Method: change units, reverse vertical direction, shift origin, check the inverse, round last and check indices.
 - Traps: forgetting the minus sign, confusing centre with corner, confusing continuous coordinates and indices, assuming rounding is invertible.
 

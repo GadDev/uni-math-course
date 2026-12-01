@@ -1,7 +1,7 @@
 ---
 lessonId: L32
 locale: fr
-version: 6
+version: 7
 status: extended
 title: "Du repère aux pixels"
 summary: "Construire et inverser une transformation vers un écran dont l’axe vertical descend."
@@ -12,6 +12,7 @@ sourcePages: [52, 53, 54, 55]
 ---
 import GeometryLab from '../../../src/components/GeometryLab';
 import GeometryExtensions from '../../../src/components/GeometryExtensions';
+import PixelRoundingLab from '../../../src/components/PixelRoundingLab';
 
 <div className="geometry-study">
 
@@ -152,7 +153,7 @@ Les coordonnées continues ne sont pas nécessairement des indices entiers. Dans
 
 L'arrondi au plus proche donne ici le même pixel pour deux points différents. Le retour de $(4,4)$ donne $(0,0)$, pas les coordonnées originales : l'information a été perdue.
 
-L'erreur d'arrondi est au plus un demi-pixel par coordonnée, soit $1/(2s_x)$ et $1/(2s_y)$ en unités mathématiques. Pour les égalités à mi-chemin, l'atelier choisit l'entier supérieur. Vérifier les bornes **après** l'arrondi ; une position continue à l'intérieur peut produire un indice hors image, et une position légèrement hors image peut produire un indice valide. Cela dépend de la convention choisie.
+À mi-chemin entre deux entiers, les ateliers choisissent l’entier supérieur. Vérifiez la visibilité après l’arrondi, puis mesurez la précision perdue en revenant au repère mathématique.
 
 ## 4. Expérimenter — Observer le même point dans les deux repères
 
@@ -168,6 +169,44 @@ Le premier atelier utilise un écran de 400 × 300 pixels, donc une origine math
 Le second atelier utilise neuf colonnes et neuf lignes. Reproduisez les deux positions continues de l'exemple d'arrondi, puis modifiez les échelles et comparez le retour avec le point initial. Les indices valides vont de 0 à 8.
 
 <GeometryExtensions kind="rounding" locale="fr" client:visible />
+
+### 11. Visibilité des pixels
+
+Une transformation correcte peut produire un pixel hors écran. Dans une image de $9\times9$ pixels, les indices arrondis $(\widehat u,\widehat v)$ sont valides si
+
+$$\boxed{0\leq\widehat u<9,\qquad 0\leq\widehat v<9.}$$
+
+Les indices entiers vont de $0$ à $8$. Avec $v=4$, la position $u=8.4$ donne la colonne $8$, tandis que $u=8.6$ donne la colonne $9$, hors de l’image. **Vérifiez les deux indices après l’arrondi.**
+
+<PixelRoundingLab kind="visibility" locale="fr" client:visible />
+
+#### Implémentation TypeScript
+
+~~~ts
+function isVisible(u: number, v: number, width: number, height: number) {
+  const col = Math.round(u);
+  const row = Math.round(v);
+
+  return col >= 0 && col < width && row >= 0 && row < height;
+}
+
+isVisible(8.4, 4, 9, 9); // true
+isVisible(8.6, 4, 9, 9); // false
+~~~
+
+### 12. L’erreur d’arrondi
+
+L’arrondi de $4.4$ à $4$ déplace la coordonnée de $|4.4-4|=0.4$ pixel. L’entier le plus proche se trouve toujours à au plus un demi-pixel, donc $\varepsilon_{\text{pixel}}\leq 0.5$ pour chaque coordonnée.
+
+Si une unité représente $50$ pixels, un demi-pixel représente $0.5/50=0.01$ unité. Pour passer des pixels aux unités mathématiques, divisez l’écart horizontal par $s_x$ et l’écart vertical par $s_y$.
+
+#### Formules à retenir pour l’examen
+
+$$\boxed{\varepsilon_x\leq\frac{1}{2s_x}}\qquad\boxed{\varepsilon_y\leq\frac{1}{2s_y}},\qquad s_x,s_y>0.$$
+
+<PixelRoundingLab kind="precision" locale="fr" client:visible />
+
+Plus il y a de pixels par unité, plus la borne d’erreur est petite. Doubler l’échelle divise cette borne par deux.
 
 ## 5. Pratiquer — Du point à la droite
 
@@ -198,6 +237,55 @@ La position s'arrondit à $(9,4)$. L'indice 9 est interdit, car les colonnes von
 
 </details>
 
+### Exercice 11 — Arrondi et visibilité
+
+**4 points · Niveau intermédiaire**
+
+Sur un écran de $9\times9$ pixels, arrondissez chaque position au pixel le plus proche, puis justifiez sa visibilité.
+
+| Question | Position continue |
+| --- | --- |
+| A | $(8.4,4.2)$ |
+| B | $(8.7,3.2)$ |
+| C | $(-0.3,5.2)$ |
+| D | $(4.2,-0.8)$ |
+
+Réponse attendue sur le modèle $(2.3,3.8)\longrightarrow(2,4)$. Le pixel est visible car les deux indices appartiennent à $\{0,\ldots,8\}$. Comparez en particulier les coordonnées négatives de C et D.
+
+<details>
+<summary>Afficher la correction de l’exercice 11</summary>
+
+- **A.** $(8.4,4.2)\longrightarrow(8,4)$. Visible, car $8$ et $4$ sont dans l’intervalle autorisé.
+- **B.** $(8.7,3.2)\longrightarrow(9,3)$. Hors écran, car la colonne $9$ dépasse la dernière colonne $8$.
+- **C.** $(-0.3,5.2)\longrightarrow(0,5)$. Visible, car $-0.3$ s’arrondit à $0$ et les deux indices sont autorisés.
+- **D.** $(4.2,-0.8)\longrightarrow(4,-1)$. Hors écran, car la ligne $-1$ est inférieure à $0$.
+
+</details>
+
+### Exercice 12 — Précision et perte d’information
+
+**4 points · Niveau intermédiaire**
+
+Soient la transformation $u=4+2x$, $v=4-2y$ et le point $P=(0.2,0.3)$.
+
+**A.** Calculez les coordonnées écran continues $(u,v)$.
+
+**B.** Arrondissez les coordonnées au pixel entier le plus proche.
+
+**C.** Appliquez la transformation inverse au pixel arrondi pour obtenir $(x',y')$.
+
+**D.** Calculez les erreurs absolues $\varepsilon_x=|x-x'|$ et $\varepsilon_y=|y-y'|$.
+
+<details>
+<summary>Afficher la correction de l’exercice 12</summary>
+
+- **A.** $u=4+2\cdot0.2=4.4$ et $v=4-2\cdot0.3=3.4$.
+- **B.** $(4.4,3.4)\longrightarrow(4,3)$.
+- **C.** $x'=(4-4)/2=0$ et $y'=(4-3)/2=0.5$.
+- **D.** $\varepsilon_x=|0.2-0|=0.2$ et $\varepsilon_y=|0.3-0.5|=0.2$. Chaque erreur respecte la borne $1/(2\cdot2)=0.25$ unité.
+
+</details>
+
 La banque contient 15 questions originales : 5 faciles, 5 moyennes et 5 difficiles. Commencez sans indice ; après la correction, expliquez pourquoi chaque autre proposition échoue. Les questions difficiles demandent un transfert ou une analyse, pas seulement un calcul plus long. Un indice ou un nouvel essai reste utile pour apprendre, mais ne constitue pas une nouvelle preuve indépendante de maîtrise. Les tentatives sont conservées dans votre progression après connexion.
 
 Texte, exemples et solutions originaux du projet ; concepts suivis dans le cours Droites de Bruno Teheux. Les pages de source sont des pages PDF, titre compté comme page 1.
@@ -210,6 +298,7 @@ Texte, exemples et solutions originaux du projet ; concepts suivis dans le cours
 - Aller : $u=u_0+s_xx$, $v=v_0-s_yy$.
 - Retour continu : $x=(u-u_0)/s_x$, $y=(v_0-v)/s_y$, avec $s_x,s_y>0$.
 - Pente écran d'une droite non verticale : $-(s_y/s_x)m$.
+- Erreur maximale après un arrondi au plus proche : $0.5$ pixel par coordonnée, soit $\varepsilon_x\leq1/(2s_x)$ et $\varepsilon_y\leq1/(2s_y)$ en unités mathématiques.
 - Méthode : changer d'unité, inverser la verticale, déplacer l'origine, vérifier le retour, arrondir en dernier et vérifier les indices.
 - Pièges : oublier le moins, confondre le centre avec le coin, confondre coordonnées continues et indices, supposer que l'arrondi est inversible.
 
