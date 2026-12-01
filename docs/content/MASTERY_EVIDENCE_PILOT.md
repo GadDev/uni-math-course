@@ -25,7 +25,7 @@ The 24-hour minimum and two families are provisional product choices, not valida
 
 ## UI and verification
 
-FR/EN dashboard preserves existing resume, history, completion and statistics; labels the previous single-answer metric as independent first successes rather than complete mastery. New metrics distinguish attempt counts from distinct exercises. Offers a link to a never-attempted family where available. Fresh means first recorded family exposure, not proof of no outside assistance. No new data requests, writes, migration, grades, private solution serialization or persisted self-reports.
+FR/EN dashboard preserves existing resume, history, completion and statistics; labels the previous single-answer metric as independent first successes rather than complete mastery. New metrics distinguish attempt counts from distinct exercises. Offers a link to a never-attempted family where available; after a first success, shows the earliest confirmation time rather than inviting premature exposure. Fresh means first recorded family exposure, not proof of no outside assistance. No new data requests, writes, migration, grades, private solution serialization or persisted self-reports.
 
 Added unit tests using actual archived bank files for version/family membership, spacing, hint/retry, archived exposure, unknown history, owner isolation, open mistake, and stale mapping. Added bilingual authenticated protocol-fixture browser tests for saved reading, real attempt API grading, idempotent retry, assistance, separate account, small screen and unsaved written status. Existing database/RLS, failed save and session lifecycle tests remain necessary. Local full checks and hosted invited-account tests unavailable; CI required before merge. No hosted database changes.
 

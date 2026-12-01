@@ -60,6 +60,7 @@ test('curated versioned families match actual released constructed questions', (
 test('two distinct fresh families at least 24 hours apart, no open error', () => {
   const first = row('L05-E02', 0);
   assert.equal(l05([first]).status, 'awaiting-repeat');
+  assert.equal(l05([first]).nextEligibleAt, row('L05-E14', 24).createdAt);
   assert.equal(l05([first, row('L05-E08', 48)]).independentFamilies, 1);
   assert.equal(l05([first, row('L05-E14', 23)]).status, 'awaiting-repeat');
   const second = row('L05-E14', 24, { locale: 'en' });

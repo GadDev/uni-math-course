@@ -15,6 +15,12 @@ interface Props {
 const { locale, evidence, readingCount, readingTotal, attempted, exerciseTotal } =
   Astro.props;
 const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+const now = Date.now();
+const format = new Intl.DateTimeFormat(locale, {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'Europe/Luxembourg',
+});
 const states = {
   unavailable: t('Critère indisponible', 'Criterion unavailable'),
   unknown: t('Pas encore de preuve', 'No evidence yet'),
@@ -32,32 +38,32 @@ const states = {
     <div>
       <dt>{t('Lecture terminée', 'Reading completed')}</dt>
       <dd data-evidence-reading>{readingCount} / {readingTotal}</dd>
-      <p>{t('Choix manuel, pas une preuve de maîtrise.', 'Manual choice, not mastery evidence.')}</p>
+      <dd class="mastery-description">{t('Choix manuel, pas une preuve de maîtrise.', 'Manual choice, not mastery evidence.')}</dd>
     </div>
     <div>
       <dt>{t('Exercices tentés', 'Exercises attempted')}</dt>
       <dd data-evidence-attempted>{attempted} / {exerciseTotal}</dd>
-      <p>{t('Exercices des versions actuelles.', 'Exercises in current versions.')}</p>
+      <dd class="mastery-description">{t('Exercices des versions actuelles.', 'Exercises in current versions.')}</dd>
     </div>
     <div>
       <dt>{t('Réussites avec indice', 'Successes with hints')}</dt>
       <dd data-evidence-assisted>{evidence.assistedSuccesses}</dd>
-      <p>{t('Nombre de tentatives correctes avec indice sur les versions actuelles.', 'Number of correct hinted attempts on current versions.')}</p>
+      <dd class="mastery-description">{t('Nombre de tentatives correctes avec indice sur les versions actuelles.', 'Number of correct hinted attempts on current versions.')}</dd>
     </div>
     <div>
       <dt>{t('Premières réussites sans indice', 'Independent first-attempt successes')}</dt>
       <dd data-evidence-independent>{evidence.independentExercises}</dd>
-      <p>{t('Exercices distincts avec preuve enregistrée, pas une maîtrise complète.', 'Distinct exercises with recorded evidence, not full mastery.')}</p>
+      <dd class="mastery-description">{t('Exercices distincts avec preuve enregistrée, pas une maîtrise complète.', 'Distinct exercises with recorded evidence, not full mastery.')}</dd>
     </div>
     <div>
       <dt>{t('Réussites répétées ou non vérifiées comme indépendantes', 'Repeat or unverified-independent successes')}</dt>
       <dd data-evidence-repeat>{evidence.repeatOrUnverifiedSuccesses}</dd>
-      <p>{t('Tentatives correctes sans indice déclaré mais sans preuve indépendante.', 'Correct attempts without a reported hint but without independent evidence.')}</p>
+      <dd class="mastery-description">{t('Tentatives correctes sans indice déclaré mais sans preuve indépendante.', 'Correct attempts without a reported hint but without independent evidence.')}</dd>
     </div>
     <div>
       <dt>{t('Raisonnement écrit autoévalué', 'Self-assessed written reasoning')}</dt>
       <dd data-evidence-written>{t('Non enregistré', 'Not saved')}</dd>
-      <p>{t('Les grilles et ateliers publics restent locaux. Aucun résultat n’est déduit de leur consultation.', 'Public rubrics and workshops remain local. No result is inferred from viewing them.')}</p>
+      <dd class="mastery-description">{t('Les grilles et ateliers publics restent locaux. Aucun résultat n’est déduit de leur consultation.', 'Public rubrics and workshops remain local. No result is inferred from viewing them.')}</dd>
     </div>
   </dl>
   <h3>{t('Maîtrise démontrée — deux objectifs pilotes', 'Demonstrated mastery — two pilot objectives')}</h3>
@@ -72,9 +78,16 @@ const states = {
           ? t('Les versions ou données ne permettent pas cette évaluation.', 'Versions or data do not support this assessment.')
           : t('Familles avec preuve indépendante : ', 'Families with independent evidence: ') + pilot.independentFamilies + ' / ' + pilot.familyCount}</p>
         {pilot.nextExerciseId && (
-          <a href={practiceHref(locale, pilot.lessonId, { exerciseId: pilot.nextExerciseId, version: pilot.version })}>
-            {t('Essayer une famille encore non tentée', 'Try an unattempted family')} → {pilot.nextExerciseId}
-          </a>
+          pilot.nextEligibleAt && Date.parse(pilot.nextEligibleAt) > now ? (
+            <p data-mastery-wait>
+              {t('Conservez la famille inédite pour une confirmation après le ', 'Save the unattempted family for confirmation after ')}
+              <time datetime={pilot.nextEligibleAt}>{format.format(new Date(pilot.nextEligibleAt))}</time>.
+            </p>
+          ) : (
+            <a href={practiceHref(locale, pilot.lessonId, { exerciseId: pilot.nextExerciseId, version: pilot.version })}>
+              {t('Essayer une famille encore non tentée', 'Try an unattempted family')} → {pilot.nextExerciseId}
+            </a>
+          )
         )}
         {pilot.status === 'awaiting-repeat' && !pilot.nextExerciseId && (
           <p>{t('Aucune famille inédite disponible dans ce pilote. Une nouvelle tentative ne crée pas une preuve fraîche.', 'No fresh family remains in this pilot. Retrying does not create fresh evidence.')}</p>
@@ -114,7 +127,10 @@ const states = {
     margin: 0.4rem 0;
     font-variant-numeric: tabular-nums;
   }
-  .mastery-metrics p,
+  .mastery-metrics .mastery-description {
+    font-size: 0.9rem;
+    font-weight: normal;
+  }
   .mastery-pilots p {
     margin-block: 0.5rem;
   }

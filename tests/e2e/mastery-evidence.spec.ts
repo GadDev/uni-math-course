@@ -74,7 +74,8 @@ for (const locale of ['fr', 'en'] as const) {
       fr ? 'Non enregistré' : 'Not saved',
     );
     await expect(objective).toHaveAttribute('data-mastery-status', 'awaiting-repeat');
-    await expect(objective.getByRole('link')).toHaveAttribute('href', '/' + locale + '/lessons/L05/practice/?exercise=L05-E19&version=' + selectedL05Version);
+    await expect(objective.locator('[data-mastery-wait]')).toBeVisible();
+    await expect(objective.getByRole('link')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await identify(context);
     await page.reload();

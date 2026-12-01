@@ -54,6 +54,7 @@ export type PilotEvidence = {
   independentFamilies: number;
   familyCount: number;
   nextExerciseId?: string;
+  nextEligibleAt?: string;
 };
 
 function isIndependent(row: AttemptRow) {
@@ -163,8 +164,14 @@ export function masteryEvidence(
           : active.length > 0
             ? 'practice'
             : 'unknown';
-    if (result.status !== 'demonstrated' && nextExerciseId)
+    if (result.status !== 'demonstrated' && nextExerciseId) {
       result.nextExerciseId = nextExerciseId;
+      if (result.status === 'awaiting-repeat') {
+        result.nextEligibleAt = new Date(
+          Math.min(...successes) + masterySpacingMs,
+        ).toISOString();
+      }
+    }
     return result;
   });
 
