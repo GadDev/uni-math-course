@@ -1,0 +1,124 @@
+---
+import type { Locale } from '../lib/i18n';
+import type { masteryEvidence } from '../lib/exercises/mastery-evidence';
+import { practiceHref } from '../lib/practice-navigation';
+
+interface Props {
+  locale: Locale;
+  evidence: ReturnType<typeof masteryEvidence>;
+  readingCount: number;
+  readingTotal: number;
+  attempted: number;
+  exerciseTotal: number;
+}
+
+const { locale, evidence, readingCount, readingTotal, attempted, exerciseTotal } =
+  Astro.props;
+const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+const states = {
+  unavailable: t('Critère indisponible', 'Criterion unavailable'),
+  unknown: t('Pas encore de preuve', 'No evidence yet'),
+  practice: t('Entraînement uniquement', 'Practice only'),
+  'needs-review': t('À retravailler', 'Needs review'),
+  'awaiting-repeat': t('À confirmer indépendamment', 'Needs independent confirmation'),
+  demonstrated: t('Maîtrise démontrée (pilote)', 'Demonstrated mastery (pilot)'),
+};
+---
+
+<section class="mastery-panel" aria-labelledby="mastery-title" data-mastery-panel>
+  <h2 id="mastery-title">{t('Ce que mes résultats démontrent', 'What my results demonstrate')}</h2>
+  <p>{t('Les activités et les preuves de compréhension sont distinctes. Les chiffres ci-dessous concernent les données enregistrées de votre compte.', 'Activity and evidence of understanding are different. The numbers below concern your account’s saved data.')}</p>
+  <dl class="mastery-metrics">
+    <div>
+      <dt>{t('Lecture terminée', 'Reading completed')}</dt>
+      <dd data-evidence-reading>{readingCount} / {readingTotal}</dd>
+      <p>{t('Choix manuel, pas une preuve de maîtrise.', 'Manual choice, not mastery evidence.')}</p>
+    </div>
+    <div>
+      <dt>{t('Exercices tentés', 'Exercises attempted')}</dt>
+      <dd data-evidence-attempted>{attempted} / {exerciseTotal}</dd>
+      <p>{t('Exercices des versions actuelles.', 'Exercises in current versions.')}</p>
+    </div>
+    <div>
+      <dt>{t('Réussites avec indice', 'Successes with hints')}</dt>
+      <dd data-evidence-assisted>{evidence.assistedSuccesses}</dd>
+      <p>{t('Nombre de tentatives correctes avec indice sur les versions actuelles.', 'Number of correct hinted attempts on current versions.')}</p>
+    </div>
+    <div>
+      <dt>{t('Premières réussites sans indice', 'Independent first-attempt successes')}</dt>
+      <dd data-evidence-independent>{evidence.independentExercises}</dd>
+      <p>{t('Exercices distincts avec preuve enregistrée, pas une maîtrise complète.', 'Distinct exercises with recorded evidence, not full mastery.')}</p>
+    </div>
+    <div>
+      <dt>{t('Réussites répétées ou non vérifiées comme indépendantes', 'Repeat or unverified-independent successes')}</dt>
+      <dd data-evidence-repeat>{evidence.repeatOrUnverifiedSuccesses}</dd>
+      <p>{t('Tentatives correctes sans indice déclaré mais sans preuve indépendante.', 'Correct attempts without a reported hint but without independent evidence.')}</p>
+    </div>
+    <div>
+      <dt>{t('Raisonnement écrit autoévalué', 'Self-assessed written reasoning')}</dt>
+      <dd data-evidence-written>{t('Non enregistré', 'Not saved')}</dd>
+      <p>{t('Les grilles et ateliers publics restent locaux. Aucun résultat n’est déduit de leur consultation.', 'Public rubrics and workshops remain local. No result is inferred from viewing them.')}</p>
+    </div>
+  </dl>
+  <h3>{t('Maîtrise démontrée — deux objectifs pilotes', 'Demonstrated mastery — two pilot objectives')}</h3>
+  <p>{t('Deux familles différentes de tables réussies dès la première exposition enregistrée, sans indice déclaré, à au moins 24 heures d’intervalle et sans erreur actuelle en suspens sur ces tâches. Ce seuil est un choix pédagogique pilote, non une note officielle. Les autres objectifs ne sont pas encore évalués par ce critère.', 'Two different truth-table families correct on first recorded exposure, without a reported hint, at least 24 hours apart and with no current open error on these tasks. This threshold is a pilot teaching choice, not an official grade. Other objectives are not yet assessed by this criterion.')}</p>
+  <p>{t('Une famille déjà rencontrée, même dans une ancienne version, ne redevient pas inédite. Les réponses et l’aide hors application ne sont pas observables.', 'A previously encountered family, even in an older version, does not become fresh again. Answers and help outside the application cannot be observed.')}</p>
+  <div class="mastery-pilots">
+    {evidence.pilots.map((pilot) => (
+      <article data-mastery-objective={pilot.objective} data-mastery-status={pilot.status}>
+        <h4>{pilot.lessonId} · {pilot.label[locale]}</h4>
+        <p><strong>{states[pilot.status]}</strong></p>
+        <p>{pilot.status === 'unavailable'
+          ? t('Les versions ou données ne permettent pas cette évaluation.', 'Versions or data do not support this assessment.')
+          : t('Familles avec preuve indépendante : ', 'Families with independent evidence: ') + pilot.independentFamilies + ' / ' + pilot.familyCount}</p>
+        {pilot.nextExerciseId && (
+          <a href={practiceHref(locale, pilot.lessonId, { exerciseId: pilot.nextExerciseId, version: pilot.version })}>
+            {t('Essayer une famille encore non tentée', 'Try an unattempted family')} → {pilot.nextExerciseId}
+          </a>
+        )}
+        {pilot.status === 'awaiting-repeat' && !pilot.nextExerciseId && (
+          <p>{t('Aucune famille inédite disponible dans ce pilote. Une nouvelle tentative ne crée pas une preuve fraîche.', 'No fresh family remains in this pilot. Retrying does not create fresh evidence.')}</p>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .mastery-panel {
+    margin-block: 1.5rem;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+    border: 1px solid var(--line);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .mastery-metrics,
+  .mastery-pilots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .mastery-metrics > div,
+  .mastery-pilots > article {
+    border: 1px solid var(--line);
+    padding: 1rem;
+    min-width: 0;
+  }
+  .mastery-metrics dt {
+    font-weight: 600;
+  }
+  .mastery-metrics dd {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0.4rem 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .mastery-metrics p,
+  .mastery-pilots p {
+    margin-block: 0.5rem;
+  }
+  .mastery-pilots h4 {
+    margin-block: 0 0.5rem;
+  }
+</style>
