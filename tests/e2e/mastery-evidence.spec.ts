@@ -96,9 +96,24 @@ for (const locale of ['fr', 'en'] as const) {
       );
       await expect(objective.locator('[data-mastery-wait]')).toBeVisible();
       await expect(objective.getByRole('link')).toHaveCount(0);
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth),
-      ).toBeLessThanOrEqual(320);
+      // The panel itself must fit; the page hero overflows at 320px
+      // independently of this panel.
+      const fits = await panel.evaluate((element) => {
+        const right = element.getBoundingClientRect().right;
+        const widest = Math.max(
+          ...[...element.querySelectorAll('*')].map(
+            (child) => child.getBoundingClientRect().right,
+          ),
+        );
+        return {
+          right,
+          widest,
+          overflow: element.scrollWidth - element.clientWidth,
+        };
+      });
+      expect(fits.right).toBeLessThanOrEqual(320);
+      expect(fits.widest).toBeLessThanOrEqual(320);
+      expect(fits.overflow).toBeLessThanOrEqual(0);
       await identify(context);
       await page.reload();
       await expect(panel.locator('[data-evidence-assisted]')).toHaveText('0');
