@@ -121,7 +121,10 @@ export function entropySteps(challenge: Challenge): Step[] {
     'sum',
     copy('Somme des probabilités', 'Sum of probabilities'),
     total / denominator,
-    copy('Additionnez les numérateurs sur le dénominateur commun.', 'Add the numerators over the common denominator.'),
+    copy(
+      'Additionnez les numérateurs sur le dénominateur commun.',
+      'Add the numerators over the common denominator.',
+    ),
     denominator === 3 && total % denominator !== 0,
   );
   choice(
@@ -144,12 +147,11 @@ export function entropySteps(challenge: Challenge): Step[] {
     'base',
     copy('Base du logarithme pour les bits', 'Logarithm base for bits'),
     '2',
-    [
-      option('2', '2', '2'),
-      option('e', 'e', 'e'),
-      option('10', '10', '10'),
-    ],
-    copy('Un événement de probabilité 1/2 porte un bit.', 'An event of probability 1/2 carries one bit.'),
+    [option('2', '2', '2'), option('e', 'e', 'e'), option('10', '10', '10')],
+    copy(
+      'Un événement de probabilité 1/2 porte un bit.',
+      'An event of probability 1/2 carries one bit.',
+    ),
   );
 
   const approximate = denominator === 3;
@@ -165,32 +167,54 @@ export function entropySteps(challenge: Challenge): Step[] {
           option('undefined', 'Non défini', 'Undefined'),
           option('-1', '−1', '−1'),
         ],
-        copy('Le logarithme de zéro n’est pas défini.', 'The logarithm of zero is undefined.'),
+        copy(
+          'Le logarithme de zéro n’est pas défini.',
+          'The logarithm of zero is undefined.',
+        ),
       );
       choice(
         'info-' + s,
-        copy('Information propre I(' + s + ')', 'Self-information I(' + s + ')'),
+        copy(
+          'Information propre I(' + s + ')',
+          'Self-information I(' + s + ')',
+        ),
         'undefined',
         [
           option('0', '0 bit', '0 bits'),
-          option('undefined', 'Non définie (limite +∞)', 'Undefined (limit +∞)'),
+          option(
+            'undefined',
+            'Non définie (limite +∞)',
+            'Undefined (limit +∞)',
+          ),
           option('1', '1 bit', '1 bit'),
         ],
-        copy('Ne confondez pas la limite de la surprise avec sa contribution pondérée.', 'Do not confuse the limit of self-information with its weighted contribution.'),
+        copy(
+          'Ne confondez pas la limite de la surprise avec sa contribution pondérée.',
+          'Do not confuse the limit of self-information with its weighted contribution.',
+        ),
       );
     } else {
       number(
         'log-' + s,
         copy('log₂(p) pour ' + s, 'log₂(p) for ' + s),
         Math.log2(p),
-        copy('Cherchez l’exposant de 2 ; pour p < 1, il est négatif.', 'Find the exponent of 2; for p < 1, it is negative.'),
+        copy(
+          'Cherchez l’exposant de 2 ; pour p < 1, il est négatif.',
+          'Find the exponent of 2; for p < 1, it is negative.',
+        ),
         approximate,
       );
       number(
         'info-' + s,
-        copy('Information propre I(' + s + ')', 'Self-information I(' + s + ')'),
+        copy(
+          'Information propre I(' + s + ')',
+          'Self-information I(' + s + ')',
+        ),
         -Math.log2(p),
-        copy('I(s) = −log₂(p). Changez le signe du logarithme.', 'I(s) = −log₂(p). Reverse the sign of the logarithm.'),
+        copy(
+          'I(s) = −log₂(p). Changez le signe du logarithme.',
+          'I(s) = −log₂(p). Reverse the sign of the logarithm.',
+        ),
         approximate,
       );
     }
@@ -199,8 +223,14 @@ export function entropySteps(challenge: Challenge): Step[] {
       copy('Contribution pI(' + s + ')', 'Contribution pI(' + s + ')'),
       p === 0 ? 0 : -p * Math.log2(p),
       p === 0
-        ? copy('Utilisez la limite de −p log₂(p), qui vaut 0.', 'Use the limit of −p log₂(p), which is 0.')
-        : copy('Multipliez la surprise non arrondie par la probabilité.', 'Multiply the unrounded self-information by its probability.'),
+        ? copy(
+            'Utilisez la limite de −p log₂(p), qui vaut 0.',
+            'Use the limit of −p log₂(p), which is 0.',
+          )
+        : copy(
+            'Multipliez la surprise non arrondie par la probabilité.',
+            'Multiply the unrounded self-information by its probability.',
+          ),
       approximate,
     );
   }
@@ -210,13 +240,19 @@ export function entropySteps(challenge: Challenge): Step[] {
     copy('Unité de I(s) pour p(s) > 0', 'Unit of I(s) for p(s) > 0'),
     'bits',
     units,
-    copy('I(s) mesure la surprise d’un événement individuel.', 'I(s) measures the surprise of an individual event.'),
+    copy(
+      'I(s) mesure la surprise d’un événement individuel.',
+      'I(s) measures the surprise of an individual event.',
+    ),
   );
   number(
     'entropy',
     copy('Entropie H(S)', 'Entropy H(S)'),
     entropy(ps)!,
-    copy('Additionnez les contributions pondérées, pas les surprises seules. Gardez les valeurs non arrondies.', 'Sum the weighted contributions, not the self-information values alone. Keep unrounded values.'),
+    copy(
+      'Additionnez les contributions pondérées, pas les surprises seules. Gardez les valeurs non arrondies.',
+      'Sum the weighted contributions, not the self-information values alone. Keep unrounded values.',
+    ),
     approximate,
   );
   choice(
@@ -224,34 +260,52 @@ export function entropySteps(challenge: Challenge): Step[] {
     copy('Unité de H(S)', 'Unit of H(S)'),
     'per-symbol',
     units,
-    copy('H est une moyenne par symbole source.', 'H is a mean per source symbol.'),
+    copy(
+      'H est une moyenne par symbole source.',
+      'H is a mean per source symbol.',
+    ),
   );
   if (code && message) {
     number(
       'length',
       copy('Longueur moyenne L(c)', 'Mean code length L(c)'),
-      averageLength(ps, Object.values(code).map((w) => w.length)),
-      copy('Pondérez les longueurs des mots codes, pas les logarithmes.', 'Weight the codeword lengths, not the logarithms.'),
+      averageLength(
+        ps,
+        Object.values(code).map((w) => w.length),
+      ),
+      copy(
+        'Pondérez les longueurs des mots codes, pas les logarithmes.',
+        'Weight the codeword lengths, not the logarithms.',
+      ),
     );
     choice(
       'length-unit',
       copy('Unité de L(c)', 'Unit of L(c)'),
       'per-symbol',
       units,
-      copy('L est une moyenne pondérée par symbole source.', 'L is a weighted mean per source symbol.'),
+      copy(
+        'L est une moyenne pondérée par symbole source.',
+        'L is a weighted mean per source symbol.',
+      ),
     );
     number(
       'message-length',
       copy('Longueur codée du message', 'Encoded message length'),
       encode(message, code)!.length,
-      copy('Additionnez les longueurs de chaque occurrence du message, sans pondération probabiliste.', 'Add the lengths of each occurrence in the message, without probability weighting.'),
+      copy(
+        'Additionnez les longueurs de chaque occurrence du message, sans pondération probabiliste.',
+        'Add the lengths of each occurrence in the message, without probability weighting.',
+      ),
     );
     choice(
       'message-unit',
       copy('Unité de la longueur du message', 'Unit of message length'),
       'bits',
       units,
-      copy('Un message particulier a un nombre total de bits, pas une moyenne.', 'A particular message has a total bit count, not a mean.'),
+      copy(
+        'Un message particulier a un nombre total de bits, pas une moyenne.',
+        'A particular message has a total bit count, not a mean.',
+      ),
     );
   }
   return steps;

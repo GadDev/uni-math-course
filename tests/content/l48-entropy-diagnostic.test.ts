@@ -9,8 +9,7 @@ import {
 import { isPrefixFree } from '../../src/lib/information-labs.ts';
 
 const steps = entropyChallenges.map(entropySteps);
-const stage = (i: number, id: string) =>
-  steps[i]!.find((s) => s.id === id)!;
+const stage = (i: number, id: string) => steps[i]!.find((s) => s.id === id)!;
 
 test('dyadic contributions, entropy, mean length and total length', () => {
   for (const [id, answer] of [
@@ -27,8 +26,8 @@ test('dyadic contributions, entropy, mean length and total length', () => {
     ['entropy-unit', 'per-symbol'],
     ['length-unit', 'per-symbol'],
     ['message-unit', 'bits'],
-  ])
-    assert.equal(checkEntropyStep(stage(0, id!), answer!), 'correct', id);
+  ] as const)
+    assert.equal(checkEntropyStep(stage(0, id), answer), 'correct', id);
   assert.equal(checkEntropyStep(stage(0, 'entropy'), '1,875'), 'correct');
   assert.equal(checkEntropyStep(stage(0, 'info-x'), '-1'), 'different');
   assert.equal(checkEntropyStep(stage(0, 'entropy-unit'), 'bits'), 'different');
