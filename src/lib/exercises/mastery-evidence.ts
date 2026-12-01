@@ -14,10 +14,7 @@ export const masteryPilots = [
       fr: 'Construire des tables composées à trois variables',
       en: 'Construct three-variable compound truth tables',
     },
-    families: [
-      ['L03-E03', 'L03-E12'],
-      ['L03-E17'],
-    ],
+    families: [['L03-E03', 'L03-E12'], ['L03-E17']],
   },
   {
     objective: 'L05-O02',
@@ -27,11 +24,7 @@ export const masteryPilots = [
       fr: 'Construire des tables avec implication',
       en: 'Construct truth tables with implication',
     },
-    families: [
-      ['L05-E02', 'L05-E08'],
-      ['L05-E14'],
-      ['L05-E19'],
-    ],
+    families: [['L05-E02', 'L05-E08'], ['L05-E14'], ['L05-E19']],
   },
 ] as const;
 
@@ -81,9 +74,7 @@ export function masteryEvidence(
   ).length;
   const repeatOrUnverifiedSuccesses = current.filter(
     (row) =>
-      row.correct === true &&
-      row.hintUsed !== true &&
-      !isIndependent(row),
+      row.correct === true && row.hintUsed !== true && !isIndependent(row),
   ).length;
   const independentExerciseIds = new Set(
     current.filter(isIndependent).map((row) => row.exerciseId),

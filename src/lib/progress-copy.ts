@@ -112,7 +112,8 @@ export const progressCopy = {
       aided === 0
         ? 'All attempts, none aided.'
         : `All attempts, ${aided} of them aided.`,
-    masteryCaption: 'First correct responses without hints on currently offered versions.',
+    masteryCaption:
+      'First correct responses without hints on currently offered versions.',
     archived: 'Archived version: kept in history, outside the current course.',
     historyFeedback: 'Review this version’s explanation',
     feedbackUnavailable:
