@@ -1,0 +1,593 @@
+{
+  "id": "C04-M01",
+  "version": 1,
+  "chapterId": "C04",
+  "title": {
+    "fr": "Théorie de l’information — examen blanc",
+    "en": "Information theory — mock exam"
+  },
+  "suggestedMinutes": 90,
+  "questions": [
+    {
+      "id": "C04-M01-Q01",
+      "lessonId": "L43",
+      "assessedLessons": [
+        "L43",
+        "L44"
+      ],
+      "objective": "binary-capacity-substitution",
+      "difficulty": "easy",
+      "prerequisites": [
+        "L43",
+        "L44"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "On veut transmettre un alphabet de 6 symboles distincts par des mots binaires de longueur fixe. Calculez la longueur minimale et le coût de 9 symboles. Sur papier, justifiez la minimalité, puis encodez CAB avec A=00, B=01, C=10 et donnez la segmentation.",
+        "en": "An alphabet of 6 distinct symbols must be transmitted using fixed-length binary words. Calculate the minimum length and the cost of 9 symbols. On paper, justify minimality, then encode CAB with A=00, B=01, C=10 and show the segmentation."
+      },
+      "fields": [
+        {
+          "id": "width",
+          "label": {
+            "fr": "Longueur minimale (bits)",
+            "en": "Minimum length (bits)"
+          },
+          "answer": "3"
+        },
+        {
+          "id": "cost",
+          "label": {
+            "fr": "Coût total (bits)",
+            "en": "Total cost (bits)"
+          },
+          "answer": "27"
+        }
+      ],
+      "explanation": {
+        "fr": "Deux bits donnent 4 mots, trois bits en donnent 8 ; 3 est donc minimal. 9 × 3 = 27 bits. Pour le second alphabet, CAB donne 10 | 00 | 01 = 100001.",
+        "en": "Two bits give 4 words, three give 8; hence 3 is minimal. 9 × 3 = 27 bits. For the second alphabet, CAB gives 10 | 00 | 01 = 100001."
+      },
+      "pitfall": {
+        "fr": "Ne pas confondre nombre de symboles et nombre de bits ; conserver les zéros initiaux.",
+        "en": "Do not confuse symbol count and bit count; preserve leading zeroes."
+      },
+      "rubric": [
+        {
+          "fr": "Justification par les capacités 4 et 8.",
+          "en": "Justification using capacities 4 and 8."
+        },
+        {
+          "fr": "Concaténation et segmentation exactes de CAB.",
+          "en": "Correct concatenation and segmentation of CAB."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q02",
+      "lessonId": "L45",
+      "assessedLessons": [
+        "L45",
+        "L51"
+      ],
+      "objective": "collision-kraft-necessity",
+      "difficulty": "medium",
+      "prerequisites": [
+        "L45",
+        "L51"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Soit c(A)=0, c(B)=10, c(C)=010. Calculez la somme de Kraft K. Sur papier, donnez deux messages distincts de même code, puis expliquez pourquoi K ≤ 1 ne garantit pas le décodage unique de cette affectation.",
+        "en": "Let c(A)=0, c(B)=10, c(C)=010. Compute the Kraft sum K. On paper, give two distinct messages with the same code, then explain why K ≤ 1 does not guarantee unique decoding for this assignment."
+      },
+      "fields": [
+        {
+          "id": "kraft",
+          "label": {
+            "fr": "K",
+            "en": "K"
+          },
+          "answer": "7/8"
+        }
+      ],
+      "explanation": {
+        "fr": "K = 1/2 + 1/4 + 1/8 = 7/8. c(AB)=010=c(C), donc le code est ambigu. McMillan donne une condition nécessaire ; Kraft garantit l’existence d’un code préfixe pour ces longueurs, pas la validité de l’affectation donnée.",
+        "en": "K = 1/2 + 1/4 + 1/8 = 7/8. c(AB)=010=c(C), so the code is ambiguous. McMillan gives a necessary condition; Kraft guarantees existence of a prefix code with these lengths, not validity of the given assignment."
+      },
+      "pitfall": {
+        "fr": "Une somme admissible ne prouve pas qu’un code donné est préfixe ou à décodage unique.",
+        "en": "An admissible sum does not prove that a given code is prefix-free or uniquely decodable."
+      },
+      "rubric": [
+        {
+          "fr": "Collision explicite entre deux messages distincts.",
+          "en": "Explicit collision between two distinct messages."
+        },
+        {
+          "fr": "Distinction correcte entre nécessité et existence.",
+          "en": "Correct distinction between necessity and existence."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q03",
+      "lessonId": "L46",
+      "assessedLessons": [
+        "L46",
+        "L47",
+        "L48"
+      ],
+      "objective": "weighted-length-entropy",
+      "difficulty": "medium",
+      "prerequisites": [
+        "L46",
+        "L47",
+        "L48"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Une source a des effectifs (12,6,3,3). Le code préfixe a les longueurs (1,2,3,3). Calculez p(A), L(c) et H(S) en bits par symbole. Sur papier, normalisez les quatre effectifs et développez les deux sommes pondérées.",
+        "en": "A source has counts (12,6,3,3). Its prefix code has lengths (1,2,3,3). Calculate p(A), L(c) and H(S) in bits per symbol. On paper, normalize all four counts and expand both weighted sums."
+      },
+      "fields": [
+        {
+          "id": "p",
+          "label": {
+            "fr": "p(A)",
+            "en": "p(A)"
+          },
+          "answer": "1/2"
+        },
+        {
+          "id": "length",
+          "label": {
+            "fr": "L(c)",
+            "en": "L(c)"
+          },
+          "answer": "7/4"
+        },
+        {
+          "id": "entropy",
+          "label": {
+            "fr": "H(S)",
+            "en": "H(S)"
+          },
+          "answer": "7/4"
+        }
+      ],
+      "explanation": {
+        "fr": "Total 24 ; p=(1/2,1/4,1/8,1/8). L=1/2+2/4+3/8+3/8=7/4. Les surprises sont 1,2,3,3 ; H=7/4 bits/symbole.",
+        "en": "Total 24; p=(1/2,1/4,1/8,1/8). L=1/2+2/4+3/8+3/8=7/4. The surprises are 1,2,3,3; H=7/4 bits/symbol."
+      },
+      "pitfall": {
+        "fr": "Les probabilités pondèrent les longueurs et les surprises ; ne pas faire une moyenne arithmétique non pondérée.",
+        "en": "Probabilities weight lengths and surprises; do not use an unweighted arithmetic mean."
+      },
+      "rubric": [
+        {
+          "fr": "Distribution normalisée complète et somme des probabilités égale à 1.",
+          "en": "Complete normalized distribution with probabilities summing to 1."
+        },
+        {
+          "fr": "Deux sommes pondérées développées avec unités correctes.",
+          "en": "Both weighted sums expanded with correct units."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q04",
+      "lessonId": "L49",
+      "assessedLessons": [
+        "L49"
+      ],
+      "objective": "huffman-tree-ties",
+      "difficulty": "hard",
+      "prerequisites": [
+        "L49"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Construisez sur papier un arbre de Huffman pour A,B,C,D de poids 6,4,3,3. Donnez les fusions, attribuez les bits, listez le code et expliquez son caractère préfixe. Saisissez le coût pondéré total et la longueur moyenne.",
+        "en": "On paper construct a Huffman tree for A,B,C,D with weights 6,4,3,3. Show the merges, assign bits, list the code and explain why it is prefix-free. Enter the total weighted cost and mean length."
+      },
+      "fields": [
+        {
+          "id": "cost",
+          "label": {
+            "fr": "Coût pondéré",
+            "en": "Weighted cost"
+          },
+          "answer": "32"
+        },
+        {
+          "id": "mean",
+          "label": {
+            "fr": "Longueur moyenne (bits/symbole)",
+            "en": "Mean length (bits/symbol)"
+          },
+          "answer": "2"
+        }
+      ],
+      "explanation": {
+        "fr": "Fusionner C,D : 3+3=6 ; fusionner B avec A ou le nœud de poids 6 : 4+6=10 ; enfin 6+10=16. Par exemple A=10, B=11, C=00, D=01 (toutes longueurs 2). Coût 6+10+16=32, moyenne 32/16=2. L’autre choix de poids 6 produit des profondeurs 1,2,3,3 et le même coût. Les mots sont les chemins vers des feuilles distinctes.",
+        "en": "Merge C,D: 3+3=6; merge B with A or the weight-6 node: 4+6=10; finally 6+10=16. For example A=10, B=11, C=00, D=01 (all lengths 2). Cost 6+10+16=32, mean 32/16=2. The other weight-6 choice produces depths 1,2,3,3 and the same cost. Words are paths to distinct leaves."
+      },
+      "pitfall": {
+        "fr": "Réinsérer chaque nœud fusionné ; les égalités et échanges 0/1 sont autorisés.",
+        "en": "Reinsert each merged node; ties and 0/1 swaps are allowed."
+      },
+      "rubric": [
+        {
+          "fr": "Toutes les fusions choisissent les deux minima ; arbre cohérent, y compris tout choix d’égalité valide.",
+          "en": "All merges choose the two minima; consistent tree including any valid tie choice."
+        },
+        {
+          "fr": "Code obtenu par les chemins de l’arbre et justification préfixe correcte.",
+          "en": "Code obtained from tree paths and correct prefix justification."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q05",
+      "lessonId": "L50",
+      "assessedLessons": [
+        "L50"
+      ],
+      "objective": "decision-tree-mean",
+      "difficulty": "medium",
+      "prerequisites": [
+        "L50"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Pour une source de probabilités (1/2,1/4,1/4), construisez sur papier un arbre de questions oui/non identifiant A,B,C. Comparez une stratégie qui demande d’abord si le symbole est A à une stratégie qui demande d’abord si le symbole est C. Donnez les deux nombres moyens de questions.",
+        "en": "For a source with probabilities (1/2,1/4,1/4), construct a yes/no question tree identifying A,B,C on paper. Compare a strategy asking first whether the symbol is A with one asking first whether the symbol is C. Give both mean question counts."
+      },
+      "fields": [
+        {
+          "id": "firstA",
+          "label": {
+            "fr": "A en premier",
+            "en": "A first"
+          },
+          "answer": "3/2"
+        },
+        {
+          "id": "firstC",
+          "label": {
+            "fr": "C en premier",
+            "en": "C first"
+          },
+          "answer": "7/4"
+        }
+      ],
+      "explanation": {
+        "fr": "A d’abord : oui → A ; non → demander B, puis B ou C. Profondeurs (1,2,2), moyenne 3/2. C d’abord : oui → C ; non → demander A, puis A ou B. Profondeurs (2,2,1), moyenne 7/4.",
+        "en": "A first: yes → A; no → ask B, then B or C. Depths (1,2,2), mean 3/2. C first: yes → C; no → ask A, then A or B. Depths (2,2,1), mean 7/4."
+      },
+      "pitfall": {
+        "fr": "Le nombre maximal de questions (2) n’est pas le nombre moyen.",
+        "en": "The maximum number of questions (2) is not the mean."
+      },
+      "rubric": [
+        {
+          "fr": "Deux arbres valides avec les trois feuilles et des questions qui distinguent les symboles.",
+          "en": "Two valid trees with three leaves and questions distinguishing symbols."
+        },
+        {
+          "fr": "Comparaison justifiée par les profondeurs pondérées.",
+          "en": "Comparison justified using weighted depths."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q06",
+      "lessonId": "L52",
+      "assessedLessons": [
+        "L52"
+      ],
+      "objective": "gibbs-proof",
+      "difficulty": "hard",
+      "prerequisites": [
+        "L52"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Soient les lois p=(1/4,1/2,1/4) et q=(1/2,1/4,1/4). Calculez H(p) et l’entropie croisée −Σ pᵢ log₂(qᵢ). Sur papier, démontrez le lemme de Gibbs à partir de ln(t) ≤ t−1 pour t>0 et expliquez pourquoi l’inégalité est stricte ici.",
+        "en": "Let p=(1/4,1/2,1/4) and q=(1/2,1/4,1/4) be distributions. Compute H(p) and cross entropy −Σ pᵢ log₂(qᵢ). On paper prove Gibbs’ lemma from ln(t) ≤ t−1 for t>0 and explain why the inequality is strict here."
+      },
+      "fields": [
+        {
+          "id": "h",
+          "label": {
+            "fr": "H(p)",
+            "en": "H(p)"
+          },
+          "answer": "3/2"
+        },
+        {
+          "id": "cross",
+          "label": {
+            "fr": "Entropie croisée avec q",
+            "en": "Cross entropy with q"
+          },
+          "answer": "7/4"
+        }
+      ],
+      "explanation": {
+        "fr": "H(p)=2/4+1/2+2/4=3/2. Les surprises selon q sont 1,2,2 : l’entropie croisée est 1/4+1+2/4=7/4. Pour des lois strictement positives normalisées, prendre t=qᵢ/pᵢ, multiplier par pᵢ, puis sommer : Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ(qᵢ−pᵢ)=0. Diviser par ln(2)>0 et changer de signe donne −Σ pᵢ log₂(qᵢ) ≥ H(p). Égalité seulement si tous les qᵢ=pᵢ ; ici q≠p.",
+        "en": "H(p)=2/4+1/2+2/4=3/2. The surprises under q are 1,2,2: cross entropy is 1/4+1+2/4=7/4. For strictly positive normalized distributions, set t=qᵢ/pᵢ, multiply by pᵢ, then sum: Σ pᵢ ln(qᵢ/pᵢ) ≤ Σ(qᵢ−pᵢ)=0. Divide by ln(2)>0 and change sign to obtain −Σ pᵢ log₂(qᵢ) ≥ H(p). Equality only if every qᵢ=pᵢ; here q≠p."
+      },
+      "pitfall": {
+        "fr": "Ne pas oublier la normalisation, le changement de signe ou la condition d’égalité.",
+        "en": "Do not forget normalization, the sign change or the equality condition."
+      },
+      "rubric": [
+        {
+          "fr": "Substitution, multiplication et sommation valides avec hypothèses.",
+          "en": "Valid substitution, multiplication and summation with hypotheses."
+        },
+        {
+          "fr": "Inégalité finale en base 2 et condition d’égalité justifiant le cas strict.",
+          "en": "Final base-2 inequality and equality condition justifying strictness."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q07",
+      "lessonId": "L53",
+      "assessedLessons": [
+        "L53"
+      ],
+      "objective": "entropy-bound-proof",
+      "difficulty": "hard",
+      "prerequisites": [
+        "L53"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Un code binaire à décodage unique pour une source p=(1/2,1/2) a les longueurs (2,2). Calculez K, L(c) et H(S). Sur papier, démontrez la borne générale H(S) ≤ L(c) par McMillan et Gibbs en normalisant les poids 2⁻ˡⁱ ; précisez les conditions d’égalité.",
+        "en": "A uniquely decodable binary code for a source p=(1/2,1/2) has lengths (2,2). Compute K, L(c) and H(S). On paper prove the general bound H(S) ≤ L(c) using McMillan and Gibbs, normalizing the weights 2⁻ˡⁱ; state the equality conditions."
+      },
+      "fields": [
+        {
+          "id": "kraft",
+          "label": {
+            "fr": "K",
+            "en": "K"
+          },
+          "answer": "1/2"
+        },
+        {
+          "id": "length",
+          "label": {
+            "fr": "L(c)",
+            "en": "L(c)"
+          },
+          "answer": "2"
+        },
+        {
+          "id": "entropy",
+          "label": {
+            "fr": "H(S)",
+            "en": "H(S)"
+          },
+          "answer": "1"
+        }
+      ],
+      "explanation": {
+        "fr": "K=1/2, L(c)=2, H(S)=1. En général K=Σ 2⁻ˡⁱ ∈ ]0,1] par McMillan. Poser qᵢ=2⁻ˡⁱ/K ; q est positive et de somme 1. Gibbs donne H(S) ≤ −Σ pᵢ log₂(qᵢ)=L(c)+log₂ K ≤ L(c). Égalité finale ssi K=1 et p=q, donc pᵢ=2⁻ˡⁱ pour tout i.",
+        "en": "K=1/2, L(c)=2, H(S)=1. In general K=Σ 2⁻ˡⁱ ∈ ]0,1] by McMillan. Set qᵢ=2⁻ˡⁱ/K; q is positive and sums to 1. Gibbs gives H(S) ≤ −Σ pᵢ log₂(qᵢ)=L(c)+log₂ K ≤ L(c). Final equality iff K=1 and p=q, hence pᵢ=2⁻ˡⁱ for every i."
+      },
+      "pitfall": {
+        "fr": "Le terme log₂ K est non positif. La borne concerne la moyenne, pas chaque mot code.",
+        "en": "The term log₂ K is non-positive. The bound concerns the mean, not each codeword."
+      },
+      "rubric": [
+        {
+          "fr": "Définition et normalisation de q, application justifiée de Gibbs.",
+          "en": "Definition and normalization of q, justified application of Gibbs."
+        },
+        {
+          "fr": "Développement jusqu’à L(c)+log₂ K, signe et conditions d’égalité corrects.",
+          "en": "Expansion to L(c)+log₂ K, correct sign and equality conditions."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q08",
+      "lessonId": "L54",
+      "assessedLessons": [
+        "L54"
+      ],
+      "objective": "iid-block-huffman-shannon",
+      "difficulty": "hard",
+      "prerequisites": [
+        "L54"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Une source binaire indépendante a p(A)=3/4, p(B)=1/4. Construisez sur papier la distribution des blocs de deux symboles et un Huffman pour ces quatre blocs. Calculez p(AB), le coût moyen par bloc et par symbole initial. Expliquez le lien avec H(S²)=2H(S) et la borne de Shannon pour les blocs de taille k.",
+        "en": "An independent binary source has p(A)=3/4, p(B)=1/4. On paper construct the two-symbol block distribution and a Huffman code for its four blocks. Compute p(AB), mean cost per block and per original symbol. Explain the link with H(S²)=2H(S) and Shannon’s bound for blocks of size k."
+      },
+      "fields": [
+        {
+          "id": "p",
+          "label": {
+            "fr": "p(AB)",
+            "en": "p(AB)"
+          },
+          "answer": "3/16"
+        },
+        {
+          "id": "block",
+          "label": {
+            "fr": "Bits par bloc",
+            "en": "Bits per block"
+          },
+          "answer": "27/16"
+        },
+        {
+          "id": "symbol",
+          "label": {
+            "fr": "Bits par symbole initial",
+            "en": "Bits per original symbol"
+          },
+          "answer": "27/32"
+        }
+      ],
+      "explanation": {
+        "fr": "Poids AA,AB,BA,BB : 9,3,3,1 sur 16. Fusions 1+3=4, 3+4=7, 7+9=16 ; coût (4+7+16)/16=27/16, soit 27/32 bits/symbole. Exemple AA=0, BA=10, BB=110, AB=111 ; AB/BA sont interchangeables. L’indépendance donne les produits et H(S²)=2H(S). Pour des blocs iid de taille k, H(S) ≤ Lₖ/k < H(S)+1/k pour un code de Huffman optimal, donc convergence vers H(S).",
+        "en": "Weights AA,AB,BA,BB: 9,3,3,1 out of 16. Merges 1+3=4, 3+4=7, 7+9=16; cost (4+7+16)/16=27/16, or 27/32 bits/symbol. Example AA=0, BA=10, BB=110, AB=111; AB/BA are interchangeable. Independence gives products and H(S²)=2H(S). For iid blocks of size k, H(S) ≤ Lₖ/k < H(S)+1/k for an optimal Huffman code, hence convergence to H(S)."
+      },
+      "pitfall": {
+        "fr": "Diviser la longueur par bloc par k ; l’indépendance n’est pas facultative pour cette formule d’entropie.",
+        "en": "Divide block length by k; independence is required for this entropy formula."
+      },
+      "rubric": [
+        {
+          "fr": "Distribution complète et arbre de Huffman valide avec les fusions minimales.",
+          "en": "Complete distribution and valid Huffman tree with minimum-weight merges."
+        },
+        {
+          "fr": "Additivité, unités et convergence par la borne de Shannon correctement expliquées.",
+          "en": "Additivity, units and convergence via Shannon’s bound correctly explained."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q09",
+      "lessonId": "L55",
+      "assessedLessons": [
+        "L55"
+      ],
+      "objective": "lzw-encoder-trace",
+      "difficulty": "hard",
+      "prerequisites": [
+        "L55"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Encodez ABBAABBA par LZW. Dictionnaire initial A=1, B=2 ; indices consécutifs dès 3, pas de réinitialisation. Sur papier, tracez le plus long morceau connu, chaque émission et chaque ajout, puis la dernière émission. Saisissez le nombre de codes et le dernier code émis.",
+        "en": "Encode ABBAABBA using LZW. Initial dictionary A=1, B=2; consecutive indices starting at 3, no reset. On paper trace the longest known phrase, every emission and addition, and the final emission. Enter the number of codes and the final emitted code."
+      },
+      "fields": [
+        {
+          "id": "count",
+          "label": {
+            "fr": "Nombre de codes",
+            "en": "Number of codes"
+          },
+          "answer": "6"
+        },
+        {
+          "id": "last",
+          "label": {
+            "fr": "Dernier code",
+            "en": "Final code"
+          },
+          "answer": "5"
+        }
+      ],
+      "explanation": {
+        "fr": "A puis AB inconnu : émettre 1, ajouter AB=3. B puis BB inconnu : émettre 2, ajouter BB=4. B puis BA inconnu : émettre 2, ajouter BA=5. A puis AA inconnu : émettre 1, ajouter AA=6. AB puis ABB inconnu : émettre 3, ajouter ABB=7. BA est connu et termine le texte : émettre 5. Sortie 1 2 2 1 3 5. Aucun ajout complet après cette dernière émission.",
+        "en": "A then unknown AB: emit 1, add AB=3. B then unknown BB: emit 2, add BB=4. B then unknown BA: emit 2, add BA=5. A then unknown AA: emit 1, add AA=6. AB then unknown ABB: emit 3, add ABB=7. BA is known and ends the text: emit 5. Output 1 2 2 1 3 5. No complete addition after this final emission."
+      },
+      "pitfall": {
+        "fr": "La dernière émission ne crée pas une entrée complète supplémentaire.",
+        "en": "The final emission does not create an additional complete entry."
+      },
+      "rubric": [
+        {
+          "fr": "Trace exacte des émissions et des ajouts AB=3, BB=4, BA=5, AA=6, ABB=7.",
+          "en": "Exact trace of emissions and additions AB=3, BB=4, BA=5, AA=6, ABB=7."
+        },
+        {
+          "fr": "Sortie complète et dernière émission sans ajout fictif.",
+          "en": "Complete output and final emission without a fictitious addition."
+        }
+      ]
+    },
+    {
+      "id": "C04-M01-Q10",
+      "lessonId": "L56",
+      "assessedLessons": [
+        "L56",
+        "L57"
+      ],
+      "objective": "lzw-decoder-special-case-cost",
+      "difficulty": "hard",
+      "prerequisites": [
+        "L56",
+        "L57"
+      ],
+      "type": "numeric",
+      "paperWork": true,
+      "prompt": {
+        "fr": "Décodez les indices 2 1 3 5 avec A=1, B=2 et ajouts consécutifs à partir de 3, sans réinitialisation. Sur papier, reconstruisez les morceaux et le dictionnaire, expliquez le cas particulier et pourquoi 6 serait invalide à la dernière étape. Donnez la longueur du texte et le coût de quatre indices codés chacun sur exactement 3 bits (hors métadonnées).",
+        "en": "Decode indices 2 1 3 5 with A=1, B=2 and consecutive additions starting at 3, without resets. On paper reconstruct the phrases and dictionary, explain the special case and why 6 would be invalid at the last step. Give the text length and cost of four indices each encoded using exactly 3 bits (excluding metadata)."
+      },
+      "fields": [
+        {
+          "id": "length",
+          "label": {
+            "fr": "Longueur du texte (symboles)",
+            "en": "Text length (symbols)"
+          },
+          "answer": "7"
+        },
+        {
+          "id": "cost",
+          "label": {
+            "fr": "Coût des indices (bits)",
+            "en": "Index cost (bits)"
+          },
+          "answer": "12"
+        }
+      ],
+      "explanation": {
+        "fr": "2→B ; 1→A et BA=3 ; 3→BA et AB=4 ; 5 est le prochain indice libre : BA + B = BAB, ajouter BAB=5. Texte B | A | BA | BAB = BABABAB (7 symboles). L’indice 6 serait au-delà du prochain indice libre. Coût 4×3=12 bits ; un dernier morceau en attente n’est pas une entrée complète.",
+        "en": "2→B; 1→A and BA=3; 3→BA and AB=4; 5 is the next free index: BA + B = BAB, add BAB=5. Text B | A | BA | BAB = BABABAB (7 symbols). Index 6 would exceed the next free index. Cost 4×3=12 bits; a final pending phrase is not a complete entry."
+      },
+      "pitfall": {
+        "fr": "Le seul indice absent admissible est exactement le prochain indice libre, pas n’importe quel indice.",
+        "en": "The only admissible missing index is exactly the next free index, not any index."
+      },
+      "rubric": [
+        {
+          "fr": "Morceaux et ajouts du dictionnaire exacts jusqu’au texte final.",
+          "en": "Correct phrases and dictionary additions through the final text."
+        },
+        {
+          "fr": "Justification du cas particulier, rejet de 6 et convention de coût explicite.",
+          "en": "Justification of the special case, rejection of 6 and explicit cost convention."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "mathematics": "author-self-check",
+    "translation": "author-self-check",
+    "evidence": "docs/content/C04_MOCK_REVIEW.md"
+  },
+  "provenance": {
+    "origin": "original-project-work",
+    "styleReference": "coding.pdf pp. 2–93; Revision.pdf exercises 13–16; active lessons L43–L57"
+  },
+  "grading": {
+    "pointsPerQuestion": 1,
+    "partialCredit": false,
+    "negativeMarking": false,
+    "numeric": "exact-rational; separate written rubric 2 × 0.5 per question"
+  }
+}
