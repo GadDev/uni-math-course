@@ -7,8 +7,9 @@ for (const locale of ['fr', 'en'] as const) {
       const fr = locale === 'fr';
       await page.setViewportSize({ width: 320, height: 900 });
       await page.goto('/' + locale + '/lessons/L48/');
+      await page.locator('[data-info-lesson="48"]').scrollIntoViewIfNeeded();
       const lab = page.locator('[data-entropy-diagnostic]');
-      await lab.scrollIntoViewIfNeeded();
+      await expect(lab).toBeVisible();
       const input = lab.getByRole('textbox');
       const status = lab.getByRole('status');
       const check = lab.getByRole('button', {

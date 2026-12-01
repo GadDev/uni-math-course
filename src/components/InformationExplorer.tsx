@@ -14,6 +14,7 @@ import {
 } from '../lib/information-labs';
 import '../styles/information-labs.css';
 import EntropyDiagnostic from './EntropyDiagnostic';
+import PrefixDiagnostic from './PrefixDiagnostic';
 
 type Locale = 'fr' | 'en';
 type Lesson = 43 | 44 | 45 | 46 | 47 | 48 | 49;
@@ -1220,6 +1221,7 @@ export default function InformationExplorer({
   return (
     <>
       <InformationModel lesson={lesson} locale={locale} />
+      {lesson === 45 && ready && <PrefixDiagnostic locale={locale} />}
       {lesson === 48 && ready && <EntropyDiagnostic locale={locale} />}
     </>
   );
