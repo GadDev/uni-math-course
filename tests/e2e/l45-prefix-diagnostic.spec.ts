@@ -5,7 +5,9 @@ for (const locale of ['fr', 'en'] as const) {
     const fr = locale === 'fr';
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto('/' + locale + '/lessons/L45/');
+    await page.locator('[data-info-lesson="45"]').scrollIntoViewIfNeeded();
     const lab = page.locator('[data-prefix-diagnostic]');
+    await expect(lab).toBeAttached();
     await lab.scrollIntoViewIfNeeded();
     const input = lab.getByRole('textbox');
     const status = lab.getByRole('status');
