@@ -187,7 +187,7 @@ test('numeric equivalence is exact and bounded; no evaluation or rounding shortc
 });
 
 test('mock exam authentication, redirects and offline exclusions are explicit', () => {
-  for (const chapter of ['C01', 'C02', 'C03']) {
+  for (const chapter of ['C01', 'C02', 'C03', 'C04']) {
     const path = `/fr/training-exams/${chapter}/`;
     assert.equal(authRoute(path), true);
     assert.equal(authRoute(`/api/training-exams/${chapter}/`), true);
@@ -196,7 +196,7 @@ test('mock exam authentication, redirects and offline exclusions are explicit', 
   }
   assert.equal(authRoute('/fr/training-exams/'), false);
   for (const path of [
-    '/fr/training-exams/C04/',
+    '/fr/training-exams/C05/',
     '/fr/training-exams/C01/?grade=20',
     '/fr/training-exams/%43%30%31/',
   ])
@@ -353,4 +353,95 @@ test('Chapter 3 numerical keys agree with finite differences and tangent inciden
           1,
       ) < 1e-12,
     );
+});
+
+test('C04: fixed paper covers all fifteen lessons without selected responses', () => {
+  const exam = JSON.parse(
+    readFileSync('exercises/exams/C04/v1.json', 'utf8'),
+  ) as TrainingExam;
+  assert.equal(exam.id, 'C04-M01');
+  assert.equal(exam.version, 1);
+  assert.equal(exam.suggestedMinutes, 90);
+  assert.equal(exam.questions.length, 10);
+  assert.equal(new Set(exam.questions.map((q) => q.id)).size, 10);
+  assert.deepEqual(
+    [...new Set(exam.questions.flatMap((q) => q.assessedLessons ?? []))].sort(),
+    Array.from({ length: 15 }, (_, i) => 'L' + (43 + i)),
+  );
+  assert.ok(readFileSync(exam.review.evidence, 'utf8').length);
+  bilingual(exam.title);
+  const responses: ExamResponses = {};
+  for (const q of exam.questions) {
+    assert.equal(q.type, 'numeric');
+    assert.equal(q.paperWork, true);
+    assert.equal(q.rubric?.length, 2);
+    bilingual(q.prompt);
+    bilingual(q.explanation);
+    bilingual(q.pitfall);
+    for (const criterion of q.rubric ?? []) bilingual(criterion);
+    if (q.type !== 'numeric') throw new Error('Expected numeric');
+    for (const f of q.fields) {
+      bilingual(f.label);
+      assert.ok(equivalentNumber(f.answer, f.answer));
+    }
+    responses[q.id] = Object.fromEntries(q.fields.map((f) => [f.id, f.answer]));
+  }
+  const projection = publicExam(exam);
+  assert.ok(projection.questions.every((q) => q.paperWork));
+  const serialized = JSON.stringify(projection);
+  for (const forbidden of ['answer', 'explanation', 'rubric', 'pitfall'])
+    assert.ok(!serialized.includes('"' + forbidden + '"'));
+  const graded = gradeExam(exam, parseExamResponses(projection, responses)!);
+  assert.equal(graded.score, 10);
+  assert.equal(graded.total, 10);
+  assert.equal(graded.questions.flatMap((q) => q.rubric ?? []).length, 20);
+  assert.equal(gradeExam(exam, {}).score, 0);
+  assert.equal(parseExamResponses(projection, { 'C04-M01-Q01': ['a'] }), null);
+  assert.equal(
+    parseExamResponses(projection, {
+      'C04-M01-Q01': { width: '3', manual: '1' },
+    }),
+    null,
+  );
+  const field = (n: number, id: string) => {
+    const q = exam.questions[n - 1]!;
+    if (q.type !== 'numeric') throw new Error('Expected numeric');
+    return q.fields.find((f) => f.id === id)!.answer;
+  };
+  const huffman = (weights: number[]) => {
+    const queue = [...weights];
+    let cost = 0;
+    while (queue.length > 1) {
+      queue.sort((a, b) => a - b);
+      const sum = queue.shift()! + queue.shift()!;
+      cost += sum;
+      queue.push(sum);
+    }
+    return cost;
+  };
+  assert.equal(Number(field(4, 'cost')), huffman([6, 4, 3, 3]));
+  assert.ok(equivalentNumber(field(8, 'block'), huffman([9, 3, 3, 1]) + '/16'));
+  assert.ok(
+    equivalentNumber(field(8, 'symbol'), huffman([9, 3, 3, 1]) + '/32'),
+  );
+  const dictionary = new Map([
+    ['A', 1],
+    ['B', 2],
+  ]);
+  let phrase = '';
+  const codes: number[] = [];
+  for (const symbol of 'ABBAABBA') {
+    if (dictionary.has(phrase + symbol)) phrase += symbol;
+    else {
+      codes.push(dictionary.get(phrase)!);
+      dictionary.set(phrase + symbol, dictionary.size + 1);
+      phrase = symbol;
+    }
+  }
+  codes.push(dictionary.get(phrase)!);
+  assert.deepEqual(codes, [1, 2, 2, 1, 3, 5]);
+  assert.equal(Number(field(9, 'count')), codes.length);
+  assert.equal(Number(field(9, 'last')), codes.at(-1));
+  assert.equal(Number(field(10, 'length')), 'BABABAB'.length);
+  assert.equal(Number(field(10, 'cost')), 4 * 3);
 });
