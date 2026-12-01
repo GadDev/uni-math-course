@@ -1,0 +1,55 @@
+.negation-diagnostic {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red-accent);
+  padding: 1rem;
+  margin-block: 1.25rem;
+  background: var(--card);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.negation-diagnostic [hidden] {
+  display: none !important;
+}
+.negation-diagnostic label {
+  display: block;
+  font-weight: 700;
+}
+.negation-diagnostic :is(input, select, button) {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+}
+.negation-diagnostic :is(input, select) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.negation-diagnostic button:disabled {
+  opacity: 0.55;
+}
+.negation-diagnostic :is(input, select, button):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.negation-diagnostic [aria-invalid='true'] {
+  border: 2px solid var(--red-accent);
+}
+.negation-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.negation-symbols button {
+  min-width: 44px;
+}
+@media print {
+  .negation-diagnostic {
+    display: none !important;
+  }
+}
