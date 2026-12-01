@@ -5,7 +5,7 @@ Base: 364d3b39f5cb923f90bcb2c28c423ecd7d924c38. Reuse-first #222, diagnostic #22
 | Stable review ID | Reused public task | Scope / improvement |
 | --- | --- | --- |
 | L05-WR-01 | L05 §5 Q1 | Direct divisibility justification, necessary/sufficient, converse counterexample |
-| L06-WR-01 | L06 §5 Q4 | Scope, contrapositive, negation, equivalence justification; Boolean laws or full truth table |
+| L06-WR-01 | L06 §5 Q3/Q4 | Scope, contrapositive, negation, equivalence justification; Boolean laws or full truth table; actual divisibility proof by contraposition |
 | L12-WR-01 | L12 §5 Q1 | Domain, quantifier, predicate, boundary and witness |
 | L17-WR-01 | L17 §5 Q1/Q3 | Nested quantifier translation, fixed witness, countermodel and conclusion |
 | L45-WR-01 | L45 review Q1/Q4 | Universal injectivity definition, explicit collision, non-prefix UD proof |
