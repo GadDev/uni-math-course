@@ -52,7 +52,9 @@ for (const locale of ['fr', 'en'] as const) {
     await choice.selectOption('ones');
     await check.click();
     await expect(lab.locator('[data-prefix-complete]')).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
     await page.emulateMedia({ media: 'print' });
     await expect(lab).toBeHidden();
   });
