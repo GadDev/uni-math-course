@@ -17,6 +17,9 @@ test('answer-bearing modules are confined to explicit server routes', () => {
         !path.startsWith(join('src', 'lib', 'exercises')) &&
         !path.startsWith(join('src', 'pages', 'api')) &&
         path !== join('src', 'pages', '[locale]', 'progress.astro') &&
+        // Type-only import of the evidence projection, rendered by the
+        // progress page above; it never reads the bank.
+        path !== join('src', 'components', 'MasteryEvidencePanel.astro') &&
         path !==
           join(
             'src',
