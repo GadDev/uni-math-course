@@ -38,23 +38,47 @@ export const writtenProofRubrics: Rubric[] = [
     criteria: [
       criterion(
         'hypothesis',
-        copy('J’ai choisi n arbitraire dans ℕ et supposé 8 | n.', 'I chose arbitrary n in ℕ and assumed 8 | n.'),
-        copy('Ne supposez pas la conclusion et ne fixez pas un seul entier.', 'Do not assume the conclusion or fix a single integer.'),
+        copy(
+          'J’ai choisi n arbitraire dans ℕ et supposé 8 | n.',
+          'I chose arbitrary n in ℕ and assumed 8 | n.',
+        ),
+        copy(
+          'Ne supposez pas la conclusion et ne fixez pas un seul entier.',
+          'Do not assume the conclusion or fix a single integer.',
+        ),
       ),
       criterion(
         'direct',
-        copy('J’ai écrit n = 8k = 2(4k) avec k ∈ ℕ et justifié 2 | n.', 'I wrote n = 8k = 2(4k) with k ∈ ℕ and justified 2 | n.'),
-        copy('Utilisez la définition de la divisibilité et un entier témoin.', 'Use the definition of divisibility and an integer witness.'),
+        copy(
+          'J’ai écrit n = 8k = 2(4k) avec k ∈ ℕ et justifié 2 | n.',
+          'I wrote n = 8k = 2(4k) with k ∈ ℕ and justified 2 | n.',
+        ),
+        copy(
+          'Utilisez la définition de la divisibilité et un entier témoin.',
+          'Use the definition of divisibility and an integer witness.',
+        ),
       ),
       criterion(
         'direction',
-        copy('J’ai identifié 8 | n comme suffisante et 2 | n comme nécessaire.', 'I identified 8 | n as sufficient and 2 | n as necessary.'),
-        copy('Relisez l’implication dans son sens initial.', 'Read the implication in its original direction.'),
+        copy(
+          'J’ai identifié 8 | n comme suffisante et 2 | n comme nécessaire.',
+          'I identified 8 | n as sufficient and 2 | n as necessary.',
+        ),
+        copy(
+          'Relisez l’implication dans son sens initial.',
+          'Read the implication in its original direction.',
+        ),
       ),
       criterion(
         'counterexample',
-        copy('Mon contre-exemple est naturel, divisible par 2 et non divisible par 8.', 'My counterexample is natural, divisible by 2 and not divisible by 8.'),
-        copy('Vérifiez les deux propriétés pour réfuter la réciproque.', 'Check both properties to refute the converse.'),
+        copy(
+          'Mon contre-exemple est naturel, divisible par 2 et non divisible par 8.',
+          'My counterexample is natural, divisible by 2 and not divisible by 8.',
+        ),
+        copy(
+          'Vérifiez les deux propriétés pour réfuter la réciproque.',
+          'Check both properties to refute the converse.',
+        ),
       ),
     ],
     example: copy(
@@ -73,28 +97,58 @@ export const writtenProofRubrics: Rubric[] = [
     criteria: [
       criterion(
         'scope',
-        copy('J’ai identifié A ∨ B comme hypothèse entière et C comme conclusion.', 'I identified A ∨ B as the whole premise and C as the conclusion.'),
-        copy('Gardez les parenthèses autour de A ∨ B.', 'Keep parentheses around A ∨ B.'),
+        copy(
+          'J’ai identifié A ∨ B comme hypothèse entière et C comme conclusion.',
+          'I identified A ∨ B as the whole premise and C as the conclusion.',
+        ),
+        copy(
+          'Gardez les parenthèses autour de A ∨ B.',
+          'Keep parentheses around A ∨ B.',
+        ),
       ),
       criterion(
         'contrapositive',
-        copy('Ma contraposée est ¬C ⇒ (¬A ∧ ¬B), ou une forme équivalente.', 'My contrapositive is ¬C ⇒ (¬A ∧ ¬B), or an equivalent form.'),
-        copy('Inversez le sens et niez les deux membres ; appliquez De Morgan.', 'Reverse direction and negate both sides; apply De Morgan.'),
+        copy(
+          'Ma contraposée est ¬C ⇒ (¬A ∧ ¬B), ou une forme équivalente.',
+          'My contrapositive is ¬C ⇒ (¬A ∧ ¬B), or an equivalent form.',
+        ),
+        copy(
+          'Inversez le sens et niez les deux membres ; appliquez De Morgan.',
+          'Reverse direction and negate both sides; apply De Morgan.',
+        ),
       ),
       criterion(
         'negation',
-        copy('Ma négation est (A ∨ B) ∧ ¬C, ou une forme équivalente.', 'My negation is (A ∨ B) ∧ ¬C, or an equivalent form.'),
-        copy('Décrivez le cas où l’hypothèse est vraie et la conclusion fausse.', 'Describe the case where the premise is true and conclusion false.'),
+        copy(
+          'Ma négation est (A ∨ B) ∧ ¬C, ou une forme équivalente.',
+          'My negation is (A ∨ B) ∧ ¬C, or an equivalent form.',
+        ),
+        copy(
+          'Décrivez le cas où l’hypothèse est vraie et la conclusion fausse.',
+          'Describe the case where the premise is true and conclusion false.',
+        ),
       ),
       criterion(
         'equivalence',
-        copy('J’ai justifié l’équivalence pour toutes les valuations, sans la confondre avec la réciproque.', 'I justified equivalence for all valuations, without confusing it with the converse.'),
-        copy('Utilisez la loi de contraposition, une dérivation algébrique ou les huit lignes de la table.', 'Use the contraposition law, an algebraic derivation or all eight truth-table rows.'),
+        copy(
+          'J’ai justifié l’équivalence pour toutes les valuations, sans la confondre avec la réciproque.',
+          'I justified equivalence for all valuations, without confusing it with the converse.',
+        ),
+        copy(
+          'Utilisez la loi de contraposition, une dérivation algébrique ou les huit lignes de la table.',
+          'Use the contraposition law, an algebraic derivation or all eight truth-table rows.',
+        ),
       ),
       criterion(
         'contraposition-proof',
-        copy('J’ai supposé que 3 ne divise pas n, déduit que 12 ne divise pas n, puis conclu par contraposition.', 'I assumed 3 does not divide n, derived that 12 does not divide n, then concluded by contraposition.'),
-        copy('Montrez pourquoi n = 12k donnerait n = 3(4k), ce qui contredit l’hypothèse.', 'Show why n = 12k would give n = 3(4k), contradicting the assumption.'),
+        copy(
+          'J’ai supposé que 3 ne divise pas n, déduit que 12 ne divise pas n, puis conclu par contraposition.',
+          'I assumed 3 does not divide n, derived that 12 does not divide n, then concluded by contraposition.',
+        ),
+        copy(
+          'Montrez pourquoi n = 12k donnerait n = 3(4k), ce qui contredit l’hypothèse.',
+          'Show why n = 12k would give n = 3(4k), contradicting the assumption.',
+        ),
       ),
     ],
     example: copy(
@@ -113,23 +167,47 @@ export const writtenProofRubrics: Rubric[] = [
     criteria: [
       criterion(
         'domain',
-        copy('J’ai conservé x ∈ ℝ et la portée du prédicat.', 'I retained x ∈ ℝ and the scope of the predicate.'),
-        copy('Parenthéser le prédicat entier avant de le nier.', 'Bracket the entire predicate before negating it.'),
+        copy(
+          'J’ai conservé x ∈ ℝ et la portée du prédicat.',
+          'I retained x ∈ ℝ and the scope of the predicate.',
+        ),
+        copy(
+          'Parenthéser le prédicat entier avant de le nier.',
+          'Bracket the entire predicate before negating it.',
+        ),
       ),
       criterion(
         'quantifier',
-        copy('J’ai remplacé ∀ par ∃ et nié le prédicat.', 'I replaced ∀ with ∃ and negated the predicate.'),
-        copy('La négation d’une universelle cherche un témoin.', 'Negating a universal statement seeks a witness.'),
+        copy(
+          'J’ai remplacé ∀ par ∃ et nié le prédicat.',
+          'I replaced ∀ with ∃ and negated the predicate.',
+        ),
+        copy(
+          'La négation d’une universelle cherche un témoin.',
+          'Negating a universal statement seeks a witness.',
+        ),
       ),
       criterion(
         'predicate',
-        copy('J’ai obtenu x² > 9 ∧ x ≤ 3 ou une forme équivalente.', 'I obtained x² > 9 ∧ x ≤ 3 or an equivalent form.'),
-        copy('L’hypothèse reste inchangée ; la frontière 3 est incluse dans ¬(x > 3).', 'The premise stays unchanged; boundary 3 is included in ¬(x > 3).'),
+        copy(
+          'J’ai obtenu x² > 9 ∧ x ≤ 3 ou une forme équivalente.',
+          'I obtained x² > 9 ∧ x ≤ 3 or an equivalent form.',
+        ),
+        copy(
+          'L’hypothèse reste inchangée ; la frontière 3 est incluse dans ¬(x > 3).',
+          'The premise stays unchanged; boundary 3 is included in ¬(x > 3).',
+        ),
       ),
       criterion(
         'witness',
-        copy('J’ai donné un réel satisfaisant les deux conditions et conclu dans les deux sens.', 'I gave a real satisfying both conditions and concluded for both statements.'),
-        copy('Vérifiez les deux inégalités sur votre témoin, pas une seule.', 'Verify both inequalities for your witness, not just one.'),
+        copy(
+          'J’ai donné un réel satisfaisant les deux conditions et conclu dans les deux sens.',
+          'I gave a real satisfying both conditions and concluded for both statements.',
+        ),
+        copy(
+          'Vérifiez les deux inégalités sur votre témoin, pas une seule.',
+          'Verify both inequalities for your witness, not just one.',
+        ),
       ),
     ],
     example: copy(
@@ -148,23 +226,47 @@ export const writtenProofRubrics: Rubric[] = [
     criteria: [
       criterion(
         'translation',
-        copy('J’ai défini I(x,c), les domaines E, C et écrit ∃c ∀x I(x,c) puis ∀x ∃c I(x,c).', 'I defined I(x,c), domains E, C and wrote ∃c ∀x I(x,c), then ∀x ∃c I(x,c).'),
-        copy('Distinguez le cours commun du cours qui peut dépendre de l’étudiant.', 'Distinguish a shared course from a course that may depend on the student.'),
+        copy(
+          'J’ai défini I(x,c), les domaines E, C et écrit ∃c ∀x I(x,c) puis ∀x ∃c I(x,c).',
+          'I defined I(x,c), domains E, C and wrote ∃c ∀x I(x,c), then ∀x ∃c I(x,c).',
+        ),
+        copy(
+          'Distinguez le cours commun du cours qui peut dépendre de l’étudiant.',
+          'Distinguish a shared course from a course that may depend on the student.',
+        ),
       ),
       criterion(
         'direct',
-        copy('J’ai supposé un cours commun c₀, puis utilisé c₀ comme témoin pour tout x arbitraire.', 'I assumed a shared course c₀, then used c₀ as a witness for every arbitrary x.'),
-        copy('Le témoin extérieur doit fonctionner pour tous les étudiants.', 'The outer witness must work for every student.'),
+        copy(
+          'J’ai supposé un cours commun c₀, puis utilisé c₀ comme témoin pour tout x arbitraire.',
+          'I assumed a shared course c₀, then used c₀ as a witness for every arbitrary x.',
+        ),
+        copy(
+          'Le témoin extérieur doit fonctionner pour tous les étudiants.',
+          'The outer witness must work for every student.',
+        ),
       ),
       criterion(
         'model',
-        copy('Ma relation sur E × C a au moins un couple pour chaque étudiant, sans cours commun.', 'My relation on E × C has at least one pair for every student, with no shared course.'),
-        copy('Vérifiez toutes les lignes et toutes les colonnes du modèle.', 'Check all rows and all columns of the model.'),
+        copy(
+          'Ma relation sur E × C a au moins un couple pour chaque étudiant, sans cours commun.',
+          'My relation on E × C has at least one pair for every student, with no shared course.',
+        ),
+        copy(
+          'Vérifiez toutes les lignes et toutes les colonnes du modèle.',
+          'Check all rows and all columns of the model.',
+        ),
       ),
       criterion(
         'conclusion',
-        copy('J’ai conclu que seule l’implication annoncée est garantie.', 'I concluded that only the stated implication is guaranteed.'),
-        copy('Un contre-modèle réfute la réciproque, pas l’implication directe.', 'A countermodel refutes the converse, not the direct implication.'),
+        copy(
+          'J’ai conclu que seule l’implication annoncée est garantie.',
+          'I concluded that only the stated implication is guaranteed.',
+        ),
+        copy(
+          'Un contre-modèle réfute la réciproque, pas l’implication directe.',
+          'A countermodel refutes the converse, not the direct implication.',
+        ),
       ),
     ],
     example: copy(
@@ -183,23 +285,47 @@ export const writtenProofRubrics: Rubric[] = [
     criteria: [
       criterion(
         'definition',
-        copy('J’ai énoncé l’injectivité sur les mots sources finis, pas seulement sur les symboles.', 'I stated injectivity on finite source words, not just symbols.'),
-        copy('Utilisez c(u)=c(v) ⇒ u=v pour u,v ∈ S*.', 'Use c(u)=c(v) ⇒ u=v for u,v ∈ S*.'),
+        copy(
+          'J’ai énoncé l’injectivité sur les mots sources finis, pas seulement sur les symboles.',
+          'I stated injectivity on finite source words, not just symbols.',
+        ),
+        copy(
+          'Utilisez c(u)=c(v) ⇒ u=v pour u,v ∈ S*.',
+          'Use c(u)=c(v) ⇒ u=v for u,v ∈ S*.',
+        ),
       ),
       criterion(
         'collision',
-        copy('J’ai fourni deux mots sources distincts dont les encodages complets sont égaux.', 'I provided two distinct source words with equal complete encodings.'),
-        copy('Concaténez tous les bits des deux messages ; un simple préfixe ne suffit pas.', 'Concatenate all bits of both messages; a shared prefix alone is insufficient.'),
+        copy(
+          'J’ai fourni deux mots sources distincts dont les encodages complets sont égaux.',
+          'I provided two distinct source words with equal complete encodings.',
+        ),
+        copy(
+          'Concaténez tous les bits des deux messages ; un simple préfixe ne suffit pas.',
+          'Concatenate all bits of both messages; a shared prefix alone is insufficient.',
+        ),
       ),
       criterion(
         'prefix',
-        copy('J’ai montré que 0 est préfixe d’un autre mot de c₂.', 'I showed that 0 is a prefix of another codeword of c₂.'),
-        copy('Comparez deux mots codes distincts de c₂.', 'Compare two distinct codewords of c₂.'),
+        copy(
+          'J’ai montré que 0 est préfixe d’un autre mot de c₂.',
+          'I showed that 0 is a prefix of another codeword of c₂.',
+        ),
+        copy(
+          'Comparez deux mots codes distincts de c₂.',
+          'Compare two distinct codewords of c₂.',
+        ),
       ),
       criterion(
         'general',
-        copy('J’ai justifié une découpe unique de toute concaténation finie, y compris la fin connue du message.', 'I justified a unique parsing of every finite concatenation, including the known message end.'),
-        copy('Repérez les zéros qui commencent les blocs et comptez les uns entre deux débuts.', 'Locate the zeros starting blocks and count ones between successive starts.'),
+        copy(
+          'J’ai justifié une découpe unique de toute concaténation finie, y compris la fin connue du message.',
+          'I justified a unique parsing of every finite concatenation, including the known message end.',
+        ),
+        copy(
+          'Repérez les zéros qui commencent les blocs et comptez les uns entre deux débuts.',
+          'Locate the zeros starting blocks and count ones between successive starts.',
+        ),
       ),
     ],
     example: copy(
@@ -218,28 +344,58 @@ export const writtenProofRubrics: Rubric[] = [
     criteria: [
       criterion(
         'hypotheses',
-        copy('Alphabet fini, au moins deux symboles, pᵢ > 0, Σpᵢ = 1, code binaire à décodage unique et ℓᵢ entiers positifs.', 'Finite alphabet, at least two symbols, pᵢ > 0, Σpᵢ = 1, uniquely decodable binary code and positive integer ℓᵢ.'),
-        copy('Sans ces hypothèses, ne prétendez pas appliquer McMillan ou Gibbs.', 'Without these assumptions, do not claim McMillan or Gibbs applies.'),
+        copy(
+          'Alphabet fini, au moins deux symboles, pᵢ > 0, Σpᵢ = 1, code binaire à décodage unique et ℓᵢ entiers positifs.',
+          'Finite alphabet, at least two symbols, pᵢ > 0, Σpᵢ = 1, uniquely decodable binary code and positive integer ℓᵢ.',
+        ),
+        copy(
+          'Sans ces hypothèses, ne prétendez pas appliquer McMillan ou Gibbs.',
+          'Without these assumptions, do not claim McMillan or Gibbs applies.',
+        ),
       ),
       criterion(
         'kraft',
-        copy('J’ai obtenu 0 < K = Σ2^(−ℓᵢ) ≤ 1 par McMillan et défini qᵢ = 2^(−ℓᵢ)/K.', 'I obtained 0 < K = Σ2^(−ℓᵢ) ≤ 1 by McMillan and defined qᵢ = 2^(−ℓᵢ)/K.'),
-        copy('Distinguez une somme de poids d’une distribution normalisée.', 'Distinguish a sum of weights from a normalised distribution.'),
+        copy(
+          'J’ai obtenu 0 < K = Σ2^(−ℓᵢ) ≤ 1 par McMillan et défini qᵢ = 2^(−ℓᵢ)/K.',
+          'I obtained 0 < K = Σ2^(−ℓᵢ) ≤ 1 by McMillan and defined qᵢ = 2^(−ℓᵢ)/K.',
+        ),
+        copy(
+          'Distinguez une somme de poids d’une distribution normalisée.',
+          'Distinguish a sum of weights from a normalised distribution.',
+        ),
       ),
       criterion(
         'gibbs',
-        copy('J’ai vérifié qᵢ > 0 et Σqᵢ = 1 avant d’appliquer Gibbs.', 'I verified qᵢ > 0 and Σqᵢ = 1 before applying Gibbs.'),
-        copy('Écrivez la somme des qᵢ explicitement.', 'Write the sum of qᵢ explicitly.'),
+        copy(
+          'J’ai vérifié qᵢ > 0 et Σqᵢ = 1 avant d’appliquer Gibbs.',
+          'I verified qᵢ > 0 and Σqᵢ = 1 before applying Gibbs.',
+        ),
+        copy(
+          'Écrivez la somme des qᵢ explicitement.',
+          'Write the sum of qᵢ explicitly.',
+        ),
       ),
       criterion(
         'sign',
-        copy('J’ai développé −Σpᵢ log₂(qᵢ) = L(c) + log₂K et expliqué log₂K ≤ 0.', 'I expanded −Σpᵢ log₂(qᵢ) = L(c) + log₂K and explained log₂K ≤ 0.'),
-        copy('Vérifiez les deux signes moins et le sens des inégalités.', 'Check the two minus signs and inequality directions.'),
+        copy(
+          'J’ai développé −Σpᵢ log₂(qᵢ) = L(c) + log₂K et expliqué log₂K ≤ 0.',
+          'I expanded −Σpᵢ log₂(qᵢ) = L(c) + log₂K and explained log₂K ≤ 0.',
+        ),
+        copy(
+          'Vérifiez les deux signes moins et le sens des inégalités.',
+          'Check the two minus signs and inequality directions.',
+        ),
       ),
       criterion(
         'equality',
-        copy('J’ai conclu H ≤ L et prouvé les deux sens de H=L ⇔ pᵢ=2^(−ℓᵢ) pour tout i.', 'I concluded H ≤ L and proved both directions of H=L ⇔ pᵢ=2^(−ℓᵢ) for every i.'),
-        copy('L’égalité exige simultanément p=q et K=1 ; prouvez aussi la réciproque.', 'Equality requires both p=q and K=1; prove the converse too.'),
+        copy(
+          'J’ai conclu H ≤ L et prouvé les deux sens de H=L ⇔ pᵢ=2^(−ℓᵢ) pour tout i.',
+          'I concluded H ≤ L and proved both directions of H=L ⇔ pᵢ=2^(−ℓᵢ) for every i.',
+        ),
+        copy(
+          'L’égalité exige simultanément p=q et K=1 ; prouvez aussi la réciproque.',
+          'Equality requires both p=q and K=1; prove the converse too.',
+        ),
       ),
     ],
     example: copy(

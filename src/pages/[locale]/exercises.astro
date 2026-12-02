@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import RevisionDownloads from '../../components/RevisionDownloads.astro';
+import Chapter4Ninja from '../../components/Chapter4Ninja.astro';
 import { locales } from '../../lib/i18n';
 import {
   printableChapters,
@@ -176,6 +177,7 @@ const missingFiles = chapters.some((chapter) =>
             </article>
           ))}
         </div>
+        {chapter.id === 'chapter-04' && <Chapter4Ninja locale={locale} />}
       </section>
     ))}
 

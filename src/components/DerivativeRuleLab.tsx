@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import type { Locale } from '../lib/i18n';
 import Tex from './Tex';
+import DerivativeDiagnostic from './DerivativeDiagnostic';
 import '../styles/l39-panels.css';
 
 const rules = [
@@ -104,7 +105,7 @@ function MathLine({ value }: { value: string }) {
   return <Tex text={'$' + value + '$'} />;
 }
 
-export default function DerivativeRuleLab({ locale }: { locale: Locale }) {
+function DerivativeRuleModel({ locale }: { locale: Locale }) {
   const fr = locale === 'fr';
   const id = useId();
   const [ready, setReady] = useState(false);
@@ -253,5 +254,14 @@ export default function DerivativeRuleLab({ locale }: { locale: Locale }) {
         ))}
       </div>
     </section>
+  );
+}
+
+export default function DerivativeRuleLab({ locale }: { locale: Locale }) {
+  return (
+    <>
+      <DerivativeRuleModel locale={locale} />
+      <DerivativeDiagnostic locale={locale} />
+    </>
   );
 }

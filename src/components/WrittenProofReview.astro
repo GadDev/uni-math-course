@@ -12,85 +12,117 @@ const rubric = rubricForLesson(lessonId);
 const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
 ---
 
-{
-  rubric && (
-    <section
-      class="written-review"
-      data-written-review={rubric.id}
-      aria-labelledby={rubric.id + '-title'}
-      data-unreviewed={t('À examiner ensuite : ', 'Next criterion to review: ')}
-      data-revise={t('À retravailler selon votre autoévaluation : ', 'To revise according to your self-review: ')}
-      data-met={t('Tous les critères sont déclarés satisfaits. Ce n’est pas une validation automatique de la preuve.', 'All criteria are self-reported as met. This is not automatic proof validation.')}
-    >
-      <h2 id={rubric.id + '-title'}>
-        {t('Rédiger et autoévaluer une preuve', 'Write and self-review a proof')}
-      </h2>
-      <p>{rubric.prompt[locale]}</p>
-      <p>
+{rubric && (
+  <section
+    class="written-review"
+    data-written-review={rubric.id}
+    aria-labelledby={rubric.id + '-title'}
+    data-unreviewed={t('À examiner ensuite : ', 'Next criterion to review: ')}
+    data-revise={t(
+      'À retravailler selon votre autoévaluation : ',
+      'To revise according to your self-review: ',
+    )}
+    data-met={t(
+      'Tous les critères sont déclarés satisfaits. Ce n’est pas une validation automatique de la preuve.',
+      'All criteria are self-reported as met. This is not automatic proof validation.',
+    )}
+  >
+    <h2 id={rubric.id + '-title'}>
+      {t('Rédiger et autoévaluer une preuve', 'Write and self-review a proof')}
+    </h2>
+    <p>{rubric.prompt[locale]}</p>
+    <p>
+      {t(
+        'Rédigez d’abord sur papier sans consulter les corrections. Ensuite, ouvrez la grille et comparez votre propre justification. Toute démarche mathématiquement valable est acceptée.',
+        'Write on paper first without consulting solutions. Then open the rubric and compare your own justification. Any mathematically valid approach is acceptable.',
+      )}
+    </p>
+    <p class="review-notice">
+      {t(
+        'Autoévaluation locale, sans note, sans enregistrement ni validation par un enseignant. Une correction consultée ne constitue pas une preuve de maîtrise.',
+        'Local self-review, without grades, saving or teacher validation. A revealed solution is not mastery evidence.',
+      )}
+    </p>
+    <details>
+      <summary>
         {t(
-          'Rédigez d’abord sur papier sans consulter les corrections. Ensuite, ouvrez la grille et comparez votre propre justification. Toute démarche mathématiquement valable est acceptée.',
-          'Write on paper first without consulting solutions. Then open the rubric and compare your own justification. Any mathematically valid approach is acceptable.',
+          'J’ai rédigé : ouvrir la grille (contient des éléments de réponse)',
+          'I have written my proof: open the rubric (contains answer guidance)',
         )}
-      </p>
-      <p class="review-notice">
-        {t(
-          'Autoévaluation locale, sans note, sans enregistrement ni validation par un enseignant. Une correction consultée ne constitue pas une preuve de maîtrise.',
-          'Local self-review, without grades, saving or teacher validation. A revealed solution is not mastery evidence.',
-        )}
-      </p>
+      </summary>
+      <form data-review-form>
+        <fieldset>
+          <legend>
+            {t('Mes critères de relecture', 'My review criteria')}
+          </legend>
+          {rubric.criteria.map((item, index) => (
+            <div class="review-criterion">
+              <label for={rubric.id + '-' + item.id}>
+                {index + 1}. {item.label[locale]}
+              </label>
+              <select
+                id={rubric.id + '-' + item.id}
+                data-review-choice
+                aria-describedby={rubric.id + '-' + item.id + '-advice'}
+              >
+                <option value="unreviewed" selected>
+                  {t('Pas encore vérifié', 'Not yet reviewed')}
+                </option>
+                <option value="met">
+                  {t('Satisfait dans mon raisonnement', 'Met in my reasoning')}
+                </option>
+                <option value="revise">
+                  {t('À retravailler', 'Needs revision')}
+                </option>
+              </select>
+              <p id={rubric.id + '-' + item.id + '-advice'} data-review-advice>
+                {item.revision[locale]}
+              </p>
+            </div>
+          ))}
+        </fieldset>
+        <p role="status" aria-atomic="true" data-review-status>
+          {t(
+            'Examinez les critères dans l’ordre.',
+            'Review the criteria in order.',
+          )}
+        </p>
+        <button type="reset">
+          {t('Réinitialiser mes choix', 'Reset my choices')}
+        </button>
+        <p class="review-notice">
+          {t(
+            'Réinitialiser les choix ne rend pas cet exercice inédit : la grille a déjà été ouverte.',
+            'Resetting choices does not make the exercise fresh: the rubric has already been opened.',
+          )}
+        </p>
+      </form>
       <details>
-        <summary>{t('J’ai rédigé : ouvrir la grille (contient des éléments de réponse)', 'I have written my proof: open the rubric (contains answer guidance)')}</summary>
-        <form data-review-form>
-          <fieldset>
-            <legend>{t('Mes critères de relecture', 'My review criteria')}</legend>
-            {rubric.criteria.map((item, index) => (
-              <div class="review-criterion">
-                <label for={rubric.id + '-' + item.id}>
-                  {index + 1}. {item.label[locale]}
-                </label>
-                <select
-                  id={rubric.id + '-' + item.id}
-                  data-review-choice
-                  aria-describedby={rubric.id + '-' + item.id + '-advice'}
-                >
-                  <option value="unreviewed" selected>{t('Pas encore vérifié', 'Not yet reviewed')}</option>
-                  <option value="met">{t('Satisfait dans mon raisonnement', 'Met in my reasoning')}</option>
-                  <option value="revise">{t('À retravailler', 'Needs revision')}</option>
-                </select>
-                <p id={rubric.id + '-' + item.id + '-advice'} data-review-advice>
-                  {item.revision[locale]}
-                </p>
-              </div>
-            ))}
-          </fieldset>
-          <p role="status" aria-atomic="true" data-review-status>
-            {t('Examinez les critères dans l’ordre.', 'Review the criteria in order.')}
-          </p>
-          <button type="reset">{t('Réinitialiser mes choix', 'Reset my choices')}</button>
-          <p class="review-notice">
-            {t(
-              'Réinitialiser les choix ne rend pas cet exercice inédit : la grille a déjà été ouverte.',
-              'Resetting choices does not make the exercise fresh: the rubric has already been opened.',
-            )}
-          </p>
-        </form>
-        <details>
-          <summary>{t('Comparer avec une justification possible', 'Compare with one possible justification')}</summary>
-          <p data-review-example>{rubric.example[locale]}</p>
-          <p>
-            {t(
-              'Repérez la première étape que vous avez vous-même signalée, réécrivez-la et refaites un autre exercice sans consulter la grille.',
-              'Find the first step you flagged yourself, rewrite it, and try another exercise without consulting the rubric.',
-            )}
-          </p>
-        </details>
-        <noscript>
-          <p>{t('Sans JavaScript, utilisez les listes et relisez le premier critère non satisfait vous-même.', 'Without JavaScript, use the lists and locate the first unmet criterion yourself.')}</p>
-        </noscript>
+        <summary>
+          {t(
+            'Comparer avec une justification possible',
+            'Compare with one possible justification',
+          )}
+        </summary>
+        <p data-review-example>{rubric.example[locale]}</p>
+        <p>
+          {t(
+            'Repérez la première étape que vous avez vous-même signalée, réécrivez-la et refaites un autre exercice sans consulter la grille.',
+            'Find the first step you flagged yourself, rewrite it, and try another exercise without consulting the rubric.',
+          )}
+        </p>
       </details>
-    </section>
-  )
-}
+      <noscript>
+        <p>
+          {t(
+            'Sans JavaScript, utilisez les listes et relisez le premier critère non satisfait vous-même.',
+            'Without JavaScript, use the lists and locate the first unmet criterion yourself.',
+          )}
+        </p>
+      </noscript>
+    </details>
+  </section>
+)}
 
 <script>
   import {
@@ -98,33 +130,41 @@ const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
     type ReviewChoice,
   } from '../lib/written-proof-rubrics';
 
-  document.querySelectorAll<HTMLElement>('[data-written-review]').forEach((panel) => {
-    const form = panel.querySelector<HTMLFormElement>('[data-review-form]');
-    const status = panel.querySelector<HTMLElement>('[data-review-status]');
-    const controls = Array.from(
-      panel.querySelectorAll<HTMLSelectElement>('[data-review-choice]'),
-    );
-    if (!form || !status) return;
-
-    function update() {
-      const gap = firstReviewGap(
-        controls.map((control) => control.value as ReviewChoice),
+  document
+    .querySelectorAll<HTMLElement>('[data-written-review]')
+    .forEach((panel) => {
+      const form = panel.querySelector<HTMLFormElement>('[data-review-form]');
+      const status = panel.querySelector<HTMLElement>('[data-review-status]');
+      const controls = Array.from(
+        panel.querySelectorAll<HTMLSelectElement>('[data-review-choice]'),
       );
-      if (!status) return;
-      if (!gap) {
-        status.textContent = panel.dataset.met ?? '';
-        return;
-      }
-      const label = controls[gap.index]?.labels?.[0]?.textContent?.trim() ?? '';
-      const prefix =
-        gap.choice === 'revise' ? panel.dataset.revise : panel.dataset.unreviewed;
-      status.textContent = (prefix ?? '') + label;
-    }
+      if (!form || !status) return;
 
-    form.addEventListener('submit', (event) => event.preventDefault());
-    form.addEventListener('change', update);
-    form.addEventListener('reset', () => queueMicrotask(update));
-  });
+      function update() {
+        const gap = firstReviewGap(
+          controls.map((control) => control.value as ReviewChoice),
+        );
+        if (!status) return;
+        if (!gap) {
+          status.textContent = panel.dataset.met ?? '';
+          return;
+        }
+        const label =
+          controls[gap.index]?.labels?.[0]?.textContent?.trim() ?? '';
+        const prefix =
+          gap.choice === 'revise'
+            ? panel.dataset.revise
+            : panel.dataset.unreviewed;
+        status.textContent = (prefix ?? '') + label;
+      }
+
+      form.addEventListener('submit', (event) => event.preventDefault());
+      form.addEventListener('change', update);
+      form.addEventListener('reset', () => {
+        // The browser restores the select values after dispatching the reset event.
+        setTimeout(update, 0);
+      });
+    });
 </script>
 
 <style>

@@ -28,7 +28,7 @@ export const progressCopy = {
         ? 'Tous les essais, aucun aidé.'
         : `Tous les essais, dont ${aided} aidé${aided > 1 ? 's' : ''}.`,
     masteryCaption:
-      'Réponses indépendantes aux versions actuellement proposées.',
+      'Premières réponses correctes sans indice aux versions actuellement proposées.',
     archived:
       'Version archivée : conservée dans l’historique, hors du parcours actuel.',
     historyFeedback: 'Revoir l’explication de cette version',
@@ -46,7 +46,7 @@ export const progressCopy = {
     aided: 'Correct · aidé',
     noteTitle: 'Repère :',
     note: [
-      'une preuve de maîtrise est une première réponse correcte, sans indice.',
+      'une première réponse correcte sans indice est un indice de compréhension, pas une maîtrise complète.',
       'Indice ou nouvelle tentative : pas de nouvelle preuve indépendante.',
       'Ce repère reste à évaluer pendant le pilote.',
     ],
@@ -54,20 +54,20 @@ export const progressCopy = {
     exercisesOf: 'exercices essayés',
     title: 'Votre progression',
     intro:
-      'La lecture, vos tentatives et la preuve de maîtrise sont comptées séparément. Seule une première réponse correcte, sans indice, compte comme preuve de maîtrise.',
+      'La lecture et les tentatives sont distinctes des premières réussites indépendantes. La maîtrise démontrée exige des confirmations supplémentaires.',
     unavailable:
       'La progression est momentanément indisponible. Réessayez dans quelques instants.',
     empty: 'Vous n’avez pas encore tenté d’exercice.',
     start: 'Commencer les exercices',
     attempts: 'Tentatives enregistrées',
     attempted: 'Exercices tentés',
-    mastery: 'Preuves de maîtrise',
+    mastery: 'Premières réussites indépendantes',
     lesson: 'Leçon',
     exercise: 'Exercice',
     tries: 'Tentatives',
     correctTries: 'Réussies',
     latest: 'Dernière tentative',
-    evidence: 'Preuve de maîtrise',
+    evidence: 'Preuve indépendante',
     notTried: 'Pas encore tenté',
     right: 'Correcte',
     wrong: 'À revoir',
@@ -112,7 +112,8 @@ export const progressCopy = {
       aided === 0
         ? 'All attempts, none aided.'
         : `All attempts, ${aided} of them aided.`,
-    masteryCaption: 'Independent answers to currently offered versions.',
+    masteryCaption:
+      'First correct responses without hints on currently offered versions.',
     archived: 'Archived version: kept in history, outside the current course.',
     historyFeedback: 'Review this version’s explanation',
     feedbackUnavailable:
@@ -128,7 +129,7 @@ export const progressCopy = {
     aided: 'Correct · aided',
     noteTitle: 'Benchmark:',
     note: [
-      'mastery evidence is a correct first response without a hint.',
+      'a correct first response without a hint is evidence of understanding, not full mastery.',
       'A hint or a repeat attempt is not new independent evidence.',
       'This benchmark is still to be evaluated during the pilot.',
     ],
@@ -136,20 +137,20 @@ export const progressCopy = {
     exercisesOf: 'exercises tried',
     title: 'Your progress',
     intro:
-      'Reading, your attempts and mastery evidence are counted separately. Only a correct first response without a hint counts as mastery evidence.',
+      'Reading and attempts are distinct from independent first successes. Demonstrated mastery requires additional confirmation.',
     unavailable:
       'Progress is temporarily unavailable. Please try again shortly.',
     empty: 'You have not attempted an exercise yet.',
     start: 'Start the exercises',
     attempts: 'Saved attempts',
     attempted: 'Exercises attempted',
-    mastery: 'Mastery evidence',
+    mastery: 'Independent first successes',
     lesson: 'Lesson',
     exercise: 'Exercise',
     tries: 'Attempts',
     correctTries: 'Correct',
     latest: 'Latest attempt',
-    evidence: 'Mastery evidence',
+    evidence: 'Independent evidence',
     notTried: 'Not attempted yet',
     right: 'Correct',
     wrong: 'To review',
