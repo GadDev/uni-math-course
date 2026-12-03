@@ -35,7 +35,11 @@ export default function PixelRoundingLab({
       : 'Scale and precision';
 
   return (
-    <section className="geo-lab" aria-labelledby={headingId}>
+    <section
+      className="geo-lab"
+      data-geometry-lab={kind}
+      aria-labelledby={headingId}
+    >
       <h4 id={headingId}>{title}</h4>
       <p>
         {visibility
