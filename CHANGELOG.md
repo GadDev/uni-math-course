@@ -2,6 +2,21 @@
 
 Application release notes are maintained by Release Please. The [pre-automation history](docs/releases/PRE_AUTOMATION.md) preserves the original manual notes; those notes were not versioned application releases.
 
+## [0.26.0](https://github.com/GadDev/uni-math-course/compare/v0.25.0...v0.26.0) (2026-12-03)
+
+
+### Features
+
+* **calculus:** add L39 derivative step diagnostics ([#248](https://github.com/GadDev/uni-math-course/issues/248)) ([cec5999](https://github.com/GadDev/uni-math-course/commit/cec5999dc1362f9f9796f012d970e5e54a21b3f2))
+* **coding:** add L45 prefix collision diagnostics ([#252](https://github.com/GadDev/uni-math-course/issues/252)) ([4e23413](https://github.com/GadDev/uni-math-course/commit/4e23413a2c51b3271c902c0dcce1883f566e8966))
+* **exam:** add a constructed Chapter 4 mock paper ([#241](https://github.com/GadDev/uni-math-course/issues/241)) ([d752eb1](https://github.com/GadDev/uni-math-course/commit/d752eb13cfd656762c3554d7b62409e7c16a4d4b))
+* **geometry:** add L32 pixel visibility and precision labs ([#258](https://github.com/GadDev/uni-math-course/issues/258)) ([2d039a4](https://github.com/GadDev/uni-math-course/commit/2d039a4ce3ada8dcc238f67d9fb7043013297f8a))
+* **information:** add L48 entropy calculation diagnostics ([#254](https://github.com/GadDev/uni-math-course/issues/254)) ([3e2b6b5](https://github.com/GadDev/uni-math-course/commit/3e2b6b5b2ceb364eafe27aee33eeec8d95676e88))
+* **learning:** add written proof self-review rubrics ([#255](https://github.com/GadDev/uni-math-course/issues/255)) ([38d635b](https://github.com/GadDev/uni-math-course/commit/38d635ba5ee82952c233c5ea7a734808ea8a3b7f))
+* **progress:** distinguish activity and demonstrated mastery evidence ([#256](https://github.com/GadDev/uni-math-course/issues/256)) ([be7525f](https://github.com/GadDev/uni-math-course/commit/be7525fa5d6601ab6be712ccf0c94141a5792fe3))
+* **regression:** add stepwise L35 calculation diagnostics ([#250](https://github.com/GadDev/uni-math-course/issues/250)) ([5f02d0e](https://github.com/GadDev/uni-math-course/commit/5f02d0e371f2f090ba9650347a6d9037b4c0ff03))
+* **revision:** integrate compact Chapter 4 Ninja paper downloads ([#253](https://github.com/GadDev/uni-math-course/issues/253)) ([861a158](https://github.com/GadDev/uni-math-course/commit/861a158915b49785d51cceeffa9d22c723247b71))
+
 ## [0.25.0](https://github.com/GadDev/uni-math-course/compare/v0.24.1...v0.25.0) (2026-12-01)
 
 
