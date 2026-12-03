@@ -1,0 +1,28 @@
+.entropy-diagnostic .info-controls :is(input, select) {
+  box-sizing: border-box;
+}
+.entropy-diagnostic [aria-invalid='true'] {
+  border: 2px solid var(--red-accent);
+}
+.entropy-table {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.entropy-table:focus-visible {
+  outline: 3px solid var(--focus);
+}
+.entropy-diagnostic dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.entropy-diagnostic dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media print {
+  .entropy-diagnostic {
+    display: none !important;
+  }
+}

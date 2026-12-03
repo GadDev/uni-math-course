@@ -272,8 +272,8 @@ export const printableChapters: readonly PrintableChapter[] = [
     count: 700,
     title: { fr: 'Théorie de l’information', en: 'Information theory' },
     description: {
-      fr: 'L43–L49 uniquement : codage, longueur moyenne, entropie et Huffman. 700 exercices bilingues et corrigés. L50–L57 (arbres, Kraft–McMillan, Gibbs, borne, blocs et LZW) exclus ; utilisez les leçons en ligne.',
-      en: 'L43–L49 only: coding, mean length, entropy and Huffman. 700 bilingual exercises and solutions. Excludes L50–L57 (trees, Kraft–McMillan, Gibbs, bound, blocks and LZW); use the online lessons.',
+      fr: 'Cahiers principaux L43–L49 uniquement : codage, longueur moyenne, entropie et Huffman. 700 exercices bilingues et corrigés. L50–L57 sont exclus de ces cahiers ; le sujet Math Ninja L43–L57 est présenté séparément ci-dessous.',
+      en: 'Main workbooks, L43–L49 only: coding, mean length, entropy and Huffman. 700 bilingual exercises and solutions. These workbooks exclude L50–L57; the separate L43–L57 Math Ninja paper is presented below.',
     },
     documents: [
       {
@@ -307,7 +307,7 @@ export const printableCopy = {
     intro:
       'Téléchargez un cahier, écrivez vos calculs sur papier, puis vérifiez vos réponses. Pas de compte requis.',
     languageNote:
-      'Les cahiers des chapitres 1 et 2 sont en français. Le chapitre 3 propose des éditions française et anglaise, et le chapitre 4 des cahiers bilingues (FR/EN).',
+      'Les cahiers des chapitres 1 et 2 sont en français. Le chapitre 3 propose des éditions française et anglaise, et le chapitre 4 des cahiers bilingues (FR/EN) et un sujet Math Ninja en français.',
     toc: 'Parcourir les cahiers',
     chapterLabel: 'Chapitre',
     lessonsLabel: 'Leçons',
@@ -341,7 +341,7 @@ export const printableCopy = {
     intro:
       'Download a workbook, work through the calculations on paper, then check your answers. No account required.',
     languageNote:
-      'Chapters 1 and 2 have French-only PDFs. Chapter 3 has both French and English editions; Chapter 4 workbooks are bilingual (FR/EN).',
+      'Chapters 1 and 2 have French-only PDFs. Chapter 3 has both French and English editions; Chapter 4 has bilingual (FR/EN) workbooks and a French-only Math Ninja paper.',
     toc: 'Browse workbooks',
     chapterLabel: 'Chapter',
     lessonsLabel: 'Lessons',

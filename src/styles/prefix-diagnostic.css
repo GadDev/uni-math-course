@@ -1,0 +1,14 @@
+.prefix-diagnostic .info-controls :is(input, select) {
+  box-sizing: border-box;
+}
+.prefix-diagnostic [aria-invalid='true'] {
+  border: 2px solid var(--red-accent);
+}
+.prefix-diagnostic .info-figure svg text {
+  font-size: 15px;
+}
+@media print {
+  .prefix-diagnostic {
+    display: none !important;
+  }
+}

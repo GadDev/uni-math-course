@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SignalGeometry from '../../components/SignalGeometry.astro';
+import MasteryEvidencePanel from '../../components/MasteryEvidencePanel.astro';
+import { masteryEvidence } from '../../lib/exercises/mastery-evidence';
 import { chapters, chapterHref } from '../../lib/chapters';
 import Tex from '../../components/Tex';
 import {
@@ -44,6 +46,7 @@ if (!unavailable && !user)
     303,
   );
 let progress: Progress | null = null;
+let evidence: ReturnType<typeof masteryEvidence> | null = null;
 let aidedAttempts = 0;
 let reading: ReadingCompletion[] = [];
 let resume: StudyResume | null = null;
@@ -57,6 +60,7 @@ if (auth && user && !unavailable) {
     reading = completed;
     resume = studyResume(reading, rows, exerciseBank);
     progress = summarise(rows, exerciseBank, 20, exerciseArchive);
+    evidence = masteryEvidence(rows, exerciseBank, user.id);
     aidedAttempts = rows.filter((row) => row.hintUsed).length;
   } catch {
     unavailable = true;
@@ -133,7 +137,7 @@ const recent = progress?.history.slice(0, 3) ?? [];
       </div>
     </section>
 
-    {unavailable || !progress || !totals ? (
+    {unavailable || !progress || !totals || !evidence ? (
       <p role="alert" class="progress-alert">
         {text.unavailable}
         <a href={`/${locale}/progress/`}>{text.reload}</a>
@@ -192,6 +196,15 @@ const recent = progress?.history.slice(0, 3) ?? [];
             <dd class="progress-caption">{text.masteryCaption}</dd>
           </div>
         </dl>
+
+        <MasteryEvidencePanel
+          locale={locale}
+          evidence={evidence}
+          readingCount={reading.length}
+          readingTotal={lessonTitles.size}
+          attempted={totals.attempted}
+          exerciseTotal={totals.total}
+        />
 
         <section class="progress-detail" aria-labelledby="reading-history">
           <h2 id="reading-history">
