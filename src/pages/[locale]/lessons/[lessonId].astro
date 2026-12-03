@@ -3,6 +3,7 @@ import { workshopCopy } from '../../../lib/logic-workshop/copy';
 import { getCollection, render } from 'astro:content';
 import LessonCompletion from '../../../components/LessonCompletion.astro';
 import Chapter4Ninja from '../../../components/Chapter4Ninja.astro';
+import WrittenProofReview from '../../../components/WrittenProofReview.astro';
 import { completionCopy } from '../../../lib/completion-copy';
 import Base from '../../../layouts/Base.astro';
 import ReadingNotice from '../../../components/ReadingNotice.astro';
@@ -247,6 +248,7 @@ const geometryVariant =
           </a>
         </p>
       )}
+      <WrittenProofReview locale={locale} lessonId={lesson.data.lessonId} />
       <p class="content-provenance">
         {lesson.data.status === 'pilot' ? text.review : text.reviewExtended} ·
         Version {lesson.data.version}
