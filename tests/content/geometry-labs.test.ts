@@ -214,6 +214,7 @@ test('quantization has an explicit tie rule, bounded error and a many-to-one inv
   const { roundPixel, quantizePoint } =
     await import('../../src/lib/geometry-labs.ts');
   for (const [x, expected] of [
+    [0.5 - Number.EPSILON / 4, 0],
     [0.5, 1],
     [-0.5, 0],
     [-1.5, -1],

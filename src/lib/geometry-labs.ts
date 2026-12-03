@@ -185,7 +185,7 @@ export function triangleTest(vertices: [Point, Point, Point], point: Point) {
   };
 }
 /** Nearest integer, with all halfway ties toward the greater integer (also below zero). */
-export const roundPixel = (value: number) => Math.floor(value + 0.5);
+export const roundPixel = (value: number) => Math.round(value) + 0; // Normalize −0 to index 0.
 export function quantizePoint(point: Point, sx: number, sy: number) {
   if (![point.x, point.y].every(Number.isFinite)) return null;
   const screen = toScreen(point, sx, sy, 4, 4);

@@ -249,3 +249,64 @@ test('all four additional islands are readable without JavaScript', async ({
   }
   await context.close();
 });
+
+for (const locale of ['fr', 'en'] as const) {
+  test(`${locale}: L32 visibility and precision mini-labs update from the keyboard`, async ({
+    page,
+  }) => {
+    const fr = locale === 'fr';
+    await page.goto(`/${locale}/lessons/L32/`);
+
+    const edge = page.getByRole('region', {
+      name: fr ? 'La frontière de l’écran' : 'The edge of the screen',
+    });
+    await edge.scrollIntoViewIfNeeded();
+    const edgeResult = edge.getByRole('status');
+    await expect(edgeResult).toContainText(fr ? '8,2 → 8' : '8.2 → 8');
+    await expect(edgeResult).toContainText(fr ? 'Pixel valide' : 'Valid pixel');
+
+    await edge.getByRole('spinbutton').fill('8.4');
+    await edge.getByRole('slider').press('ArrowRight');
+    await expect(edgeResult).toContainText(fr ? '8,5 → 9' : '8.5 → 9');
+    await expect(edgeResult).toContainText(
+      fr ? 'Pixel hors écran' : 'Pixel outside the screen',
+    );
+    await edge.getByRole('spinbutton').fill('-0.3');
+    await expect(edgeResult).toContainText(fr ? '-0,3 → 0' : '-0.3 → 0');
+    await expect(edgeResult).toContainText(fr ? 'Pixel valide' : 'Valid pixel');
+    await edge.getByRole('spinbutton').fill('-0.8');
+    await expect(edgeResult).toContainText(fr ? '-0,8 → -1' : '-0.8 → -1');
+    await expect(edgeResult).toContainText(
+      fr ? 'Pixel hors écran' : 'Pixel outside the screen',
+    );
+
+    const scale = page.getByRole('region', {
+      name: fr ? 'Échelle et précision' : 'Scale and precision',
+    });
+    await scale.scrollIntoViewIfNeeded();
+    const bound = scale.getByRole('status');
+    await expect(bound).toContainText(fr ? '0,009091' : '0.009091');
+    await scale.getByRole('spinbutton').fill('110');
+    await expect(bound).toContainText(fr ? '0,004545' : '0.004545');
+    await scale.getByRole('spinbutton').fill('0');
+    await expect(scale.getByRole('spinbutton')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    await expect(bound).toContainText(fr ? '0,004545' : '0.004545');
+
+    for (const number of [11, 12]) {
+      const summary = page.getByText(
+        fr
+          ? `Afficher la correction de l’exercice ${number}`
+          : `Show the worked solution for Exercise ${number}`,
+        { exact: true },
+      );
+      const solution = page.locator('details').filter({ has: summary });
+      await expect(solution).not.toHaveAttribute('open', '');
+      await summary.click();
+      await expect(solution.locator('li')).toHaveCount(4);
+      await expect(solution.locator('li').last()).toBeVisible();
+    }
+  });
+}
