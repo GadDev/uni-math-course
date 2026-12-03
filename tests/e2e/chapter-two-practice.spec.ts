@@ -2,6 +2,13 @@ import { test, expect, type BrowserContext } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const app = 'http://127.0.0.1:4321';
 const fixture = 'http://127.0.0.1:54329';
+const activityCounts: Partial<Record<number, number>> = {
+  29: 1,
+  30: 3,
+  32: 4,
+  35: 1,
+  36: 1,
+};
 async function identify(context: BrowserContext) {
   const issued = await (
     await context.request.post(fixture + '/__fixture/session', { data: {} })
@@ -69,18 +76,7 @@ for (const locale of ['fr', 'en']) {
         );
         await expect(page.locator('.katex-error')).toHaveCount(0);
         await expect(page.locator('.katex-mathml math').first()).toBeAttached();
-        const activityCount =
-          number <= 27
-            ? 2
-            : number === 30
-              ? 3
-              : number <= 34
-                ? number === 29
-                  ? 1
-                  : 2
-                : number === 35 || number === 36
-                  ? 1
-                  : 0;
+        const activityCount = activityCounts[number] ?? 2;
         await expect(page.locator('astro-island')).toHaveCount(activityCount);
         if (number === 35) {
           await expect(
