@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import katex from 'katex';
-import { bank, legacyBank } from '../../src/lib/final-exam/bank.ts';
+import { bank, legacyBank, v2Bank } from '../../src/lib/final-exam/bank.ts';
 import {
   grade,
   projectPaper,
@@ -41,14 +41,15 @@ const perfect = (ids: string[]): Responses =>
       ];
     }),
   );
-test('200 complete original items cover all blueprint slots; keys, rubrics, links and mathematics render', () => {
-  assert.equal(bank.length, 200);
-  assert.equal(new Set(bank.map((q) => q.id)).size, 200);
-  assert.equal(new Set(bank.map((q) => q.family)).size, 200);
-  assert.equal(new Set(bank.map((q) => q.prompt)).size, 200);
+test('212 complete original items cover all blueprint slots; keys, rubrics, links and mathematics render', () => {
+  assert.equal(bank.length, 212);
+  assert.equal(new Set(bank.map((q) => q.id)).size, 212);
+  assert.equal(new Set(bank.map((q) => q.family)).size, 212);
+  assert.equal(new Set(bank.map((q) => q.prompt)).size, 212);
   for (const slot of blueprint) {
     const pool = bank.filter((q) => q.slot === slot.slot);
-    assert.equal(pool.length, 10);
+    assert.ok(pool.length >= 10);
+    assert.equal(v2Bank.filter((q) => q.slot === slot.slot).length, 10);
     for (const q of pool) {
       assert.equal(q.topic, slot.topic);
       assert.equal(q.marks, slot.marks);
@@ -109,7 +110,7 @@ test('200 complete original items cover all blueprint slots; keys, rubrics, link
     walk(q);
   }
 });
-test('ten attempts exhaust the 200-item bank without repeats; later attempts preserve coverage', () => {
+test('ten attempts avoid repeats; uneven pools retain unseen alternatives', () => {
   let history: History = [];
   const seen = new Set<string>();
   for (let i = 0; i < 10; i++) {
@@ -132,9 +133,13 @@ test('ten attempts exhaust the 200-item bank without repeats; later attempts pre
     again.map((q) => q.slot),
     blueprint.map((b) => b.slot),
   );
-  assert.ok(
-    again.every((q) => history.find((h) => h.id === q.id)!.seen === 1000),
-  );
+  for (const q of again) {
+    const unseen = bank.some(
+      (item) => item.slot === q.slot && !seen.has(item.id),
+    );
+    assert.equal(seen.has(q.id), !unseen);
+    if (!unseen) assert.equal(history.find((h) => h.id === q.id)!.seen, 1000);
+  }
 });
 test('family recency outranks unseen numerical siblings and malformed empty slots fail closed', () => {
   const source = structuredClone(bank);
@@ -210,7 +215,7 @@ test('paper and response contracts reject substitutions, duplicates, extra field
   assert.equal(parseResponses(paper, { foreign: ['a'] }), null);
   assert.equal(parseHistory([{ id: 'x', seen: Infinity }]), null);
   assert.equal(
-    parseHistory(Array.from({ length: 201 }, () => ({ id: 'x', seen: 1000 }))),
+    parseHistory(Array.from({ length: 213 }, () => ({ id: 'x', seen: 1000 }))),
     null,
   );
   const numeric = paper.questions.find((q) => q.type === 'numeric')!;
@@ -386,7 +391,7 @@ test('final routes use existing private auth/no-store policy and preserve the lo
     '/fr/training-exams/final/',
   );
   assert.equal(authRoute('/api/training-exams/final/other/'), false);
-  assert.equal(BANK_VERSION, 2);
+  assert.equal(BANK_VERSION, 3);
   assert.equal(Object.keys(topics).length, 6);
 });
 
@@ -617,4 +622,72 @@ test('advanced numerical keys agree with independent computation and LZW traces 
   assert.equal(decode([1, 2, 3, 3, 2]).text, 'ABABABB');
   assert.equal(decode([2, 3, 4]).text, 'BBBBBB');
   assert.throws(() => decode([2, 3, 5]));
+});
+
+test('v3 extends immutable v2 and directly maps every published lesson', () => {
+  assert.deepEqual(bank.slice(0, 200), v2Bank);
+  assert.deepEqual(
+    [...new Set(bank.map((q) => q.lessonId))].sort(),
+    Array.from({ length: 57 }, (_, i) => 'L' + String(i + 1).padStart(2, '0')),
+  );
+  const previous = projectPaper(selectQuestions([], 1, v2Bank, 2), 1, 1000, 2);
+  assert.ok(validStoredPaper(previous));
+  assert.deepEqual(
+    reconstruct(previous.ids, previous.seed, previous.startedAt, 2),
+    previous,
+  );
+  assert.equal(grade(previous, perfect(previous.ids)).automaticMaximum, 30);
+  assert.equal(grade(previous, perfect(previous.ids)).manualMaximum, 38);
+  const added = bank.find((q) => q.family === 'assertions-classer')!;
+  const current = projectPaper(
+    [added, ...selectQuestions([], 1).slice(1)],
+    1,
+    1000,
+  );
+  assert.ok(reconstruct(current.ids, current.seed, current.startedAt, 3));
+  assert.equal(reconstruct(current.ids, current.seed, current.startedAt, 2), null);
+  const history: History = v2Bank.map((q) => ({ id: q.id, seen: 1000 }));
+  const next = selectQuestions(history, 7);
+  for (const slot of ['logique-1', 'logique-3', 'droites-2', 'information-2'])
+    assert.ok(!v2Bank.some((q) => q.id === next.find((q) => q.slot === slot)!.id));
+});
+
+test('new worked examples agree with independent finite computations', () => {
+  const values = Array.from({ length: 8 }, (_, n) => n);
+  const a = values.filter((n) => n % 2 === 0);
+  const b = values.filter((n) => n * n < 10);
+  assert.deepEqual(a, [0, 2, 4, 6]);
+  assert.deepEqual(b, [0, 1, 2, 3]);
+  assert.deepEqual(
+    values.filter((n) => !a.includes(n) && !b.includes(n)),
+    [5, 7],
+  );
+  for (const x of [false, true])
+    for (const y of [false, true])
+      for (const z of [false, true]) {
+        const f = (!x && y && !z) || (!x && y && z) || (x && y && z);
+        assert.equal(f, y && (!x || z));
+        assert.equal(f, !(!y || !(!x || z)));
+      }
+  let y = 0;
+  const decisions = [];
+  const pixels = [[0, 0]];
+  for (let x = 0; x < 4; x++) {
+    const d = 4 * (x + 1) - 4 * (2 * y + 1);
+    decisions.push(d);
+    if (d > 0) y++;
+    pixels.push([x + 1, y]);
+  }
+  assert.deepEqual(decisions, [0, 4, 0, 4]);
+  assert.deepEqual(pixels, [[0, 0], [1, 0], [2, 1], [3, 1], [4, 2]]);
+  const points = [[0, 0], [1, 3], [2, 0]] as const;
+  const losses = [(_x: number) => 1, (x: number) => x].map((predict) =>
+    points.reduce((sum, [x, observed]) => sum + (observed - predict(x)) ** 2, 0),
+  );
+  assert.deepEqual(losses, [6, 8]);
+  const probability = bank.find((q) => q.family === 'probabilite-source-validation')!;
+  assert.equal(probability.type, 'single');
+  if (probability.type !== 'single') assert.fail();
+  assert.deepEqual(probability.answer, ['a']);
+  assert.ok(Math.abs(9 / 18 + 6 / 18 + 3 / 18 - 1) < 1e-12);
 });

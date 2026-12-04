@@ -7,9 +7,10 @@ import {
 import { readFileSync } from 'node:fs';
 import type { Paper, Question } from '../../src/lib/final-exam/types';
 const origin = 'http://127.0.0.1:4321';
-const bank = JSON.parse(
-  readFileSync('exercises/final-exam/v2.json', 'utf8'),
-) as Question[];
+const bank = [
+  ...JSON.parse(readFileSync('exercises/final-exam/v2.json', 'utf8')),
+  ...JSON.parse(readFileSync('exercises/final-exam/v3-additions.json', 'utf8')),
+] as Question[];
 async function session(request: APIRequestContext, context?: BrowserContext) {
   const fixture = await (
     await request.post('http://127.0.0.1:54329/__fixture/session', { data: {} })
@@ -50,7 +51,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   };
   const start = {
     action: 'start',
-    version: 2,
+    version: 3,
     expectedLearnerId: f.session.user.id,
     history: [],
   };
@@ -89,7 +90,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   );
   const grading = {
     action: 'grade',
-    version: 2,
+    version: 3,
     expectedLearnerId: f.session.user.id,
     ids: paper.ids,
     seed: paper.seed,
@@ -101,9 +102,22 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   const marked = await result.json();
   expect(marked.automatic).toBe(30);
   expect(marked.manualMaximum).toBe(38);
-  const legacyIds = paper.ids.slice(0, 18);
+  // Reconstruct an archived paper using v1 IDs for every legacy slot.
+  const legacyIds = paper.questions.slice(0, 18).map((q) =>
+    bank.find((item) => item.slot === q.slot && item.id.endsWith('-01'))!.id,
+  );
   const legacyResponses = Object.fromEntries(
-    legacyIds.map((id) => [id, responses[id]]),
+    legacyIds.map((id) => {
+      const q = bank.find((q) => q.id === id)!;
+      return [
+        id,
+        q.type === 'written'
+          ? 'Sur papier'
+          : q.type === 'numeric'
+            ? Object.fromEntries(q.fields.map((f) => [f.id, f.answer]))
+            : q.answer,
+      ];
+    }),
   );
   const legacy = await post({
     ...grading,
@@ -124,6 +138,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
     409,
   );
   expect((await post({ ...start, version: 1 })).status()).toBe(409);
+  expect((await post({ ...start, version: 2 })).status()).toBe(409);
   expect(
     (await post({ ...grading, ids: [...paper.ids].reverse() })).status(),
   ).toBe(400);
@@ -151,6 +166,8 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
   await page.getByRole('link', { name: 'Préparer l’examen final →' }).click();
   await expect(page.locator('.exam-coverage-note')).toContainText('L50 à L57');
   await expect(page.locator('.exam-coverage-note')).toContainText('LZW');
+  await expect(page.locator('.exam-preparation')).toContainText('L01–L57');
+  await expect(page.locator('.exam-preparation')).toContainText('212 questions');
   await expect(page.locator('.exam-study-modes')).toContainText(
     'En conditions d’examen — documents autorisés',
   );

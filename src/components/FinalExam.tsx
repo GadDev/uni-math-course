@@ -10,6 +10,7 @@ import {
 } from '../lib/final-exam/responses';
 import {
   BANK_VERSION,
+  BANK_SIZE,
   DURATION_MS,
   topics,
   type History,
@@ -336,6 +337,8 @@ export default function FinalExam({ learner }: { learner: string }) {
           </>
         ) : (
           <>
+            {paper?.version === 2 &&
+              'Sujet archivé v2 : 200 questions dans la banque. '}
             La banque couvre les bases du codage, Huffman, l’entropie et
             <a href="/fr/lessons/L50/"> L50 à L57</a> (arbres de questions,
             Kraft–McMillan, Gibbs, preuve de la borne, blocs de Shannon et LZW).
@@ -364,9 +367,17 @@ export default function FinalExam({ learner }: { learner: string }) {
           <h2>Préparer le sujet</h2>
           <StudyModes locale="fr" />
           <p>
+            La banque v3 comporte des questions rattachées à chacune des leçons
+            L01–L57. Un sujet ne teste pas toutes les leçons ni tous les objectifs.
+            Pour les ensembles, la rastérisation et les preuves, alternez les
+            sujets et les exercices ciblés des leçons. Le sujet dédié au{' '}
+            <a href="/fr/training-exams/C04/">chapitre 4</a> rassemble les thèmes
+            avancés, dont LZW, dans un seul entraînement.
+          </p>
+          <p>
             135 minutes : 122 minutes de travail estimé et 13 minutes de
             relecture. Le sujet contient 20 questions, choisies dans une banque
-            de 200 questions originales.
+            de {BANK_SIZE} questions originales.
           </p>
           <ul>
             {Object.entries(topics).map(([id, label]) => (
@@ -421,8 +432,11 @@ export default function FinalExam({ learner }: { learner: string }) {
           </p>
           <p>
             Les questions et familles les moins récemment vues sont
-            privilégiées. Après épuisement des alternatives, certaines questions
-            reviennent. Un sujet équilibré est conservé à chaque essai.
+            privilégiées. Les dix premiers sujets sans historique préalable
+            peuvent éviter toute répétition si l’historique est conservé.
+            Ensuite, certains créneaux épuisent leurs alternatives avant les
+            autres : certaines questions reviennent malgré des alternatives
+            encore inédites ailleurs. Le sujet conserve le même barème.
           </p>
           <p className="status">
             Vérification mathématique par l’auteur; aucune validation
