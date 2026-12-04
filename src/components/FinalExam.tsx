@@ -331,8 +331,8 @@ export default function FinalExam({ learner }: { learner: string }) {
       <p className="exam-coverage-note">
         {paper?.version === 1 ? (
           <>
-            Sujet archivé v1 : information et codage limité à L43–L49. Vous
-            pouvez terminer ce sujet avec son barème et sa durée d’origine.
+            Sujet archivé v1 : L43 à L49 seulement en information et codage.
+            Vous pouvez terminer ce sujet avec son barème et sa durée d’origine.
           </>
         ) : (
           <>
@@ -807,8 +807,8 @@ export default function FinalExam({ learner }: { learner: string }) {
           {result && (
             <div className="exam-finish">
               <p>
-                Le prochain sujet conserve le barème et privilégie les
-                questions les moins récemment vues.
+                Le prochain sujet conserve le barème et privilégie les questions
+                les moins récemment vues.
               </p>
               <button
                 disabled={busy || unavailable}

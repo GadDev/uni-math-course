@@ -137,7 +137,10 @@ test('ten attempts avoid repeats; later attempts preserve coverage', () => {
     const pool = bank.filter((item) => item.slot === q.slot);
     const unseen = pool.some((item) => !seen.has(item.id));
     assert.equal(seen.has(q.id), !unseen);
-    if (!unseen) assert.equal(history.find((h) => h.id === q.id)!.seen, 1000);
+    if (!unseen) {
+      const previous = history.find((h) => h.id === q.id)!;
+      assert.equal(previous.seen, 1000);
+    }
   }
 });
 test('family recency outranks unseen numerical siblings and malformed empty slots fail closed', () => {
@@ -644,7 +647,8 @@ test('v3 preserves v2 and covers every lesson', () => {
   assert.equal(next.filter((q) => added.has(q.id)).length, 4);
   const paper = projectPaper(next, 7, 1000);
   assert.ok(reconstruct(paper.ids, paper.seed, paper.startedAt, 3));
-  assert.equal(reconstruct(paper.ids, paper.seed, paper.startedAt, 2), null);
+  const wrongVersion = reconstruct(paper.ids, paper.seed, paper.startedAt, 2);
+  assert.equal(wrongVersion, null);
 });
 
 test('seventeen papers rotate and grade the whole bank', () => {
@@ -662,7 +666,8 @@ test('seventeen papers rotate and grade the whole bank', () => {
     for (const q of questions) seen.set(q.id, 1000 + i);
   }
   assert.equal(seen.size, 212);
-  assert.ok(parseHistory([...seen].map(([id, seen]) => ({ id, seen }))));
+  const history = [...seen].map(([id, seen]) => ({ id, seen }));
+  assert.ok(parseHistory(history));
 });
 
 test('new finite examples agree with independent calculations', () => {
@@ -671,15 +676,18 @@ test('new finite examples agree with independent calculations', () => {
   const b = values.filter((n) => n * n < 10);
   assert.deepEqual(a, [0, 2, 4, 6]);
   assert.deepEqual(b, [0, 1, 2, 3]);
-  const complement = values.filter((n) => !a.includes(n) && !b.includes(n));
+  const inUnion = (n: number) => a.includes(n) || b.includes(n);
+  const complement = values.filter((n) => !inUnion(n));
   assert.deepEqual(complement, [5, 7]);
-  for (const x of [false, true])
-    for (const y of [false, true])
+  for (const x of [false, true]) {
+    for (const y of [false, true]) {
       for (const z of [false, true]) {
         const f = (!x && y && !z) || (!x && y && z) || (x && y && z);
         assert.equal(f, y && (!x || z));
         assert.equal(f, !(!y || !(!x || z)));
       }
+    }
+  }
   let y = 0;
   const decisions = [];
   const pixels = [[0, 0]];
@@ -690,21 +698,11 @@ test('new finite examples agree with independent calculations', () => {
     pixels.push([x + 1, y]);
   }
   assert.deepEqual(decisions, [0, 4, 0, 4]);
-  const expected = [
-    [0, 0],
-    [1, 0],
-    [2, 1],
-    [3, 1],
-    [4, 2],
-  ];
-  assert.deepEqual(pixels, expected);
-  const points = [
-    [0, 0],
-    [1, 3],
-    [2, 0],
-  ];
+  assert.deepEqual(pixels.map((p) => p[0]), [0, 1, 2, 3, 4]);
+  assert.deepEqual(pixels.map((p) => p[1]), [0, 0, 1, 1, 2]);
+  const ys = [0, 3, 0];
   const loss = (f: (x: number) => number) => {
-    return points.reduce((s, [x, y]) => s + (y! - f(x!)) ** 2, 0);
+    return ys.reduce((s, y, x) => s + (y - f(x)) ** 2, 0);
   };
   assert.equal(loss(() => 1), 6);
   assert.equal(loss((x) => x), 8);
