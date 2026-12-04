@@ -332,8 +332,8 @@ export default function FinalExam({ learner }: { learner: string }) {
       <p className="exam-coverage-note">
         {paper?.version === 1 ? (
           <>
-            Sujet archivé v1 : L43 à L49 seulement. Vous pouvez terminer ce
-            sujet avec son barème et sa durée d’origine.
+            Sujet archivé v1 : information et codage limité à L43–L49. Vous
+            pouvez terminer ce sujet avec son barème et sa durée d’origine.
           </>
         ) : (
           <>
@@ -367,12 +367,13 @@ export default function FinalExam({ learner }: { learner: string }) {
           <h2>Préparer le sujet</h2>
           <StudyModes locale="fr" />
           <p>
-            La banque v3 comporte des questions rattachées à chacune des leçons
-            L01–L57. Un sujet ne teste pas toutes les leçons ni tous les objectifs.
-            Pour les ensembles, la rastérisation et les preuves, alternez les
-            sujets et les exercices ciblés des leçons. Le sujet dédié au{' '}
-            <a href="/fr/training-exams/C04/">chapitre 4</a> rassemble les thèmes
-            avancés, dont LZW, dans un seul entraînement.
+            La banque v3 couvre les leçons L01–L57. Un sujet ne teste pas toutes
+            les leçons ni tous les objectifs. Alternez sujets et exercices
+            ciblés.
+          </p>
+          <p>
+            <a href="/fr/training-exams/C04/">Examen blanc du chapitre 4</a> :
+            entraînez-vous sur les thèmes avancés, dont LZW.
           </p>
           <p>
             135 minutes : 122 minutes de travail estimé et 13 minutes de

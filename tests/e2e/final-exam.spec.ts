@@ -11,6 +11,21 @@ const bank = [
   ...JSON.parse(readFileSync('exercises/final-exam/v2.json', 'utf8')),
   ...JSON.parse(readFileSync('exercises/final-exam/v3-additions.json', 'utf8')),
 ] as Question[];
+function correctResponses(ids: string[]) {
+  return Object.fromEntries(
+    ids.map((id) => {
+      const q = bank.find((q) => q.id === id)!;
+      return [
+        id,
+        q.type === 'written'
+          ? 'Sur papier'
+          : q.type === 'numeric'
+            ? Object.fromEntries(q.fields.map((f) => [f.id, f.answer]))
+            : q.answer,
+      ];
+    }),
+  );
+}
 async function session(request: APIRequestContext, context?: BrowserContext) {
   const fixture = await (
     await request.post('http://127.0.0.1:54329/__fixture/session', { data: {} })
@@ -75,19 +90,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
     'verification',
   ])
     expect(serialized).not.toContain(`"${key}"`);
-  const responses = Object.fromEntries(
-    paper.ids.map((id) => {
-      const q = bank.find((q) => q.id === id)!;
-      return [
-        id,
-        q.type === 'written'
-          ? 'Sur papier'
-          : q.type === 'numeric'
-            ? Object.fromEntries(q.fields.map((f) => [f.id, f.answer]))
-            : q.answer,
-      ];
-    }),
-  );
+  const responses = correctResponses(paper.ids);
   const grading = {
     action: 'grade',
     version: 3,
@@ -102,23 +105,14 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   const marked = await result.json();
   expect(marked.automatic).toBe(30);
   expect(marked.manualMaximum).toBe(38);
-  // Reconstruct an archived paper using v1 IDs for every legacy slot.
-  const legacyIds = paper.questions.slice(0, 18).map((q) =>
-    bank.find((item) => item.slot === q.slot && item.id.endsWith('-01'))!.id,
-  );
-  const legacyResponses = Object.fromEntries(
-    legacyIds.map((id) => {
-      const q = bank.find((q) => q.id === id)!;
-      return [
-        id,
-        q.type === 'written'
-          ? 'Sur papier'
-          : q.type === 'numeric'
-            ? Object.fromEntries(q.fields.map((f) => [f.id, f.answer]))
-            : q.answer,
-      ];
-    }),
-  );
+  // Archives use their original slot IDs, not the current v3 alternatives.
+  const archivedIds = paper.questions.map((q) => {
+    return bank.find(
+      (item) => item.slot === q.slot && item.id.endsWith('-01'),
+    )!.id;
+  });
+  const legacyIds = archivedIds.slice(0, 18);
+  const legacyResponses = correctResponses(legacyIds);
   const legacy = await post({
     ...grading,
     version: 1,
@@ -132,22 +126,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
     automaticMaximum: 27,
     manualMaximum: 33,
   });
-  const archivedIds = paper.questions.map((q) =>
-    bank.find((item) => item.slot === q.slot && item.id.endsWith('-01'))!.id,
-  );
-  const archivedResponses = Object.fromEntries(
-    archivedIds.map((id) => {
-      const q = bank.find((q) => q.id === id)!;
-      return [
-        id,
-        q.type === 'written'
-          ? 'Sur papier'
-          : q.type === 'numeric'
-            ? Object.fromEntries(q.fields.map((f) => [f.id, f.answer]))
-            : q.answer,
-      ];
-    }),
-  );
+  const archivedResponses = correctResponses(archivedIds);
   const archived = await post({
     ...grading,
     version: 2,
@@ -168,6 +147,30 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   );
   expect((await post({ ...start, version: 1 })).status()).toBe(409);
   expect((await post({ ...start, version: 2 })).status()).toBe(409);
+  const history = bank.slice(0, 200).map((q) => ({
+    id: q.id,
+    seen: Date.now() - 1000,
+  }));
+  const rotation = await post({ ...start, history });
+  expect(rotation.status()).toBe(200);
+  const fresh = (await rotation.json()) as Paper;
+  expect(fresh.version).toBe(3);
+  const newIds = bank.slice(200).map((q) => q.id);
+  expect(fresh.ids.filter((id) => newIds.includes(id))).toHaveLength(4);
+  const freshResult = await post({
+    ...grading,
+    ids: fresh.ids,
+    seed: fresh.seed,
+    startedAt: fresh.startedAt,
+    responses: correctResponses(fresh.ids),
+  });
+  expect(freshResult.status()).toBe(200);
+  expect(await freshResult.json()).toMatchObject({
+    version: 3,
+    automatic: 30,
+    automaticMaximum: 30,
+    manualMaximum: 38,
+  });
   expect(
     (await post({ ...grading, ids: [...paper.ids].reverse() })).status(),
   ).toBe(400);

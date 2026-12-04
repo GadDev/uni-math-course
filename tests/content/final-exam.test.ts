@@ -628,10 +628,7 @@ test('v3 extends immutable v2 and directly maps every published lesson', () => {
   assert.deepEqual(bank.slice(0, 200), v2Bank);
   assert.deepEqual(
     [...new Set(bank.map((q) => q.lessonId))].sort(),
-    Array.from(
-      { length: 57 },
-      (_, i) => 'L' + String(i + 1).padStart(2, '0'),
-    ),
+    Array.from({ length: 57 }, (_, i) => 'L' + String(i + 1).padStart(2, '0')),
   );
   const previous = projectPaper(selectQuestions([], 1, v2Bank, 2), 1, 1000, 2);
   assert.ok(validStoredPaper(previous));
@@ -648,7 +645,10 @@ test('v3 extends immutable v2 and directly maps every published lesson', () => {
     1000,
   );
   assert.ok(reconstruct(current.ids, current.seed, current.startedAt, 3));
-  assert.equal(reconstruct(current.ids, current.seed, current.startedAt, 2), null);
+  assert.equal(
+    reconstruct(current.ids, current.seed, current.startedAt, 2),
+    null,
+  );
   const history: History = v2Bank.map((q) => ({ id: q.id, seen: 1000 }));
   const next = selectQuestions(history, 7);
   for (const slot of ['logique-1', 'logique-3', 'droites-2', 'information-2']) {
@@ -659,13 +659,23 @@ test('v3 extends immutable v2 and directly maps every published lesson', () => {
   // The largest slot has 17 alternatives; complete history exposes every
   // item by the seventeenth paper, with repeats only in exhausted slots.
   const seen = new Set<string>();
-  const fresh: History = [];
+  const fresh = new Map<string, number>();
   for (let i = 0; i < 17; i++) {
-    for (const q of selectQuestions(fresh, i + 1)) {
+    const history = [...fresh].map(([id, seen]) => ({ id, seen }));
+    assert.ok(parseHistory(history));
+    const questions = selectQuestions(history, i + 1);
+    const paper = projectPaper(questions, i + 1, 1000);
+    const restored = reconstruct(paper.ids, paper.seed, paper.startedAt);
+    assert.deepEqual(restored, paper);
+    const result = grade(paper, perfect(paper.ids));
+    assert.equal(result.automatic, 30);
+    assert.equal(result.manualMaximum, 38);
+    for (const q of questions) {
       seen.add(q.id);
-      fresh.push({ id: q.id, seen: 1000 + i });
+      fresh.set(q.id, 1000 + i);
     }
   }
+  assert.equal(fresh.size, 212);
   assert.equal(seen.size, 212);
 });
 
@@ -705,7 +715,10 @@ test('new worked examples agree with independent finite computations', () => {
   ]);
   const points = [[0, 0], [1, 3], [2, 0]] as const;
   const losses = [(_x: number) => 1, (x: number) => x].map((predict) =>
-    points.reduce((sum, [x, observed]) => sum + (observed - predict(x)) ** 2, 0),
+    points.reduce(
+      (sum, [x, observed]) => sum + (observed - predict(x)) ** 2,
+      0,
+    ),
   );
   assert.deepEqual(losses, [6, 8]);
   const probability = bank.find(
