@@ -628,7 +628,10 @@ test('v3 extends immutable v2 and directly maps every published lesson', () => {
   assert.deepEqual(bank.slice(0, 200), v2Bank);
   assert.deepEqual(
     [...new Set(bank.map((q) => q.lessonId))].sort(),
-    Array.from({ length: 57 }, (_, i) => 'L' + String(i + 1).padStart(2, '0')),
+    Array.from(
+      { length: 57 },
+      (_, i) => 'L' + String(i + 1).padStart(2, '0'),
+    ),
   );
   const previous = projectPaper(selectQuestions([], 1, v2Bank, 2), 1, 1000, 2);
   assert.ok(validStoredPaper(previous));
@@ -648,8 +651,22 @@ test('v3 extends immutable v2 and directly maps every published lesson', () => {
   assert.equal(reconstruct(current.ids, current.seed, current.startedAt, 2), null);
   const history: History = v2Bank.map((q) => ({ id: q.id, seen: 1000 }));
   const next = selectQuestions(history, 7);
-  for (const slot of ['logique-1', 'logique-3', 'droites-2', 'information-2'])
-    assert.ok(!v2Bank.some((q) => q.id === next.find((q) => q.slot === slot)!.id));
+  for (const slot of ['logique-1', 'logique-3', 'droites-2', 'information-2']) {
+    assert.ok(
+      !v2Bank.some((q) => q.id === next.find((q) => q.slot === slot)!.id),
+    );
+  }
+  // The largest slot has 17 alternatives; complete history exposes every
+  // item by the seventeenth paper, with repeats only in exhausted slots.
+  const seen = new Set<string>();
+  const fresh: History = [];
+  for (let i = 0; i < 17; i++) {
+    for (const q of selectQuestions(fresh, i + 1)) {
+      seen.add(q.id);
+      fresh.push({ id: q.id, seen: 1000 + i });
+    }
+  }
+  assert.equal(seen.size, 212);
 });
 
 test('new worked examples agree with independent finite computations', () => {
@@ -679,13 +696,21 @@ test('new worked examples agree with independent finite computations', () => {
     pixels.push([x + 1, y]);
   }
   assert.deepEqual(decisions, [0, 4, 0, 4]);
-  assert.deepEqual(pixels, [[0, 0], [1, 0], [2, 1], [3, 1], [4, 2]]);
+  assert.deepEqual(pixels, [
+    [0, 0],
+    [1, 0],
+    [2, 1],
+    [3, 1],
+    [4, 2],
+  ]);
   const points = [[0, 0], [1, 3], [2, 0]] as const;
   const losses = [(_x: number) => 1, (x: number) => x].map((predict) =>
     points.reduce((sum, [x, observed]) => sum + (observed - predict(x)) ** 2, 0),
   );
   assert.deepEqual(losses, [6, 8]);
-  const probability = bank.find((q) => q.family === 'probabilite-source-validation')!;
+  const probability = bank.find(
+    (q) => q.family === 'probabilite-source-validation',
+  )!;
   assert.equal(probability.type, 'single');
   if (probability.type !== 'single') assert.fail();
   assert.deepEqual(probability.answer, ['a']);

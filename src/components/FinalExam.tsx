@@ -815,8 +815,8 @@ export default function FinalExam({ learner }: { learner: string }) {
           {result && (
             <div className="exam-finish">
               <p>
-                Le prochain sujet conserve les compétences et privilégie les
-                questions les moins récemment vues.
+                Le prochain sujet conserve le barème et les grands thèmes,
+                et privilégie les questions les moins récemment vues.
               </p>
               <button
                 disabled={busy || unavailable}

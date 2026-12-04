@@ -132,6 +132,35 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
     automaticMaximum: 27,
     manualMaximum: 33,
   });
+  const archivedIds = paper.questions.map((q) =>
+    bank.find((item) => item.slot === q.slot && item.id.endsWith('-01'))!.id,
+  );
+  const archivedResponses = Object.fromEntries(
+    archivedIds.map((id) => {
+      const q = bank.find((q) => q.id === id)!;
+      return [
+        id,
+        q.type === 'written'
+          ? 'Sur papier'
+          : q.type === 'numeric'
+            ? Object.fromEntries(q.fields.map((f) => [f.id, f.answer]))
+            : q.answer,
+      ];
+    }),
+  );
+  const archived = await post({
+    ...grading,
+    version: 2,
+    ids: archivedIds,
+    responses: archivedResponses,
+  });
+  expect(archived.status()).toBe(200);
+  expect(await archived.json()).toMatchObject({
+    version: 2,
+    automatic: 30,
+    automaticMaximum: 30,
+    manualMaximum: 38,
+  });
   expect((await post({ ...grading, version: 1 })).status()).toBe(400);
   expect((await post(start, 'https://outside.example')).status()).toBe(403);
   expect((await post({ ...start, expectedLearnerId: 'other' })).status()).toBe(
