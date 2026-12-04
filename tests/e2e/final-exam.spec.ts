@@ -105,12 +105,7 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
   const marked = await result.json();
   expect(marked.automatic).toBe(30);
   expect(marked.manualMaximum).toBe(38);
-  // Archives use their original slot IDs, not the current v3 alternatives.
-  const archivedIds = paper.questions.map((q) => {
-    return bank.find(
-      (item) => item.slot === q.slot && item.id.endsWith('-01'),
-    )!.id;
-  });
+  const archivedIds = paper.questions.map((q) => `FINAL-${q.slot}-01`);
   const legacyIds = archivedIds.slice(0, 18);
   const legacyResponses = correctResponses(legacyIds);
   const legacy = await post({
@@ -126,12 +121,11 @@ test('final API protects keys, marks selected papers and rejects malformed or fo
     automaticMaximum: 27,
     manualMaximum: 33,
   });
-  const archivedResponses = correctResponses(archivedIds);
   const archived = await post({
     ...grading,
     version: 2,
     ids: archivedIds,
-    responses: archivedResponses,
+    responses: correctResponses(archivedIds),
   });
   expect(archived.status()).toBe(200);
   expect(await archived.json()).toMatchObject({
@@ -198,8 +192,9 @@ test('French final exam supports keyboard, mobile, stable reload, marking, self-
   await page.getByRole('link', { name: 'Préparer l’examen final →' }).click();
   await expect(page.locator('.exam-coverage-note')).toContainText('L50 à L57');
   await expect(page.locator('.exam-coverage-note')).toContainText('LZW');
-  await expect(page.locator('.exam-preparation')).toContainText('L01–L57');
-  await expect(page.locator('.exam-preparation')).toContainText('212 questions');
+  const preparation = page.locator('.exam-preparation');
+  await expect(preparation).toContainText('L01–L57');
+  await expect(preparation).toContainText('212 questions');
   await expect(page.locator('.exam-study-modes')).toContainText(
     'En conditions d’examen — documents autorisés',
   );
