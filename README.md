@@ -25,7 +25,7 @@ Public lessons and the symbol glossary can be read without an account. Practice 
 - Same-lesson language switching and a native reading disclosure that works without JavaScript.
 - Bilingual chapter-wide mock exams for logic/sets, straight lines and functions: 20 questions per paper, suggested 60 minutes, with server marking and worked solutions after submission.
 - Bilingual Chapter 4 constructed mock paper (L43–L57): 10 problems, suggested 90 minutes, 10 automatic numeric marks and 10 self-assessed written marks, with deferred solutions.
-- French full-course final mock exam: 20 questions over 135 minutes, drawn from 200 questions, including two dedicated advanced information-theory slots (L50–L57), with repeat avoidance, automatic subtotals and written-work self-assessment. Archived v1 subjects retain their original duration and marks. See [blueprint and review](docs/content/FINAL_EXAM_REVIEW.md).
+- French full-course final mock exam: 20 questions over 135 minutes, drawn from 212 questions, including two dedicated advanced information-theory slots (L50–L57), with repeat avoidance, automatic subtotals and written-work self-assessment. Archived v1/v2 subjects retain their original questions, duration and marks. See [blueprint and review](docs/content/FINAL_EXAM_REVIEW.md).
 - Versioned exercise contracts and content/mathematical checks.
 - Configurable email/password Supabase sign-in for an invited group, verified server sessions and local logout.
 - Manual, reversible lesson completion with bilingual checkmarks and chapter counters, saved to the learner account. Apply the completion migration before use; see [setup and local review](docs/PRACTICE.md#manual-lesson-completion).

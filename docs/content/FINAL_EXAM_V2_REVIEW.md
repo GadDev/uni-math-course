@@ -1,6 +1,6 @@
 # Final mock v2 — extended information theory (29 November 2026)
 
-Refs #164, #221. Base main df89a42820de0979e7e7962188b8ae8289ab489b. Original v1 review and all 180 v1 items remain intact. AI-assisted mathematical author self-check, not independent approval or hosted acceptance.
+Refs #164, #221. Base main df89a42820de0979e7e7962188b8ae8289ab489b. Archived v2 record; new starts use [v3](FINAL_EXAM_READINESS_2026-12-04.md). Original v1 review and all 180 v1 items remain intact. AI-assisted mathematical author self-check, not independent approval or hosted acceptance.
 
 ## Source mapping
 

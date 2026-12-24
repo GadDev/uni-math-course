@@ -331,8 +331,8 @@ export default function FinalExam({ learner }: { learner: string }) {
       <p className="exam-coverage-note">
         {paper?.version === 1 ? (
           <>
-            Sujet archivé v1 : L43 à L49 seulement. Vous pouvez terminer ce
-            sujet avec son barème et sa durée d’origine.
+            Sujet archivé v1 : L43 à L49 seulement en information et codage.
+            Vous pouvez terminer ce sujet avec son barème et sa durée d’origine.
           </>
         ) : (
           <>
@@ -345,6 +345,7 @@ export default function FinalExam({ learner }: { learner: string }) {
           </>
         )}
       </p>
+      {paper?.version === 2 && <p>Sujet archivé v2.</p>}
       {storageFailure && (
         <p role="status">
           Le stockage est indisponible : la reprise après actualisation et
@@ -363,10 +364,15 @@ export default function FinalExam({ learner }: { learner: string }) {
         <section className="exam-preparation">
           <h2>Préparer le sujet</h2>
           <StudyModes locale="fr" />
+          <p>La banque v3 couvre les leçons L01–L57.</p>
+          <p>Un sujet ne teste pas tous les objectifs.</p>
+          <p>
+            <a href="/fr/training-exams/C04/">Examen blanc du chapitre 4</a>
+          </p>
           <p>
             135 minutes : 122 minutes de travail estimé et 13 minutes de
             relecture. Le sujet contient 20 questions, choisies dans une banque
-            de 200 questions originales.
+            de 212 questions originales.
           </p>
           <ul>
             {Object.entries(topics).map(([id, label]) => (
@@ -421,8 +427,8 @@ export default function FinalExam({ learner }: { learner: string }) {
           </p>
           <p>
             Les questions et familles les moins récemment vues sont
-            privilégiées. Après épuisement des alternatives, certaines questions
-            reviennent. Un sujet équilibré est conservé à chaque essai.
+            privilégiées. Après épuisement des alternatives d’un créneau, des
+            questions reviennent. Le barème reste inchangé.
           </p>
           <p className="status">
             Vérification mathématique par l’auteur; aucune validation
@@ -801,8 +807,8 @@ export default function FinalExam({ learner }: { learner: string }) {
           {result && (
             <div className="exam-finish">
               <p>
-                Le prochain sujet conserve les compétences et privilégie les
-                questions les moins récemment vues.
+                Le prochain sujet conserve le barème et privilégie les questions
+                les moins récemment vues.
               </p>
               <button
                 disabled={busy || unavailable}

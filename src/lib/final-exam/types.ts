@@ -1,9 +1,9 @@
-export const BANK_VERSION = 2;
-export const BANK_SIZE = 200;
+export const BANK_VERSION = 3;
+export const BANK_SIZE = 212;
 export const DURATION_MS = 135 * 60 * 1000;
-export type ExamVersion = 1 | 2;
+export type ExamVersion = 1 | 2 | 3;
 export function isExamVersion(version: unknown): version is ExamVersion {
-  return version === 1 || version === 2;
+  return version === 1 || version === 2 || version === 3;
 }
 export const durationForVersion = (version: ExamVersion) =>
   version === 1 ? 120 * 60 * 1000 : DURATION_MS;

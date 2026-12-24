@@ -1,0 +1,427 @@
+[
+  {
+    "id": "FINAL-logique-1-11",
+    "family": "assertions-classer",
+    "slot": "logique-1",
+    "topic": "logique",
+    "objective": "Distinguer assertions, questions et prédicats libres.",
+    "lessonId": "L01",
+    "prerequisites": [
+      "L01"
+    ],
+    "difficulty": "easy",
+    "marks": 2,
+    "minutes": 4,
+    "prompt": "Comptez les assertions ayant une valeur de vérité déterminée, puis celles qui sont vraies : « 2+3=5 », « 7 est pair », « Quelle heure est-il ? », « x>1 » (x libre dans ℝ), « 0∈ℕ » (0 est naturel).",
+    "explanation": "Trois assertions : 2+3=5 (vraie), 7 est pair (fausse), 0∈ℕ (vraie). La question n’est pas une assertion ; x>1 est un prédicat à variable libre. Réponses : 3 et 2.",
+    "pitfall": "Une assertion fausse reste une assertion. Une variable libre doit être interprétée ou liée.",
+    "verification": "Logique_01.pdf pp.3–5 ; classification des cinq expressions.",
+    "type": "numeric",
+    "fields": [
+      {
+        "id": "a",
+        "label": "Nombre d’assertions",
+        "answer": "3"
+      },
+      {
+        "id": "b",
+        "label": "Nombre d’assertions vraies",
+        "answer": "2"
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-11",
+    "family": "russell-contradiction",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Justifier le paradoxe de la compréhension naïve.",
+    "lessonId": "L09",
+    "prerequisites": [
+      "L09"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Supposons que toute collection d’objets soit un ensemble. Posons $R=\\{x\\mid x\\notin x\\}$. Déduisez une contradiction en étudiant $R\\in R$, puis expliquez quelle hypothèse doit être rejetée.",
+    "explanation": "Si R est un ensemble ainsi défini, $R\\in R\\Leftrightarrow R\\notin R$. Si R∈R, la définition impose R∉R ; si R∉R, elle impose R∈R. Les deux valeurs sont impossibles. L’hypothèse d’une compréhension sans restriction conduit à une contradiction ; on ne conclut pas que tout ensemble est impossible.",
+    "pitfall": "Ne pas résoudre le paradoxe en attribuant arbitrairement une valeur de vérité.",
+    "verification": "Logique_01.pdf pp.37–40 ; les deux cas exhaustifs donnent une contradiction.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Hypothèse et définition.",
+        "points": 1
+      },
+      {
+        "label": "Équivalence et justification des deux cas.",
+        "points": 3
+      },
+      {
+        "label": "Rejet précis de l’hypothèse.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-12",
+    "family": "comprehension-et-demorgan",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Énumérer des ensembles, calculer les opérations et vérifier De Morgan.",
+    "lessonId": "L13",
+    "prerequisites": [
+      "L10",
+      "L13",
+      "L15"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Dans $U=\\{0,1,2,3,4,5,6,7\\}$, définissez $A=\\{n\\in U\\mid\\exists k\\in\\mathbb N,\\ n=2k\\}$ et $B=\\{n\\in U\\mid n^2<10\\}$. Énumérez A et B, puis $A\\cap B$, $A\\cup B$. Vérifiez $\\overline{A\\cup B}=\\overline A\\cap\\overline B$ par énumération, avec les complémentaires dans U.",
+    "explanation": "A={0,2,4,6}, B={0,1,2,3}. Intersection {0,2} ; union {0,1,2,3,4,6}. Le complément de l’union est {5,7}. Les complémentaires sont $\\overline A=\\{1,3,5,7\\}$ et $\\overline B=\\{4,5,6,7\\}$, dont l’intersection est {5,7}. Cette vérification vaut pour cet exemple, pas une preuve générale.",
+    "pitfall": "Respecter U et inclure zéro dans les naturels.",
+    "verification": "Logique_01.pdf pp.52–56,59–65 ; Revision.pdf pp.17–18 ; énumération exhaustive de U.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "A et B corrects.",
+        "points": 2
+      },
+      {
+        "label": "Intersection et union.",
+        "points": 1
+      },
+      {
+        "label": "Deux complémentaires et intersection.",
+        "points": 1
+      },
+      {
+        "label": "Complément de l’union et égalité vérifiée.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-13",
+    "family": "parties-et-appartenance",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Construire l’ensemble des parties et distinguer appartenance et inclusion.",
+    "lessonId": "L14",
+    "prerequisites": [
+      "L14"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Soit $E=\\{a,b,c\\}$, où a,b,c sont trois objets distincts qui ne sont pas eux-mêmes des parties de E. Écrivez $\\mathcal P(E)$ en extension et son cardinal. Justifiez $a\\in E$, $\\{a\\}\\subseteq E$, $\\{a\\}\\in\\mathcal P(E)$ et dites si $a\\in\\mathcal P(E)$.",
+    "explanation": "$\\mathcal P(E)=\\{\\varnothing,\\{a\\},\\{b\\},\\{c\\},\\{a,b\\},\\{a,c\\},\\{b,c\\},E\\}$. Il y a $2^3=8$ parties. a appartient à E ; {a} est une partie car son seul élément appartient à E ; elle est donc un élément de P(E). Par hypothèse a n’est pas une partie de E, donc a∉P(E).",
+    "pitfall": "L’ensemble vide et E sont des parties. Ne pas remplacer {a} par a.",
+    "verification": "Logique_01.pdf pp.57–58 ; Revision.pdf pp.17–18 ; comptage 1+3+3+1.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Énumération complète.",
+        "points": 2
+      },
+      {
+        "label": "Cardinal et justification.",
+        "points": 1
+      },
+      {
+        "label": "Appartenance et inclusion expliquées.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-14",
+    "family": "borne-existence-univers",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Développer et nier des quantificateurs bornés sans perdre le domaine.",
+    "lessonId": "L16",
+    "prerequisites": [
+      "L16"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Soient $X\\subseteq U$ et P un prédicat sur U. Développez $\\exists x\\in X\\, P(x)$ avec un quantificateur sur U, puis niez cette formule. Réécrivez la négation sous forme bornée et vérifiez les deux assertions quand $X=\\varnothing$.",
+    "explanation": "La formule est $\\exists x\\in U\\,[(x\\in X)\\land P(x)]$. Sa négation est $\\forall x\\in U\\,[(x\\notin X)\\lor\\neg P(x)]$, équivalente à $\\forall x\\in U\\,[(x\\in X)\\Rightarrow\\neg P(x)]$, donc $\\forall x\\in X\\,\\neg P(x)$. Si X est vide, l’existence est fausse et sa négation universelle vraie.",
+    "pitfall": "L’existentiel borné utilise une conjonction, l’universel une implication.",
+    "verification": "Logique_01.pdf pp.67–70 ; négation et De Morgan, cas vide.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Développement existentiel avec conjonction.",
+        "points": 1
+      },
+      {
+        "label": "Négation du quantificateur et du prédicat entier.",
+        "points": 2
+      },
+      {
+        "label": "Forme universelle bornée.",
+        "points": 1
+      },
+      {
+        "label": "Cas vide justifié.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-15",
+    "family": "sql-comprehension-universel",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Traduire une sélection et une négation existentielle en logique.",
+    "lessonId": "L18",
+    "prerequisites": [
+      "L16",
+      "L17",
+      "L18"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Dans un modèle sans NULL ni doublons, E={a,b,c}, C={p,q} et I={(a,p),(a,q),(b,p)} représentent étudiants, cours et inscriptions. Écrivez en compréhension les étudiants inscrits à tous les cours, puis leur complément dans E. Exprimez le premier ensemble avec NOT EXISTS d’un contre-exemple et énumérez les deux résultats.",
+    "explanation": "Le premier ensemble est $\\{x\\in E\\mid\\forall d\\in C,\\ I(x,d)\\}$, soit $\\{x\\in E\\mid\\neg\\exists d\\in C,\\neg I(x,d)\\}$ (NOT EXISTS d’un cours sans inscription). Il vaut {a}. Le complément est $\\{x\\in E\\mid\\exists d\\in C,\\neg I(x,d)\\}=\\{b,c\\}$ : b manque q et c manque p et q.",
+    "pitfall": "« Pas tous » ne signifie pas « aucun ». Le modèle utilise des prédicats bivalents, sans NULL.",
+    "verification": "Logique_01.pdf pp.71–89 ; vérifier les trois lignes et deux colonnes.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Compréhension universelle.",
+        "points": 1
+      },
+      {
+        "label": "NOT EXISTS d’un contre-exemple.",
+        "points": 1
+      },
+      {
+        "label": "Complément existentiel.",
+        "points": 1
+      },
+      {
+        "label": "Deux ensembles et témoins.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-16",
+    "family": "boole-preuve-algebrique",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Démontrer une équivalence avec les lois de Boole.",
+    "lessonId": "L04",
+    "prerequisites": [
+      "L04"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Sans table de vérité, démontrez $\\neg(A\\lor\\neg B)\\lor B\\equiv B$ par les lois de Boole. Nommez les lois. L’équivalence reste-t-elle vraie en remplaçant le dernier B de l’expression de gauche par A ? Justifiez.",
+    "explanation": "De Morgan et double négation donnent $(\\neg A\\land B)\\lor B$. Par absorption, cela vaut B. Avec A à la place du dernier B, on obtient $(\\neg A\\land B)\\lor A\\equiv A\\lor B$ par distributivité et complémentarité. Ce n’est pas équivalent à B : A=1,B=0 donne 1 contre 0.",
+    "pitfall": "Ne pas remplacer une équivalence par une simple implication ; un contre-exemple suffit à réfuter.",
+    "verification": "Revision.pdf pp.8–9 ; absorption puis contre-exemple A=1,B=0.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "De Morgan et double négation.",
+        "points": 2
+      },
+      {
+        "label": "Absorption et conclusion.",
+        "points": 1
+      },
+      {
+        "label": "Contre-exemple vérifié pour la modification.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "FINAL-logique-3-17",
+    "family": "forme-normale-production",
+    "slot": "logique-3",
+    "topic": "logique",
+    "objective": "Construire une forme normale puis la simplifier.",
+    "lessonId": "L08",
+    "prerequisites": [
+      "L03",
+      "L04",
+      "L08"
+    ],
+    "difficulty": "hard",
+    "marks": 5,
+    "minutes": 8,
+    "prompt": "Une fonction booléenne f(x,y,z) vaut 1 exactement sur (0,1,0), (0,1,1) et (1,1,1). Construisez une disjonction de conjonctions donnant f. Simplifiez-la algébriquement puis donnez une expression équivalente utilisant uniquement $\\lor$ et $\\neg$.",
+    "explanation": "La forme normale est $(\\neg x\\land y\\land\\neg z)\\lor(\\neg x\\land y\\land z)\\lor(x\\land y\\land z)$. Factoriser les deux premiers termes donne $\\neg x\\land y$. Factoriser y puis distribuer : $y\\land(\\neg x\\lor(x\\land z))\\equiv y\\land(\\neg x\\lor z)$. Par De Morgan : $\\neg(\\neg y\\lor\\neg(\\neg x\\lor z))$. Toute expression équivalente valable est admise.",
+    "pitfall": "Écrire un terme par ligne vraie, avec les variables fausses niées.",
+    "verification": "Logique_01.pdf pp.32–35 ; Revision.pdf pp.10–12 ; énumération des huit valuations.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Trois mintermes corrects et disjonction.",
+        "points": 2
+      },
+      {
+        "label": "Simplification justifiée.",
+        "points": 2
+      },
+      {
+        "label": "Expression correcte avec ∨ et ¬ seulement.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-droites-2-11",
+    "family": "bresenham-egalite",
+    "slot": "droites-2",
+    "topic": "droites",
+    "objective": "Tracer un segment par le test entier du milieu.",
+    "lessonId": "L33",
+    "prerequisites": [
+      "L31",
+      "L32",
+      "L33"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "minutes": 6,
+    "prompt": "Dans un repère à verticale ascendante, rasterisez le segment de (0,0) à (4,2) avec Bresenham. À chaque pas choisissez E=(x+1,y) ou NE=(x+1,y+1), selon $D=2\\Delta y(x+1)-\\Delta x(2y+1)$ : NE si D>0, E sinon (égalité vers E). Donnez les quatre valeurs de D, les pixels et expliquez le cas d’égalité.",
+    "explanation": "D successifs : 0,4,0,4. Pixels (0,0),(1,0),(2,1),(3,1),(4,2). D est deux fois l’expression affine du point milieu ; à D=0 les deux candidats sont à égale distance verticale de la droite. La convention impose E.",
+    "pitfall": "Ne pas utiliser la verticale descendante de l’écran ; respecter le départage annoncé.",
+    "verification": "Droites_01.pdf p.59 ; départage E explicite, extension L33 ; calcul des quatre milieux.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Valeurs D et décisions.",
+        "points": 1
+      },
+      {
+        "label": "Liste complète des pixels dans l’ordre.",
+        "points": 1
+      },
+      {
+        "label": "Justification de l’égalité.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-droites-2-12",
+    "family": "residus-perte-compensation",
+    "slot": "droites-2",
+    "topic": "droites",
+    "objective": "Comparer deux modèles affines par la perte quadratique.",
+    "lessonId": "L34",
+    "prerequisites": [
+      "L34"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "minutes": 6,
+    "prompt": "Pour les données (0,0),(1,3),(2,0), comparez $f(x)=1$ et $g(x)=x$. Pour chaque modèle, donnez les trois résidus $e_i=y_i-\\hat y_i$, leur somme et la somme de leurs carrés. Quel modèle est meilleur parmi ces deux-là ? Expliquez pourquoi la somme des résidus ne suffit pas.",
+    "explanation": "Pour f : (−1,2,−1), somme 0, somme des carrés 6. Pour g : (0,2,−2), somme 0, somme des carrés 8. f est meilleur parmi ces deux modèles selon la perte quadratique. Les résidus peuvent se compenser.",
+    "pitfall": "Ne pas calculer le carré de la somme des résidus à la place de la somme des carrés.",
+    "verification": "Droites_01.pdf pp.65–67 ; substitution des trois points dans les deux modèles.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Résidus et sommes pour f.",
+        "points": 1
+      },
+      {
+        "label": "Résidus et sommes pour g.",
+        "points": 1
+      },
+      {
+        "label": "Comparaison selon la perte et compensation.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-droites-2-13",
+    "family": "modele-correlation-extrapolation",
+    "slot": "droites-2",
+    "topic": "droites",
+    "objective": "Évaluer les limites d’une prédiction affine.",
+    "lessonId": "L36",
+    "prerequisites": [
+      "L36"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "minutes": 6,
+    "prompt": "Un modèle $\\hat y=2x+3$ a été ajusté sur des observations avec $0\\le x\\le5$. On vous annonce une association positive forte. Calculez la prédiction pour x=4 et x=20. Classez interpolation/extrapolation, puis expliquez pourquoi la pente et l’association ne prouvent ni causalité ni fiabilité hors de l’intervalle observé.",
+    "explanation": "Pour x=4, ŷ=11 : interpolation. Pour x=20, ŷ=43 : extrapolation. La pente décrit une variation prédite de deux unités de y par unité de x, pas un effet causal établi. Des facteurs tiers ou une relation non affine peuvent expliquer l’association ; vérifier données, résidus et nouvelles observations.",
+    "pitfall": "Un calcul algébriquement correct peut produire une prédiction peu fiable.",
+    "verification": "Droites_01.pdf pp.62–65, fin de la partie régression ; L36 ; substitution et vérification de l’intervalle.",
+    "type": "written",
+    "rubric": [
+      {
+        "label": "Deux prédictions exactes.",
+        "points": 1
+      },
+      {
+        "label": "Interpolation et extrapolation.",
+        "points": 1
+      },
+      {
+        "label": "Limites causales et hors domaine.",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "FINAL-information-2-11",
+    "family": "probabilite-source-validation",
+    "slot": "information-2",
+    "topic": "information",
+    "objective": "Valider et normaliser une distribution de source.",
+    "lessonId": "L46",
+    "prerequisites": [
+      "L46"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "minutes": 6,
+    "prompt": "Une source émet seulement A, B, C ; les effectifs observés sont 9, 6, 3. Quelle proposition donne la distribution empirique exacte et respecte la convention de probabilités strictement positives du cours ?",
+    "explanation": "Le total est 18. Diviser par 18 donne (1/2,1/3,1/6), toutes positives et de somme 1. C’est une estimation empirique, non une garantie des probabilités futures.",
+    "pitfall": "Vérifier la somme et la positivité de chaque composante.",
+    "verification": "coding.pdf pp.11,13 ; calcul exact des trois fréquences.",
+    "type": "single",
+    "options": [
+      {
+        "id": "a",
+        "label": "(1/2,1/3,1/6)",
+        "feedback": "Correct : division par le total commun 18."
+      },
+      {
+        "id": "b",
+        "label": "(9/10,6/10,3/10)",
+        "feedback": "Le total des probabilités dépasse 1."
+      },
+      {
+        "id": "c",
+        "label": "(1/2,1/2,0)",
+        "feedback": "Une probabilité nulle viole la convention et les effectifs ne correspondent pas."
+      },
+      {
+        "id": "d",
+        "label": "(1/3,1/3,1/3)",
+        "feedback": "Les effectifs ne sont pas égaux ; les fréquences ne sont pas uniformes."
+      }
+    ],
+    "answer": [
+      "a"
+    ]
+  }
+]
